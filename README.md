@@ -54,8 +54,8 @@ logs never leave your browser, because there is nowhere for them to go.
 
 | | |
 |---|---|
-| 🧩 **One file** | The whole application is a single 1.2 MB `index.html`. No bundler, no framework, no `npm install` to read or run it. |
-| 📴 **Offline-first** | A service worker precaches the shell, the fonts and the icon subsets, so the app boots and works with the network off. |
+| 🧩 **One file** | The whole application is a single ~1.4 MB `index.html` — markup, styles, logic, fonts and icon artwork all inlined. No bundler, no framework, no `npm install` to read or run it. |
+| 📴 **Offline-first** | A service worker precaches the shell and the icon files, and the fonts are inlined in the page itself, so the app boots and works with the network off. |
 | 🔒 **Private by construction** | Your data lives in your browser's storage. There is no server to sync it to and no account to create. |
 | 🔗 **OS-native** | Installed, the app registers as a **share target** and a **file handler** — other apps can hand it a link, a photo, a PDF or a `.csv`. |
 | 🪟 **Title-bar aware** | On desktop it uses the `window-controls-overlay` display mode, so the site name lives in the OS title bar instead of under the window buttons. |
@@ -156,8 +156,8 @@ place, and it doubles as a calculator — type `24 * 7` for the answer, or
 | `sw.js` | Service worker: versioned precache, caching strategy and the share-target handler |
 | `manifest.json` | Web App Manifest — icons, shortcuts, `share_target`, `file_handlers`, `display_override` |
 | `feeds/` | JSON snapshots of the GitHub and Gumroad data, refreshed by CI |
-| `fonts/` | Self-hosted, subset Inter + JetBrains Mono and the Font Awesome glyphs actually used |
-| `icons/` | The full PWA icon suite, including maskable Android icons |
+| `icons/` | The four PWA icons that are actually used — 192 and 512, plus maskable Android versions |
+| `favicon.svg` | The master icon artwork. The page carries an inline copy of it, so the icon can never fail to load |
 | `.github/workflows/` | The two automation workflows (below) |
 | `browserconfig.xml`, `robots.txt`, `sitemap.xml` | Windows tile config, crawler policy and sitemap |
 

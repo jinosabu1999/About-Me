@@ -76,13 +76,25 @@
   <meta name="apple-mobile-web-app-title" content="Jino Sabu">
   <meta name="application-name" content="Jino Sabu">
   <meta name="mobile-web-app-capable" content="yes">
-  <link rel="icon" href="favicon.ico" sizes="any">
-  <link rel="icon" type="image/svg+xml" href="favicon.svg">
-  <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
-  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
-  <link rel="manifest" href="manifest.json">
-  <link rel="mask-icon" href="safari-pinned-tab.svg" color="#00e5ff">
+  <!-- Icons: the inline SVG comes FIRST so the page always carries its own
+       artwork - no request, nothing that can 404, nothing that can go stale,
+       and the artwork never depends on which URL the page was opened from.
+       The PNGs and the .ico are absolute and version-busted, so no browser
+       cache and no service-worker cache can serve an old image, and the path
+       can never resolve to the site root (which has no icon at all).
+       The legacy .ico is demoted to a single 16x16 so it cannot outrank the
+       scalable inline copy - Chrome prefers any icon that declares a usable
+       size, and "sizes=any" on an .ico used to win over everything.
+       Do NOT add an external SVG <link> here: Chrome then prefers it over
+       the inline data URI, and the .ico wins over both. -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20512%20512%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3CradialGradient%20id%3D%22bgGrad%22%20cx%3D%2250%25%22%20cy%3D%2230%25%22%20r%3D%2280%25%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23181a26%22%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%2307080c%22%2F%3E%0A%20%20%20%20%3C%2FradialGradient%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22neonGlow%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%22100%25%22%20y2%3D%22100%25%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%2300e5ff%22%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%2250%25%22%20stop-color%3D%22%233b82f6%22%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%238b5cf6%22%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22accentLine%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%22100%25%22%20y2%3D%22100%25%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%2310b981%22%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%2300e5ff%22%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%3Cfilter%20id%3D%22dropGlow%22%20x%3D%22-20%25%22%20y%3D%22-20%25%22%20width%3D%22140%25%22%20height%3D%22140%25%22%3E%0A%20%20%20%20%20%20%3CfeDropShadow%20dx%3D%220%22%20dy%3D%226%22%20stdDeviation%3D%2216%22%20flood-color%3D%22%2300e5ff%22%20flood-opacity%3D%220.45%22%2F%3E%0A%20%20%20%20%3C%2Ffilter%3E%0A%20%20%3C%2Fdefs%3E%0A%20%20%3C%21--%20Background%20rounded%20rect%20--%3E%0A%20%20%3Crect%20width%3D%22512%22%20height%3D%22512%22%20rx%3D%22112%22%20fill%3D%22url%28%23bgGrad%29%22%2F%3E%0A%20%20%3Crect%20width%3D%22506%22%20height%3D%22506%22%20x%3D%223%22%20y%3D%223%22%20rx%3D%22109%22%20fill%3D%22none%22%20stroke%3D%22rgba%28255%2C255%2C255%2C0.12%29%22%20stroke-width%3D%224%22%2F%3E%0A%20%20%3Crect%20width%3D%22496%22%20height%3D%22496%22%20x%3D%228%22%20y%3D%228%22%20rx%3D%22104%22%20fill%3D%22none%22%20stroke%3D%22url%28%23neonGlow%29%22%20stroke-width%3D%222%22%20opacity%3D%220.3%22%2F%3E%0A%0A%20%20%3C%21--%20Core%20Monogram%20%2F%20Icon%20Symbol%3A%20Futuristic%20%27JS%27%20%26%20Lightning%20Dynamic%20Bolt%20--%3E%0A%20%20%3Cg%20filter%3D%22url%28%23dropGlow%29%22%3E%0A%20%20%20%20%3C%21--%20Stylized%20Hexagonal%20%2F%20Diamond%20Shield%20--%3E%0A%20%20%20%20%3Cpath%20d%3D%22M%20256%2070%20L%20410%20160%20L%20410%20340%20L%20256%20430%20L%20102%20340%20L%20102%20160%20Z%22%20fill%3D%22none%22%20stroke%3D%22url%28%23neonGlow%29%22%20stroke-width%3D%2218%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%2F%3E%0A%20%20%20%20%3C%21--%20Inner%20Stylized%20Lightning%20Bolt%20%2F%20Monogram%20Core%20--%3E%0A%20%20%20%20%3Cpath%20d%3D%22M%20280%20120%20L%20180%20260%20L%20250%20260%20L%20230%20380%20L%20330%20240%20L%20260%20240%20Z%22%20fill%3D%22url%28%23neonGlow%29%22%2F%3E%0A%20%20%20%20%3C%21--%20High-tech%20accent%20dot%20--%3E%0A%20%20%20%20%3Ccircle%20cx%3D%22370%22%20cy%3D%22140%22%20r%3D%2214%22%20fill%3D%22%2310b981%22%2F%3E%0A%20%20%20%20%3Ccircle%20cx%3D%22142%22%20cy%3D%22360%22%20r%3D%2210%22%20fill%3D%22%2300e5ff%22%2F%3E%0A%20%20%3C%2Fg%3E%0A%3C%2Fsvg%3E">
+  <link rel="icon" type="image/png" sizes="192x192" href="https://jinosabu1999.github.io/About-Me/icons/icon-192.png?v=7.16">
+  <link rel="icon" type="image/png" sizes="32x32" href="https://jinosabu1999.github.io/About-Me/favicon-32x32.png?v=7.16">
+  <link rel="icon" type="image/png" sizes="16x16" href="https://jinosabu1999.github.io/About-Me/favicon-16x16.png?v=7.16">
+  <link rel="icon" type="image/x-icon" href="https://jinosabu1999.github.io/About-Me/favicon.ico?v=7.16" sizes="16x16">
+  <link rel="apple-touch-icon" sizes="180x180" href="https://jinosabu1999.github.io/About-Me/apple-touch-icon.png?v=7.16">
+  <link rel="manifest" href="https://jinosabu1999.github.io/About-Me/manifest.json?v=7.16">
+  <link rel="mask-icon" href="https://jinosabu1999.github.io/About-Me/safari-pinned-tab.svg?v=7.16" color="#00e5ff">
   <meta name="msapplication-TileColor" content="#030308">
   <meta name="msapplication-config" content="browserconfig.xml">
 
@@ -6809,6 +6821,14 @@
       letter-spacing: 0.04em;
     }
     .jcl-toolbar .jx-sync-chip { margin-left: auto; flex: 1 1 auto; min-width: 0; justify-content: flex-start; }
+    .jcl-toolbar-note {
+      margin-left: auto;
+      color: var(--text-muted);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
 
     /* The release notes live in a panel of their own: the toolbar and the
        subscribe row stay put, the entries scroll inside it. */
@@ -6878,27 +6898,10 @@
       font-weight: 900;
       color: var(--accent);
     }
-    .jcl-badge-gh { color: var(--text-secondary); background: rgba(var(--surface-rgb), 0.6); }
     .jcl-entry .changelog-head { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; margin-bottom: 3px; }
     .jcl-entry .changelog-date { font-family: var(--font-mono); color: var(--text-muted); font-size: 0.68rem; font-weight: 800; white-space: nowrap; }
     .jcl-entry .changelog-text { color: var(--text-secondary); font-size: 0.88rem; line-height: 1.55; overflow-wrap: anywhere; }
-    .jcl-activity { border-style: dashed; }
-    .jcl-activity::before { background: linear-gradient(180deg, #8e8e99, transparent); }
-    .jcl-commit-link {
-      font-family: var(--font-mono);
-      font-size: 0.64rem;
-      font-weight: 800;
-      color: var(--accent);
-      text-decoration: none;
-      border: 1px solid var(--border-strong);
-      border-radius: 6px;
-      padding: 1px 6px;
-      transition: background 0.2s ease;
-    }
-    .jcl-commit-link:hover, .jcl-commit-link:focus-visible { background: var(--accent-glow); }
     .jcl-muted { color: var(--text-muted); font-size: 0.8em; }
-    #jclLiveList { margin-bottom: 10px; }
-    #jclLiveList:empty { display: none !important; margin: 0; }
 
     /* ── Footer version label ────────────────────────────────── */
     .jx-footer-version {
@@ -12766,11 +12769,9 @@
       <div class="changelog-list" id="changelogList">
         <div class="jcl-toolbar">
           <span class="jcl-version-chip" id="jclVersionChip" title="Current site version"><i class="fa-solid fa-code-branch" aria-hidden="true"></i> <span id="jclVersionLabel">v7.2</span></span>
-            <span class="jcl-sync jx-sync-chip" id="jclSyncChip" role="status" aria-live="polite"><span class="jx-sync-dot" aria-hidden="true"></span><span class="jx-sync-label">Sync ready</span></span>
-          <button class="jx-sync-btn ripple-btn" id="jclRefreshBtn" type="button" aria-label="Refresh changelog from GitHub" title="Refresh changelog from GitHub"><i class="fa-solid fa-rotate" aria-hidden="true"></i></button>
+          <span class="jcl-toolbar-note">Release notes</span>
         </div>
         <div class="changelog-scroll" id="changelogScroll" tabindex="0" role="region" aria-label="Release notes">
-        <div class="auto-changelog-list" id="jclLiveList" aria-label="Updates synced from GitHub"></div>
         <div class="auto-changelog-list" id="autoChangelogList"></div>
         <details class="changelog-more">
           <summary>Older updates</summary>
@@ -12818,8 +12819,9 @@
   // Changelog bootstrap: renders latest updates immediately, even before the main app script finishes loading.
   // ▼ EDIT HERE: bump SITE_VERSION + add an entry at the TOP when you ship an update.
   //   Visitors see the new version automatically (live sync also pulls it from GitHub).
-  window.SITE_VERSION = 'v7.15';
+  window.SITE_VERSION = 'v7.16';
   window.SITE_CHANGELOG_FALLBACK = [
+    { version: 'v7.16', date: '30th Nov 2026', text: 'The icon finally shows up where it matters. On Android the home-screen tile for this site was a grey circle with a letter in it instead of the hexagon - not your artwork, and not a broken image either. Chrome simply had no icon it could use for the page and fell back to its generic placeholder, while on desktop it was fetching and using the .ico perfectly. The artwork now travels inside the page as an inline SVG, so there is no request that can fail, nothing that can go stale, and the icon no longer depends on which address the page was opened from. The PNG and .ico fallbacks behind it are absolute and carry a version stamp, so neither a browser cache nor the service-worker cache can hand back an old picture, and the .ico is no longer allowed to outrank the scalable copy. One thing to remember on your phone: a tile is a cached picture, not a live view of the page, so delete the old tile and add the page again to see the new one.' },
     { version: 'v7.15', date: '25th Nov 2026', text: 'The store is a case now, not a column. It used to be three full-height product cards stacked one under another, so the section grew another screen every time a product was added and you had to scroll past everything to reach the bottom of it. The store is one panel now: the product on show, with its cover, price, facts and buttons, and the rest of the catalogue sitting in a rack underneath that you flick through, tap or arrow your way - the rack is a proper tablist, so the arrow keys, Home and End all move along it and the panel says what changed. The section keeps the same height whatever the catalogue holds. The page also stopped leaving its own source lying around: a closing body tag inside one of the scripts was enough for a page-splitting tool to cut the document in half and print the rest of the code under the footer, so those tags are now assembled at runtime instead of being typed out. And the icons are inlined with the page rather than living in separate font files, which is why a symbol could still turn up as an empty box when the font did not arrive - that cannot happen any more. The store covers are now an optimisation rather than a requirement: the small local copies make the store four times lighter and keep the artwork on the page when the network is off, and if those files are not on the server the case quietly takes the artwork from Gumroad instead, so nothing is ever left blank.' },
     { version: 'v7.14', date: '25th Nov 2026', text: 'The five things you asked for are in. Searching the Scratchpad now matches every word you type, not just the first, and the hits light up in the title, in the snippet and in the command palette, so you can see why a note turned up instead of guessing at it. Counters grew a sparkline: a thin fourteen-day line drawn straight from the session log, so a habit that quietly slid from five a day to one a day finally looks different from a habit that is fine. The Creator Fund has named tiers now - Seed, Build, Drop and Release - each one a real milestone with the thing it actually pays for written underneath it, and a backers wall below that fills itself from a public file the moment there is anyone to put on it. It stays empty and says so until then; not one name has been made up. The store covers were the heaviest thing on the page - a 600 pixel PNG, up to 720 KB, pulled from a third-party CDN for a box 257 pixels wide. They are shipped here now as 300 and 600 pixel WebP, the small one is what most people download, and the covers no longer leave the site at all. And every image on the page, including the two Wi-Fi QR codes that had been decoding on the main thread, now decodes off it.' },
     { version: 'v7.13', date: '14th Nov 2026', text: 'The support card is now the Creator Fund, and it is a much smaller card. It used to be called the Studio Fund and it carried a row of milestone cards you had to swipe sideways to read, which meant the one number that matters - how much has been raised against the target - was never the thing you landed on. The milestones are now small chips that wrap into the card, the three reassurances are a single quiet line, and the two ways to help sit side by side on a wide screen and stack cleanly on a phone instead of squeezing the Patreon button. The card draws itself as well: a small chart of bars and a rising line, inline SVG, so it follows the theme and costs nothing to download. The Creator Store was simplified the same way - one line of copy, two badges, and a drawn gift box with a download arrow dropping into it. The store art was being cut off: every cover was cropped into a wide frame, so a square cover lost its edges. The covers are now shown whole in a square frame, with a blurred copy of the same picture filling the space around them, and the sample previews in the product sheet are fitted the same way instead of being sliced in half. The superseded store renderer - the old card grid, the old milestone rail and the support-goal styles they dragged along - has been removed, and the store facts now reflow onto a phone so the last one is not squeezed into an unreadable sliver.' },
@@ -23224,13 +23226,8 @@ async function ensureQRCodeLib() {
     //   enough — every visitor sees the new version automatically.
     const SITE_CHANGELOG = window.SITE_CHANGELOG_FALLBACK || [];
     const SITE_VERSION = window.SITE_VERSION || (SITE_CHANGELOG[0] && SITE_CHANGELOG[0].version) || 'v6.0';
-    const JCL_LS = { cache: 'jclSyncCache_v1' };
-    const JCL_REPO_API = 'https://api.github.com/repos/jinosabu1999/About-Me';
-    const JCL_COMMITS_TTL = 30 * 60 * 1000;        // commits feed: refresh every 30 min
-    const JCL_FILE_TTL = 12 * 60 * 60 * 1000;      // live index.html pickup: every 12h
-    const JCL_FETCH_TIMEOUT = 12000;
 
-    let jclState = { official: SITE_CHANGELOG.slice(), activity: [], version: SITE_VERSION, lastSync: 0, lastFileSync: 0 };
+    let jclState = { official: SITE_CHANGELOG.slice(), version: SITE_VERSION };
 
     function renderChangelogItem(entry, fallbackVersion) {
       const version = entry.version || fallbackVersion || 'HTML';
@@ -23246,194 +23243,22 @@ async function ensureQRCodeLib() {
       return Math.floor(h / 24) + 'd ago';
     }
 
-    function jclChip(state) {
-      const chip = document.getElementById('jclSyncChip');
-      if (chip) {
-        chip.dataset.state = state;
-        const lbl = chip.querySelector('.jx-sync-label');
-        if (lbl) lbl.textContent = state === 'loading' ? 'Syncing from GitHub…'
-          : state === 'ok' ? 'Live · synced ' + jclRelTime(jclState.lastSync)
-          : state === 'off' ? 'Offline · cached'
-          : 'Sync ready';
-      }
-      const btn = document.getElementById('jclRefreshBtn');
-      if (btn) {
-        btn.classList.toggle('jx-spinning', state === 'loading');
-        btn.disabled = (state === 'loading');
-        btn.setAttribute('aria-busy', state === 'loading' ? 'true' : 'false');
-      }
-    }
-
+    // Recent Updates is the release notes and nothing else. It used to also
+    // list the repository's git commits, which put a raw commit SHA and a
+    // "(+1 more commit that day)" counter above every real note - and made
+    // every visitor's browser call the GitHub commits API to get it.
     function renderAutoChangelog() {
       const latestWrap = $('#autoChangelogList');
       const olderWrap = $('#olderAutoChangelogList');
-      const liveWrap = $('#jclLiveList');
-      const detectedEntries = safeStoreGet('jsAutoChangelogEntries', []);
       const official = jclSortEntries(jclState.official);
-      const latestHtml = official.slice(0, 5).map(entry => renderChangelogItem(entry)).join('');
-      const olderOfficialHtml = official.slice(5).map(entry => renderChangelogItem(entry)).join('');
-      const detectedHtml = detectedEntries.map(entry => renderChangelogItem(entry, 'HTML')).join('');
-      if (latestWrap) latestWrap.innerHTML = latestHtml;
-      if (olderWrap) olderWrap.innerHTML = olderOfficialHtml + detectedHtml;
-      if (liveWrap) {
-        const publishable = jclState.activity.filter(entry => !jclIsAutomationText(entry.text));
-        liveWrap.innerHTML = publishable.map(entry =>
-          '<div class="jcl-entry jcl-activity"><span class="jcl-version-badge jcl-badge-gh"><i class="fa-brands fa-github" aria-hidden="true"></i></span><div><div class="changelog-head"><span class="changelog-date">' + escapeHtml(entry.date) + '</span>' + (entry.url ? '<a class="jcl-commit-link" href="' + escapeHtml(entry.url) + '" target="_blank" rel="noopener" aria-label="View commit on GitHub">' + escapeHtml(entry.sha || 'commit') + '</a>' : '') + '</div><div class="changelog-text">' + escapeHtml(entry.text) + (entry.extra ? ' <span class="jcl-muted">(+' + entry.extra + ' more commit' + (entry.extra > 1 ? 's' : '') + ' that day)</span>' : '') + '</div></div></div>'
-        ).join('');
-        liveWrap.style.display = publishable.length ? '' : 'none';
-      }
+      if (latestWrap) latestWrap.innerHTML = official.slice(0, 5).map(entry => renderChangelogItem(entry)).join('');
+      if (olderWrap) olderWrap.innerHTML = official.slice(5).map(entry => renderChangelogItem(entry)).join('');
       const vLabel = document.getElementById('jclVersionLabel');
       if (vLabel) vLabel.textContent = jclState.version;
       const foot = document.getElementById('siteVersionLabel');
       if (foot) foot.textContent = jclState.version;
     }
 
-    // "12th Jun 2026" style date formatting
-    function formatPreciseDate(d) {
-      const day = d.getDate();
-      const suffix = (day % 10 === 1 && day !== 11) ? 'st'
-                   : (day % 10 === 2 && day !== 12) ? 'nd'
-                   : (day % 10 === 3 && day !== 13) ? 'rd' : 'th';
-      const month = d.toLocaleDateString('en-GB', { month: 'short' });
-      return day + suffix + ' ' + month + ' ' + d.getFullYear();
-    }
-    function jclParsePreciseDate(str) {
-      const months = { jan:0, feb:1, mar:2, apr:3, may:4, jun:5, jul:6, aug:7, sep:8, oct:9, nov:10, dec:11 };
-      const m = /^(\d{1,2})(?:st|nd|rd|th)\s+([A-Za-z]{3})[a-z]*\s+(\d{4})$/.exec(String(str || '').trim());
-      if (!m) return NaN;
-      const mon = months[m[2].toLowerCase()];
-      if (mon === undefined) return NaN;
-      return new Date(Number(m[3]), mon, Number(m[1])).getTime();
-    }
-    function jclVersionNewer(a, b) {
-      const pa = String(a || '').replace(/^v/i, '').split('.').map(n => parseInt(n, 10) || 0);
-      const pb = String(b || '').replace(/^v/i, '').split('.').map(n => parseInt(n, 10) || 0);
-      for (let i = 0; i < Math.max(pa.length, pb.length); i++) {
-        const x = pa[i] || 0, y = pb[i] || 0;
-        if (x !== y) return x > y;
-      }
-      return false;
-    }
-    // A commit that is the machine talking to itself is not a release.
-    // A scheduled feed refresh, a bot bumping the service-worker version,
-    // a dependency update — none of that is worth a visitor's attention,
-    // and publishing it under "Recent Updates" makes the site look
-    // unfinished. These never reach the page.
-    const JCL_AUTOMATION_MESSAGE = /^\s*(chore|ci|bump|revert)\b|\brefresh feeds\b|\bsync cache_version\b|\[skip ci\]|dependabot|renovate|auto-?merge|^\s*merge pull request/i;
-    const JCL_AUTOMATION_AUTHOR = /bot$|\[bot\]|github actions|dependabot|renovate/i;
-
-    function jclIsAutomation(commit) {
-      const author = ((commit && commit.commit && commit.commit.author) || {}).name || '';
-      const message = String((commit && commit.commit && commit.commit.message) || '').split('\n')[0];
-      if (JCL_AUTOMATION_AUTHOR.test(author)) return true;
-      return JCL_AUTOMATION_MESSAGE.test(message);
-    }
-
-    // The activity list is also kept in local storage, so an entry that was
-    // published before this rule existed can still be sitting in a
-    // returning visitor's cache. It is scrubbed on the way out as well.
-    function jclIsAutomationText(text) {
-      return JCL_AUTOMATION_MESSAGE.test(String(text || '').trim());
-    }
-
-    // Turn a commit message into a sentence a stranger can read.
-    function jclCleanCommitMessage(msg) {
-      let line = String(msg || '').split('\n')[0].trim();
-      // the bot stamps its own timestamp: "chore: refresh feeds (2026-11-13T06:42Z)"
-      line = line.replace(/\s*\(\d{4}-\d{2}-\d{2}T[\d:]+Z?\)\s*$/, '').trim();
-      if (/^(add files? via upload|update index\.?html|deploy( to .*)?|site update|publish(ed)? (a )?new site update)$/i.test(line)) line = 'Published a new site update';
-      else if (/^update readme(\.md)?$/i.test(line)) line = 'Updated the README';
-      else if (/^update sw\.js$/i.test(line)) line = 'Updated the service worker';
-      else {
-        const verb = /^(feat|feature|fix|bugfix|perf|docs|refactor|style|test|build)\b(?:\([^)]*\))?!?:\s*(.+)$/i.exec(line);
-        if (verb) {
-          const verbs = { feat: 'Added', feature: 'Added', fix: 'Fixed', bugfix: 'Fixed', perf: 'Improved', docs: 'Documented', refactor: 'Refactored', style: 'Tidied', test: 'Tested', build: 'Built' };
-          line = verbs[verb[1].toLowerCase()] + ': ' + verb[2];
-        }
-      }
-      if (line.length > 110) line = line.slice(0, 107) + '…';
-      if (line) line = line.charAt(0).toUpperCase() + line.slice(1);
-      return line;
-    }
-
-    async function jclTimedFetch(url, opts) {
-      const ctrl = new AbortController();
-      const timer = setTimeout(() => ctrl.abort(), JCL_FETCH_TIMEOUT);
-      try { return await fetch(url, Object.assign({ cache: 'no-store', signal: ctrl.signal }, opts || {})); }
-      finally { clearTimeout(timer); }
-    }
-
-    // Pull the live index.html from GitHub (CORS-enabled contents API) and
-    // extract SITE_VERSION + the changelog array, so new deploys propagate
-    // to every visitor without touching the old cached file.
-    //
-    // The extractor is deliberately tolerant: the array may use any key
-    // order, single or double quotes and any number of lines. The old
-    // strict pattern only matched one exact shape, and when it missed it
-    // failed silently - which left "Recent Updates" frozen on an old
-    // version with no visible error.
-    function jclExtractChangelog(source) {
-      const src = String(source || '');
-      const verMatch = /SITE_VERSION\s*=\s*['"]([^'"]+)['"]/.exec(src);
-      const version = verMatch ? verMatch[1] : null;
-
-      const anchor = /SITE_CHANGELOG_FALLBACK\s*=\s*\[/.exec(src);
-      if (!anchor) return { version: version, entries: [] };
-      const open = src.indexOf('[', anchor.index);
-
-      // Walk to the matching closing bracket, ignoring brackets inside strings.
-      let depth = 0, end = -1, quote = '', escaped = false;
-      for (let i = open; i < src.length; i++) {
-        const ch = src[i];
-        if (quote) {
-          if (escaped) { escaped = false; continue; }
-          if (ch === '\\') { escaped = true; continue; }
-          if (ch === quote) quote = '';
-          continue;
-        }
-        if (ch === '"' || ch === "'" || ch === '`') { quote = ch; continue; }
-        if (ch === '[') depth++;
-        else if (ch === ']') { depth--; if (depth === 0) { end = i + 1; break; } }
-      }
-      if (end === -1) return { version: version, entries: [] };
-
-      const body = src.slice(open, end);
-      const entries = [];
-      const objRe = /\{([^{}]*)\}/g;
-      let m;
-      while ((m = objRe.exec(body)) !== null) {
-        const chunk = m[1];
-        const field = (key) => {
-          const fm = new RegExp(key + "\\s*:\\s*('(?:[^'\\\\]|\\\\.)*'|\"(?:[^\"\\\\]|\\\\.)*\")").exec(chunk);
-          if (!fm) return '';
-          return fm[1].slice(1, -1)
-            .replace(/\\u([0-9a-fA-F]{4})/g, (u, h) => String.fromCharCode(parseInt(h, 16)))
-            .replace(/\\n/g, ' ')
-            .replace(/\\(['"`])/g, '$1');
-        };
-        const v = field('version'), d = field('date'), t = field('text');
-        if (!v && !d && !t) continue;
-        entries.push({ version: v, date: d, text: t });
-      }
-      return { version: version, entries: entries };
-    }
-
-    async function jclFetchLiveChangelog() {
-      const res = await jclTimedFetch(JCL_REPO_API + '/contents/index.html');
-      if (!res.ok) throw new Error('HTTP ' + res.status);
-      const file = await res.json();
-      if (!file.content || file.encoding !== 'base64') throw new Error('Unexpected file payload');
-      const bytes = Uint8Array.from(atob(file.content.replace(/\s/g, '')), ch => ch.charCodeAt(0));
-      const source = new TextDecoder('utf-8').decode(bytes);
-      const parsed = jclExtractChangelog(source);
-      if (!parsed || !parsed.version || !parsed.entries.length) {
-        try { console.warn('[changelog] could not read the live changelog from the deployed file'); } catch (e) {}
-        return null;
-      }
-      return parsed;
-    }
-
-    // Newest version first, numerically (so v7.10 sorts above v7.9).
     function jclSortEntries(list) {
       return (list || []).slice().sort((a, b) => {
         const pa = String((a && a.version) || '').replace(/^v/i, '').split('.').map(n => parseInt(n, 10) || 0);
@@ -23448,111 +23273,14 @@ async function ensureQRCodeLib() {
 
     // Union two changelog lists. A list from the cache or from GitHub is
     // merged in, never swapped over the local one, so no entry can be lost.
-    function jclMergeOfficial(local, remote) {
-      const seen = new Map();
-      const push = (e) => {
-        if (!e) return;
-        const key = e.version || ('x' + (e.date || '') + '|' + String(e.text || '').slice(0, 32));
-        if (!seen.has(key)) seen.set(key, e);
-      };
-      (local || []).forEach(push);
-      (remote || []).forEach(push);
-      return jclSortEntries(Array.from(seen.values()));
-    }
-
-    async function jclSync(force) {
-      jclChip('loading');
-      let touched = false;
-      // 1) Recent commits → "latest activity" feed
-      const commitsReady = force || !jclState.lastSync || (Date.now() - jclState.lastSync) >= JCL_COMMITS_TTL;
-      if (commitsReady) {
-        try {
-          const res = await jclTimedFetch(JCL_REPO_API + '/commits?per_page=15', { headers: { 'Accept': 'application/vnd.github+json' } });
-          if (res.ok) {
-            const commits = await res.json();
-            let newestOfficial = 0;
-            jclState.official.forEach(e => { const t = jclParsePreciseDate(e.date); if (!isNaN(t) && t > newestOfficial) newestOfficial = t; });
-            const byDate = new Map();
-            (Array.isArray(commits) ? commits : []).forEach(c => {
-              const iso = c && c.commit && c.commit.author && c.commit.author.date;
-              if (!iso) return;
-              // automated housekeeping is filtered out here, before the day
-              // groups are built, so "+2 more commits" only ever counts the
-              // ones a visitor will actually see
-              if (jclIsAutomation(c)) return;
-              const t = new Date(iso).getTime();
-              if (isNaN(t) || t <= newestOfficial) return;
-              const key = formatPreciseDate(new Date(t));
-              const arr = byDate.get(key) || [];
-              arr.push({ sha: (c.sha || '').slice(0, 7), url: c.html_url, msg: jclCleanCommitMessage(c.commit.message) });
-              byDate.set(key, arr);
-            });
-            jclState.activity = Array.from(byDate.entries()).slice(0, 3).map(([date, items]) => ({
-              date,
-              sha: items[0].sha,
-              url: items[0].url,
-              extra: items.length > 1 ? items.length - 1 : 0,
-              text: items[0].msg
-            }));
-            jclState.lastSync = Date.now();
-            touched = true;
-          }
-        } catch (e) { /* offline — cached feed stays */ }
-      }
-      // 2) Live changelog pickup from the deployed repo file (throttled)
-      const fileReady = force || !jclState.lastFileSync || (Date.now() - jclState.lastFileSync) >= JCL_FILE_TTL;
-      if (fileReady) {
-        try {
-          const live = await jclFetchLiveChangelog();
-          if (live) {
-            // Merge, never replace: a stale remote list must not delete
-            // entries that only exist in this build.
-            const merged = jclMergeOfficial(jclState.official, live.entries);
-            if (merged.length !== jclState.official.length) touched = true;
-            jclState.official = merged;
-            if (jclVersionNewer(live.version, jclState.version)) {
-              jclState.version = live.version;
-              touched = true;
-              if (typeof showNotify === 'function') { try { showNotify('Changelog updated to ' + live.version, 'fa-solid fa-code-branch'); } catch (e) {} }
-            }
-            jclState.lastFileSync = Date.now();
-            touched = true;
-          }
-        } catch (e) { /* offline — baked list stays */ }
-      }
-      if (touched) {
-        try { safeStoreSet(JCL_LS.cache, { ts: Date.now(), lastSync: jclState.lastSync, lastFileSync: jclState.lastFileSync, official: jclState.official, activity: jclState.activity, version: jclState.version }); } catch (e) {}
-        renderAutoChangelog();
-        jclChip('ok');
-      } else {
-        jclChip(jclState.lastSync ? 'ok' : 'off');
-      }
-    }
-
-    // Hydrate from the last successful sync so returning visitors and
-    // offline users instantly see the freshest changelog we know about.
+    // The release notes live in this file. Nothing is fetched from GitHub to
+    // show them: the panel used to pull the repository's commit list and print
+    // it as if it were release notes, and every visitor's browser called the
+    // GitHub API to do it.
     (function jclBootstrap() {
-      try {
-        const cached = safeStoreGet(JCL_LS.cache, null);
-        if (cached && cached.version && jclVersionNewer(cached.version, jclState.version)) {
-          jclState.version = cached.version;
-        }
-        // Merge the cached list in - it may hold newer entries, but it must
-        // never wipe the ones this build already knows about.
-        if (cached && Array.isArray(cached.official) && cached.official.length) {
-          jclState.official = jclMergeOfficial(jclState.official, cached.official);
-        }
-        if (cached && Array.isArray(cached.activity) && !jclState.activity.length) {
-          jclState.activity = cached.activity;
-          jclState.lastSync = cached.lastSync || cached.ts || 0;
-        }
-        if (cached) jclState.lastFileSync = cached.lastFileSync || 0;
-      } catch (e) {}
+      // Drop the old sync cache - it held that commit feed.
+      try { localStorage.removeItem('jclSyncCache_v1'); } catch (e) {}
       renderAutoChangelog();
-      jclChip(jclState.lastSync ? 'ok' : 'idle');
-      const refreshBtn = document.getElementById('jclRefreshBtn');
-      if (refreshBtn) refreshBtn.addEventListener('click', () => { haptic([35]); jclSync(true); });
-      jclSync(false);
     })();
 
     // Keep recording the local HTML hash (used for recovery checks), but the
@@ -27089,6 +26817,5 @@ async function ensureQRCodeLib() {
 })();
 </script>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6022abb4cd17f99',t:'MTc5NTYyNTU3OA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6022abb4cd17f99',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
 </body>
 </html>

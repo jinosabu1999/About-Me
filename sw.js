@@ -8,7 +8,7 @@
 
    Keep in sync: CACHE_VERSION here  ↔  window.SITE_VERSION in index.html
    ═══════════════════════════════════════════════════════════════════════════ */
-const CACHE_VERSION = 'v7.15';
+const CACHE_VERSION = 'v7.16';
 const CACHE_NAME = `jino-portfolio-${CACHE_VERSION}`;
 const RUNTIME_CACHE = `jino-runtime-${CACHE_VERSION}`;
 
@@ -35,10 +35,11 @@ const PRECACHE = [
   './feeds/store.json',
   './profile.jpg',
   './favicon.ico',
-  './favicon.svg',
   './favicon-16x16.png',
   './favicon-32x32.png',
-  './apple-touch-icon.png'
+  './apple-touch-icon.png',
+  './icons/icon-192.png',
+  './safari-pinned-tab.svg'
 ];
 
 self.addEventListener('install', (event) => {
