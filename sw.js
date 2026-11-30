@@ -8,7 +8,7 @@
 
    Keep in sync: CACHE_VERSION here  ↔  window.SITE_VERSION in index.html
    ═══════════════════════════════════════════════════════════════════════════ */
-const CACHE_VERSION = 'v7.16';
+const CACHE_VERSION = 'v7.17';
 const CACHE_NAME = `jino-portfolio-${CACHE_VERSION}`;
 const RUNTIME_CACHE = `jino-runtime-${CACHE_VERSION}`;
 
@@ -119,6 +119,13 @@ self.addEventListener('fetch', (event) => {
   }
 
   if (req.method !== 'GET') return;
+
+  /* Icons and the manifest are never answered from the worker.
+     A cached or failed reply to an icon request is exactly what leaves a
+     phone tile blank, and the manifest has to be re-read for a new icon
+     address to have any effect at all.  Letting the browser fetch these
+     itself means a fresh icon always arrives and a stale one never does. */
+  if (req.destination === 'icon' || req.destination === 'manifest') return;
 
   const sameOrigin = url.origin === self.location.origin;
 
