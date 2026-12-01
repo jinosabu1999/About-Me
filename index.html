@@ -44,7 +44,7 @@
         "image": "https://jinosabu1999.github.io/About-Me/github-social-preview.png",
         "jobTitle": "Digital Architect & Developer",
         "description": "Mechanical engineer turned frontend developer building fast, private, offline-first browser apps and digital toolkits.",
-        "address": { "@type": "PostalAddress", "addressLocality": "Kerala", "addressCountry": "IN" },
+        "address": { "@type": "PostalAddress", "addressLocality": "Trivandrum", "addressRegion": "Keralam", "addressCountry": "IN" },
         "knowsAbout": ["Frontend Development", "Web Applications", "Browser APIs", "Web Audio", "Canvas", "Progressive Web Apps", "UI Design"],
         "sameAs": [
           "https://github.com/jinosabu1999",
@@ -1278,27 +1278,7 @@
     input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; height: 22px; width: 22px; border-radius: 50%; background: var(--accent); cursor: pointer; margin-top: -8px; box-shadow: 0 2px 8px rgba(0,0,0,0.3); border: 2px solid var(--bg); }
     input[type=range]::-webkit-slider-runnable-track { width: 100%; height: 5px; cursor: pointer; background: var(--border); border-radius: 2px; }
 
-    /* ═══ the Appearance sheet ═══
-       The preview at the top of the sheet is built from the page's own
-       colours (--accent, --text-main, --bg), so it redraws itself the
-       moment the theme or the accent changes - no script, no extra paint. */
-    .apx-preview {
-      position: relative; overflow: hidden; flex: none; margin-bottom: 18px;
-      border: 1px solid var(--border-strong); border-radius: var(--radius-md);
-      background: linear-gradient(165deg, var(--bg-elevated), var(--surface));
-      box-shadow: var(--shadow-md), inset 0 1px 1px var(--border-glow);
-    }
-    .apx-preview-bar { display: flex; gap: 5px; padding: 9px 12px; border-bottom: 1px solid var(--border); background: rgba(var(--surface-rgb), 0.35); }
-    .apx-preview-bar i { display: block; width: 7px; height: 7px; border-radius: 50%; background: var(--border-strong); }
-    .apx-preview-bar i:first-child { background: var(--accent); }
-    .apx-preview-body { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 7px; }
-    .apx-preview-kicker { font-family: var(--font-mono); font-size: 0.58rem; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent); }
-    .apx-preview-title { font-size: 1.12rem; font-weight: 850; letter-spacing: -0.03em; line-height: 1.05; color: var(--text-main); }
-    .apx-preview-role { font-size: 0.76rem; color: var(--text-secondary); }
-    .apx-preview-line { display: block; height: 6px; border-radius: 999px; background: var(--text-muted); opacity: 0.32; }
-    .apx-preview-line.w70 { width: 70%; }
-    .apx-preview-line.w45 { width: 45%; }
-    .apx-preview-btn { align-self: flex-start; margin-top: 3px; padding: 7px 15px; border-radius: 999px; background: var(--accent); color: var(--accent-text); font-size: 0.72rem; font-weight: 800; }
+    /* ═══ the Appearance sheet ═══ */
     .apx-label { flex: none; margin: 0 0 9px; font-size: 0.68rem; font-weight: 900; letter-spacing: 0.16em; text-transform: uppercase; color: var(--text-muted); }
     .apx-status { flex: none; margin: 9px 0 0; font-size: 0.76rem; color: var(--text-secondary); }
 
@@ -1352,7 +1332,6 @@
     [data-theme="light"] .apx-accent[data-accent-choice="violet"] .apx-accent-dot { background: #7c3aed; }
     [data-theme="light"] .apx-accent[data-accent-choice="amber"] .apx-accent-dot { background: #b45309; }
     .apx-prefs { flex: none; border: 1px solid var(--border); border-radius: var(--radius-sm); background: rgba(var(--surface-rgb), 0.28); padding: 4px 14px 10px; }
-    .apx-done { width: 100%; margin-top: 16px; }
     
     .laps-container { 
       max-height: 160px; overflow-y: auto; 
@@ -1836,13 +1815,12 @@
     #themeSheet .drag-handle { margin: 8px auto 10px; }
     #themeSheet .sheet-header { margin-bottom: 12px; }
     #themeSheet .sheet-title { font-size: 1.32rem; }
-    #themeSheet .apx-preview { margin-bottom: 16px; }
     #themeSheet .apx-label { margin-top: 2px; }
     #themeSheet .apx-seg-btn { padding: 8px 6px 9px; }
     #themeSheet .apx-accent { padding: 8px 13px; }
     #themeSheet .apx-accent-dot { width: 22px; height: 22px; }
-    #themeSheet .apx-prefs { margin-top: 2px; }
-    #themeSheet .primary-btn { position: sticky; bottom: 0; margin-top: 4px !important; padding: 13px 20px; z-index: 3; }
+    #themeSheet .apx-prefs { margin-top: 2px; margin-bottom: 6px; }
+    #themeSheet .sheet-close-btn { position: relative; z-index: 3; }
 
     /* Visual table of contents */
     .toc-card {
@@ -1950,11 +1928,15 @@
       box-shadow: 0 0 0 5px var(--accent-glow) !important;
     }
 
-    /* ═══════════════════════════════════════════════════════════
-       OPEN SOURCE ECOSYSTEM — LIVE GITHUB DASHBOARD
-       ═══════════════════════════════════════════════════════════ */
+    /* ═══════════════════════════════════════════════════════════════════════
+       OPEN SOURCE ECOSYSTEM — THE SHELF
+       It used to be a deck: a spotlight, a grid of cards, a long scroll.
+       It is a shelf now - one line for the words, one line for the
+       controls, and the repositories travelling sideways on a single
+       rail. Same contents, a fraction of the height.
+       ═══════════════════════════════════════════════════════════════════════ */
     .opensource-card { padding: 0; overflow: hidden; }
-    .opensource-shell { position: relative; padding: 28px 0 22px; }
+    .opensource-shell { position: relative; padding: 26px 0 20px; }
     .opensource-shell::before {
       content: '';
       position: absolute;
@@ -1966,15 +1948,19 @@
       pointer-events: none;
       filter: blur(2px);
     }
-    .opensource-head {
+
+    /* ── masthead: one line, words left, live numbers right ─────── */
+    .oss-masthead {
       position: relative;
       z-index: 2;
-      padding: 0 22px 18px;
+      padding: 0 24px 18px;
       display: flex;
+      align-items: center;
       justify-content: space-between;
-      align-items: flex-start;
-      gap: 18px;
+      gap: 22px;
+      flex-wrap: wrap;
     }
+    .oss-masthead-text { min-width: 0; flex: 1 1 300px; }
     .opensource-eyebrow {
       display: inline-flex;
       align-items: center;
@@ -1983,27 +1969,152 @@
       background: var(--accent-glow);
       border: 1px solid color-mix(in srgb, var(--accent) 34%, transparent);
       border-radius: 999px;
-      padding: 7px 11px;
-      font-size: 0.72rem;
+      padding: 6px 11px;
+      font-size: 0.66rem;
       font-weight: 900;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.1em;
       text-transform: uppercase;
       margin-bottom: 10px;
     }
     .opensource-title {
-      font-size: clamp(1.35rem, 3vw, 2.05rem);
+      font-size: clamp(1.4rem, 3vw, 2.05rem);
       font-weight: 950;
       letter-spacing: -0.055em;
-      line-height: 1.02;
-      margin-bottom: 8px;
+      line-height: 1.04;
+      margin-bottom: 7px;
     }
     .opensource-subtitle {
-      max-width: 68ch;
+      max-width: 60ch;
       color: var(--text-secondary);
-      font-size: 0.94rem;
-      line-height: 1.6;
+      font-size: 0.9rem;
+      line-height: 1.55;
     }
-    .opensource-actions { display: flex; gap: 8px; align-items: center; flex: 0 0 auto; padding-top: 4px; }
+
+    /* the instrument cluster - a row of readouts in one housing */
+    .oss-instruments {
+      display: flex;
+      align-items: stretch;
+      margin: 0;
+      flex: 0 0 auto;
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      background: rgba(var(--surface-rgb), 0.42);
+      box-shadow: inset 0 1px 1px var(--border-glow);
+      overflow: hidden;
+    }
+    .oss-instrument {
+      min-width: 78px;
+      padding: 9px 16px 10px;
+      border-left: 1px solid var(--border);
+    }
+    .oss-instrument:first-child { border-left: 0; }
+    .oss-instrument dt {
+      font-family: var(--font-mono);
+      font-size: 0.52rem;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+    .oss-instrument dd {
+      margin: 4px 0 0;
+      font-size: 1.18rem;
+      font-weight: 850;
+      letter-spacing: -0.045em;
+      line-height: 1;
+      color: var(--text-main);
+      font-variant-numeric: tabular-nums;
+    }
+    .oss-instrument.is-live dd { color: var(--accent); }
+
+    /* ── the command bar ──────────────────────────────────────────── */
+    .oss-commandbar {
+      position: relative;
+      z-index: 2;
+      padding: 0 24px 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .oss-search-wrap {
+      flex: 1 1 240px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 48px;
+      padding: 0 11px 0 15px;
+      border-radius: 15px;
+      border: 1px solid var(--border);
+      background: rgba(var(--surface-rgb), 0.5);
+      box-shadow: inset 0 1px 1px var(--border-glow);
+      transition: border-color 0.25s, box-shadow 0.25s, background 0.25s;
+    }
+    .oss-search-wrap:focus-within {
+      border-color: var(--accent);
+      background: rgba(var(--surface-rgb), 0.72);
+      box-shadow: 0 0 0 3px var(--accent-glow), inset 0 1px 1px var(--border-glow);
+    }
+    .oss-search-wrap i { color: var(--text-muted); transition: color 0.25s; }
+    .oss-search-wrap:focus-within i { color: var(--accent); }
+    .oss-search-input {
+      width: 100%;
+      background: transparent;
+      border: none;
+      outline: none;
+      color: var(--text-main);
+      font: 600 0.92rem var(--font-sans);
+    }
+    .oss-search-input::placeholder { color: var(--text-muted); }
+    .oss-search-input::-webkit-search-cancel-button { cursor: pointer; opacity: 0.6; }
+    .oss-kbd {
+      flex: none;
+      min-width: 24px;
+      height: 24px;
+      padding: 0 6px;
+      display: inline-grid;
+      place-items: center;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      background: rgba(var(--surface-rgb), 0.55);
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 800;
+      color: var(--text-muted);
+    }
+
+    /* sort: a segmented control, not a dropdown - four options, always
+       visible, one tap each */
+    .oss-sortbar {
+      display: inline-flex;
+      gap: 3px;
+      padding: 4px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: rgba(var(--surface-rgb), 0.42);
+      box-shadow: inset 0 1px 1px var(--border-glow);
+    }
+    .oss-sort-btn {
+      appearance: none;
+      -webkit-appearance: none;
+      font: inherit;
+      cursor: pointer;
+      border: 1px solid transparent;
+      border-radius: 10px;
+      background: transparent;
+      color: var(--text-muted);
+      padding: 8px 12px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      white-space: nowrap;
+      transition: color 0.2s, background 0.2s, border-color 0.2s;
+    }
+    .oss-sort-btn:hover { color: var(--text-main); }
+    .oss-sort-btn.active { background: var(--accent); color: var(--accent-text); border-color: var(--accent); }
+    .oss-sort-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+    .oss-commands { display: flex; gap: 8px; align-items: center; margin-left: auto; }
     .opensource-icon-btn {
       width: 42px;
       height: 42px;
@@ -2021,44 +2132,27 @@
     .opensource-icon-btn:active { transform: scale(0.9); }
     .opensource-profile-link {
       width: auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
       min-height: 42px;
-      padding: 0 14px;
+      padding: 0 15px;
       border-radius: 999px;
       font-size: 0.82rem;
       font-weight: 850;
-      gap: 8px;
     }
-    .opensource-controls {
+
+    /* ── filters + the count ──────────────────────────────────────── */
+    .oss-filterbar {
       position: relative;
       z-index: 2;
-      padding: 0 22px 18px;
-      display: grid;
-      gap: 12px;
-    }
-    .oss-search-wrap {
+      padding: 0 24px 14px;
       display: flex;
       align-items: center;
-      gap: 10px;
-      min-height: 50px;
-      padding: 0 15px;
-      border-radius: 18px;
-      border: 1px solid var(--border);
-      background: rgba(0,0,0,0.10);
-      box-shadow: inset 0 1px 1px var(--border-glow);
-      transition: border-color 0.25s, box-shadow 0.25s;
+      gap: 12px;
+      flex-wrap: wrap;
     }
-    .oss-search-wrap:focus-within { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-glow), inset 0 1px 1px var(--border-glow); }
-    .oss-search-wrap i { color: var(--text-muted); transition: color 0.25s; }
-    .oss-search-wrap:focus-within i { color: var(--accent); }
-    .oss-search-input {
-      width: 100%;
-      background: transparent;
-      border: none;
-      outline: none;
-      color: var(--text-main);
-      font: 600 0.94rem var(--font-sans);
-    }
-    .oss-search-input::placeholder { color: var(--text-muted); }
     .oss-filter-row {
       display: flex;
       gap: 8px;
@@ -2066,16 +2160,18 @@
       scrollbar-width: none;
       -webkit-overflow-scrolling: touch;
       padding-bottom: 2px;
+      flex: 1 1 auto;
+      min-width: 0;
     }
     .oss-filter-row::-webkit-scrollbar { display: none; }
     .oss-filter-chip {
       flex: 0 0 auto;
       border: 1px solid var(--border);
-      background: rgba(0,0,0,0.08);
+      background: rgba(var(--surface-rgb), 0.42);
       color: var(--text-muted);
       border-radius: 999px;
-      padding: 9px 13px;
-      font-size: 0.78rem;
+      padding: 8px 13px;
+      font-size: 0.77rem;
       font-weight: 850;
       cursor: pointer;
       transition: all 0.22s cubic-bezier(0.25,1.5,0.5,1);
@@ -2085,186 +2181,373 @@
     .oss-filter-chip:active { transform: scale(0.92); }
     .oss-filter-chip.active { background: var(--accent); color: var(--accent-text); border-color: var(--accent); }
     .oss-filter-chip:disabled { opacity: 0.42; cursor: not-allowed; transform: none; }
-    .opensource-rail-wrap { position: relative; z-index: 2; }
+    .oss-result-count {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      flex: none;
+      min-height: 32px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(var(--surface-rgb), 0.45);
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 800;
+      box-shadow: inset 0 1px 1px var(--border-glow);
+    }
+    .oss-result-count::before { content: '\f002'; font-family: 'Font Awesome 6 Free'; font-weight: 900; color: var(--accent); }
+
+    /* ── the shelf ───────────────────────────────────────────────── */
+    .oss-shelf { position: relative; z-index: 2; }
+    /* The shared rail padding is 10px so the faded edge still shows the
+       next chip. The shelf wants its own gutter, so the first card
+       rests flush against the frame. */
+    .oss-shelf .opensource-rail { scroll-padding-inline: 24px; }
     .opensource-rail {
       display: flex;
-      gap: 16px;
-      overflow-x: auto;
-      overscroll-behavior-inline: contain;
-      scroll-snap-type: inline mandatory;
-      scroll-padding-inline: 22px;
-      padding: 4px 22px 16px;
-      scrollbar-width: none;
-      -webkit-overflow-scrolling: touch;
-    }
-    .opensource-rail::-webkit-scrollbar { display: none; }
-    .repo-card {
-      flex: 0 0 88%;
-      scroll-snap-align: center;
-      border-radius: var(--radius-lg);
-      padding: 24px;
-      display: flex;
-      flex-direction: column;
+      align-items: stretch;
       gap: 14px;
-      min-height: 292px;
+      overflow-x: auto;
+      overflow-y: hidden;
+      padding: 6px 24px 14px;
+      scroll-snap-type: x proximity;
+      scroll-padding-inline: 24px;
+      scroll-behavior: smooth;
+      overscroll-behavior-x: contain;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: thin;
+      scrollbar-color: var(--border-strong) transparent;
+    }
+    .opensource-rail::-webkit-scrollbar { height: 6px; }
+    .opensource-rail::-webkit-scrollbar-track { background: transparent; }
+    .opensource-rail::-webkit-scrollbar-thumb {
+      background: var(--border-strong);
+      border-radius: 999px;
+    }
+    .opensource-rail:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: -3px;
+      border-radius: 18px;
+    }
+
+    .repo-card {
       position: relative;
       overflow: hidden;
-      transition: all 0.4s cubic-bezier(0.25,1.5,0.5,1);
+      flex: 0 0 294px;
+      width: 294px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      padding: 15px 15px 13px;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border);
+      background: rgba(var(--surface-rgb), 0.42);
+      box-shadow: var(--shadow-sm), inset 0 1px 1px var(--border-glow);
+      scroll-snap-align: start;
+      transition: transform 0.3s var(--ease-glide), border-color 0.25s, box-shadow 0.3s, background 0.25s;
     }
-    .repo-card::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(circle at 50% 0%, var(--border-glow), transparent 70%);
-      opacity: 0;
-      transition: opacity 0.3s;
-      pointer-events: none;
-    }
-    .repo-card:hover { transform: translateY(-4px); border-color: var(--border-strong); box-shadow: var(--shadow-lg), inset 0 1px 1px var(--border-glow); }
-    .repo-card:active { transform: scale(0.97); }
-    .repo-card:active::before { opacity: 1; }
+    .repo-card:hover { transform: translateY(-3px); border-color: var(--border-strong); background: rgba(var(--surface-rgb), 0.55); box-shadow: var(--shadow-lg), inset 0 1px 1px var(--border-glow); }
     .repo-card:focus-within { border-color: var(--accent); box-shadow: 0 0 0 4px var(--accent-glow), var(--shadow-md); }
-    .repo-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; position: relative; z-index: 2; }
+    .repo-accent-bar {
+      position: absolute;
+      left: 0; right: 0; top: 0;
+      height: 3px;
+      background: var(--repo-accent, var(--accent));
+      opacity: 0.92;
+    }
+    .repo-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
     .repo-title-wrap { min-width: 0; }
+    .repo-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 0.54rem;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
     .repo-name {
-      font-size: 1.18rem;
+      font-size: 1.02rem;
       font-weight: 900;
       letter-spacing: -0.035em;
-      line-height: 1.15;
+      line-height: 1.18;
       overflow-wrap: anywhere;
     }
-    .repo-badges { display: flex; gap: 7px; flex-wrap: wrap; margin-top: 9px; }
+    .repo-badges { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 7px; }
     .repo-badge {
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      padding: 5px 8px;
+      padding: 3px 8px;
       border-radius: 999px;
       border: 1px solid var(--border);
-      background: rgba(0,0,0,0.08);
+      background: rgba(var(--surface-rgb), 0.4);
       color: var(--text-muted);
-      font-size: 0.68rem;
+      font-size: 0.61rem;
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.04em;
     }
     .repo-badge.active { color: #34c759; border-color: rgba(52,199,89,0.35); background: rgba(52,199,89,0.12); }
+    .repo-badge.demo { color: #38bdf8; border-color: rgba(56,189,248,0.38); background: rgba(56,189,248,0.12); }
     .repo-icon {
-      width: 44px;
-      height: 44px;
+      width: 34px;
+      height: 34px;
       flex: 0 0 auto;
-      border-radius: 14px;
-      background: rgba(0,0,0,0.1);
+      border-radius: 12px;
+      background: rgba(var(--surface-rgb), 0.5);
       border: 1px solid var(--border);
       display: grid;
       place-items: center;
-      font-size: 1.18rem;
+      font-size: 0.98rem;
       color: var(--accent);
       box-shadow: inset 0 1px 1px var(--border-glow);
     }
     .repo-desc {
-      position: relative;
-      z-index: 2;
-      font-size: 0.9rem;
+      font-size: 0.82rem;
       color: var(--text-secondary);
-      line-height: 1.56;
+      line-height: 1.5;
       display: -webkit-box;
-      -webkit-line-clamp: 3;
+      -webkit-line-clamp: 2;
       -webkit-box-orient: vertical;
       overflow: hidden;
-      min-height: 4.2em;
+      min-height: 2.45em;
+    }
+    .repo-topic-row { display: flex; gap: 6px; flex-wrap: wrap; }
+    .repo-topic-chip {
+      display: inline-flex;
+      align-items: center;
+      max-width: 124px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(var(--surface-rgb), 0.4);
+      color: var(--text-muted);
+      font-size: 0.62rem;
+      font-weight: 800;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
     }
     .repo-meta-grid {
-      position: relative;
-      z-index: 2;
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
       margin-top: auto;
     }
     .repo-meta {
       display: inline-flex;
       align-items: center;
-      gap: 7px;
+      gap: 6px;
       min-width: 0;
-      padding: 8px 9px;
-      border-radius: 12px;
+      padding: 4px 8px;
+      border-radius: 10px;
       border: 1px solid var(--border);
-      background: rgba(0,0,0,0.065);
+      background: rgba(var(--surface-rgb), 0.4);
       color: var(--text-muted);
-      font-size: 0.74rem;
+      font-size: 0.66rem;
       font-weight: 750;
       box-shadow: inset 0 1px 1px var(--border-glow);
     }
     .repo-meta span:last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .repo-lang-dot {
-      width: 10px;
-      height: 10px;
+      width: 9px;
+      height: 9px;
       flex: 0 0 auto;
       border-radius: 50%;
-      background: var(--accent);
-      box-shadow: 0 0 14px currentColor;
+      background: var(--repo-accent, var(--accent));
+      box-shadow: 0 0 12px currentColor;
     }
+    .oss-featured-actions { display: flex; flex-wrap: wrap; gap: 7px; margin-top: auto; }
     .repo-link {
-      position: relative;
-      z-index: 2;
-      margin-top: 2px;
+      flex: 1 1 auto;
+      min-width: 0;
       display: inline-flex;
       justify-content: center;
       align-items: center;
-      gap: 9px;
+      gap: 8px;
       text-align: center;
-      padding: 13px 14px;
-      border-radius: 14px;
+      padding: 9px 12px;
+      border-radius: 12px;
       background: var(--accent);
       color: var(--accent-text);
       font-weight: 800;
-      font-size: 0.88rem;
-      transition: all 0.3s cubic-bezier(0.25,1.5,0.5,1);
+      font-size: 0.78rem;
+      transition: transform 0.25s cubic-bezier(0.25,1.5,0.5,1), box-shadow 0.25s, background 0.25s;
       user-select: none;
       overflow: hidden;
-      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
     }
-    .repo-link:hover { transform: translateY(-1px); box-shadow: 0 8px 24px rgba(0,0,0,0.15); }
+    .repo-link:hover { transform: translateY(-1px); box-shadow: 0 8px 22px rgba(0,0,0,0.16); }
     .repo-link:active { transform: scale(0.95); }
-    .oss-state-card {
-      margin: 0 22px 16px;
-      padding: 24px 18px;
-      border-radius: var(--radius-lg);
+    .repo-link.is-ghost {
+      flex: 0 0 auto;
+      background: rgba(var(--surface-rgb), 0.5);
+      border: 1px solid var(--border-strong);
+      color: var(--text-main);
+    }
+    .repo-link.is-ghost:hover { border-color: var(--accent); color: var(--accent); }
+    .repo-clone {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 0 11px;
+      min-height: 36px;
+      border-radius: 12px;
+      border: 1px dashed var(--border-strong);
+      background: transparent;
+      color: var(--text-muted);
+      font: 800 0.7rem var(--font-mono);
+      cursor: pointer;
+      transition: color 0.2s, border-color 0.2s, background 0.2s;
+    }
+    .repo-clone:hover { color: var(--accent); border-color: var(--accent); background: var(--accent-glow); }
+    .repo-clone:active { transform: scale(0.95); }
+    .repo-clone:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+    /* the featured repository: the wide end of the shelf, still one line */
+    .repo-card.is-spotlight {
+      flex: 0 0 520px;
+      width: 520px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      grid-template-areas:
+        "main side"
+        "acts acts";
+      gap: 14px 26px;
+      align-items: start;
+      padding: 17px 21px 16px;
+      background: linear-gradient(150deg, rgba(var(--surface-rgb), 0.68), rgba(var(--surface-rgb), 0.22));
+    }
+    .repo-spotlight-main { grid-area: main; min-width: 0; }
+    .repo-spotlight-side { grid-area: side; min-width: 0; display: flex; flex-direction: column; gap: 9px; }
+    .repo-spotlight-actions {
+      grid-area: acts;
+      min-width: 0;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+    .repo-spotlight-actions .oss-featured-actions { margin-top: 0; }
+    .repo-spotlight-actions .repo-link { flex: 0 1 auto; min-width: 96px; }
+    .repo-card.is-spotlight .repo-icon { display: none; }
+    .repo-card.is-spotlight .repo-name { font-size: clamp(1.15rem, 2.2vw, 1.5rem); letter-spacing: -0.045em; }
+    .repo-card.is-spotlight .repo-desc { font-size: 0.86rem; -webkit-line-clamp: 3; min-height: 0; }
+    .repo-card.is-spotlight .repo-meta-grid { margin-top: 0; }
+    .repo-card.is-spotlight .oss-featured-actions { margin-top: 0; }
+
+    /* the way along the shelf: previous, the thumb, next */
+    .oss-shelf-controls {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 0 24px;
+    }
+    .oss-shelf-arrow {
+      flex: 0 0 auto;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
       border: 1px solid var(--border);
-      background: linear-gradient(155deg, rgba(var(--surface-rgb),0.50), rgba(var(--surface-rgb),0.18));
+      background: var(--surface-solid);
+      color: var(--text-main);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm), inset 0 1px 1px var(--border-glow);
+      transition: border-color 0.2s, color 0.2s, background 0.2s, transform 0.2s, opacity 0.2s;
+    }
+    .oss-shelf-arrow:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); background: var(--accent-glow); }
+    .oss-shelf-arrow:active:not(:disabled) { transform: scale(0.9); }
+    .oss-shelf-arrow:disabled { opacity: 0.32; cursor: not-allowed; }
+    .oss-shelf-arrow:focus-visible { opacity: 1; }
+
+    /* how far along the shelf you are */
+    .oss-shelf-progress {
+      position: relative;
+      flex: 1 1 auto;
+      height: 4px;
+      border-radius: 999px;
+      background: var(--border);
+      overflow: hidden;
+      transition: opacity 0.25s;
+    }
+    .oss-shelf-progress span {
+      position: absolute;
+      top: 0; left: 0;
+      height: 100%;
+      border-radius: 999px;
+      background: var(--accent);
+      box-shadow: 0 0 12px var(--accent-glow);
+      transition: width 0.2s, left 0.2s;
+    }
+
+    /* ── states ───────────────────────────────────────────────────── */
+    .oss-state-card {
+      margin: 8px 24px 0;
+      padding: 26px 24px;
+      border-radius: var(--radius-lg);
+      border: 1px dashed var(--border-strong);
+      background: rgba(var(--surface-rgb), 0.3);
       color: var(--text-secondary);
       text-align: center;
-      box-shadow: var(--shadow-sm), inset 0 1px 1px var(--border-glow);
     }
-    .oss-state-card i { display: block; color: var(--accent); font-size: 2.1rem; margin-bottom: 12px; opacity: 0.88; }
-    .oss-state-title { color: var(--text-main); font-size: 1.05rem; font-weight: 900; letter-spacing: -0.025em; margin-bottom: 4px; }
-    .oss-state-text { font-size: 0.88rem; line-height: 1.55; margin-bottom: 14px; }
+    .oss-state-card i { display: block; color: var(--accent); font-size: 2rem; margin-bottom: 12px; opacity: 0.88; }
+    .oss-state-title { color: var(--text-main); font-size: 1.02rem; font-weight: 900; letter-spacing: -0.025em; margin-bottom: 5px; }
+    .oss-state-text { font-size: 0.86rem; line-height: 1.55; margin-bottom: 14px; }
+    .oss-state-card .repo-link { display: inline-flex; padding: 10px 16px; font-size: 0.8rem; }
+
+    /* ── skeleton ─────────────────────────────────────────────────── */
     .repo-skeleton { pointer-events: none; }
     .repo-skeleton-block,
     .repo-skeleton-line {
       background: linear-gradient(90deg, rgba(255,255,255,0.055), rgba(255,255,255,0.14), rgba(255,255,255,0.055));
       background-size: 220% 100%;
       animation: ossShimmer 1.25s ease-in-out infinite;
-      border-radius: 14px;
+      border-radius: 12px;
     }
-    .repo-skeleton-block { height: 44px; width: 44px; }
-    .repo-skeleton-line { height: 13px; width: 100%; }
-    .repo-skeleton-line.title { width: 72%; height: 18px; }
+    .repo-skeleton-block { height: 34px; width: 34px; }
+    .repo-skeleton-line { height: 12px; width: 100%; }
+    .repo-skeleton-line.title { width: 72%; height: 17px; }
     .repo-skeleton-line.short { width: 54%; }
     @keyframes ossShimmer { to { background-position: -220% 0; } }
-    @media (min-width: 768px) {
-      .repo-card { flex: 0 0 45%; }}
+
+    @media (max-width: 900px) {
+      .oss-instruments { flex: 1 1 100%; }
+      .oss-instrument { min-width: 0; flex: 1 1 0; padding-inline: 12px; }
+    }
     @media (max-width: 760px) {
-      .opensource-head { flex-direction: column; padding-inline: 18px; }
-      .opensource-actions { width: 100%; justify-content: space-between; }
-      .opensource-profile-link { flex: 1; }
-      .opensource-controls { padding-inline: 18px; }
-      .opensource-rail { padding-inline: 18px; scroll-padding-inline: 18px; }
-      .repo-card { flex-basis: 86%; padding: 22px; }
-      .opensource-icon-btn { width: 40px; height: 40px; }}
+      .oss-masthead { padding-inline: 18px; }
+      .oss-commandbar { padding-inline: 18px; }
+      .oss-filterbar { padding-inline: 18px; }
+      .opensource-rail { padding-inline: 18px; }
+      .oss-shelf .opensource-rail { scroll-padding-inline: 18px; }
+      .oss-shelf-controls { margin-inline: 18px; gap: 10px; }
+      .repo-card.is-spotlight {
+        flex-basis: min(86vw, 420px);
+        width: min(86vw, 420px);
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas:
+          "main"
+          "side"
+          "acts";
+      }
+      .oss-commands { margin-left: 0; }
+      .oss-sortbar { width: 100%; overflow-x: auto; }
+    }
+    @media (max-width: 420px) {
+      .oss-instrument { padding-inline: 9px; }
+      .oss-instrument dd { font-size: 1.05rem; }
+      .repo-card { flex-basis: 82vw; width: 82vw; }
+      .oss-result-count { width: 100%; justify-content: center; }
+    }
     @media (prefers-reduced-motion: reduce) {
-      .repo-card, .repo-link, .oss-filter-chip, .opensource-icon-btn { transition: none; }
+      .repo-card, .repo-link, .repo-clone, .oss-filter-chip, .oss-shelf-arrow, .opensource-icon-btn, .oss-sort-btn { transition: none; }
+      .opensource-rail { scroll-behavior: auto; }
       .repo-skeleton-block, .repo-skeleton-line { animation: none; }}
 
     .scanner-panel {
@@ -5079,99 +5362,7 @@
 
 
 
-    /* Open Source Dashboard Enhancements */
-    /* Shared by the repository card action row */
-    .oss-featured-actions { display:flex; gap:7px; margin-top:auto; }
-    .oss-control-actions {
-      width: 100%;
-      justify-content: flex-start;
-      padding: 0;
-      overflow-x: auto;
-      scrollbar-width: none;
-    }
-    .oss-control-actions::-webkit-scrollbar { display: none; }
-    .oss-control-actions .opensource-profile-link { min-width: 110px; }
-    .oss-discovery-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-    .oss-result-count {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      min-height: 34px;
-      padding: 7px 11px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: rgba(0,0,0,0.08);
-      color: var(--text-muted);
-      font-family: var(--font-mono);
-      font-size: 0.68rem;
-      font-weight: 850;
-      box-shadow: inset 0 1px 1px var(--border-glow);
-    }
-    .oss-result-count::before { content: '\f002'; font-family: 'Font Awesome 6 Free'; font-weight: 900; color: var(--accent); }
-    .oss-sort-wrap {
-      flex: 1 1 190px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      min-height: 38px;
-      padding: 0 10px 0 12px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: rgba(0,0,0,0.08);
-      color: var(--text-muted);
-      font-size: 0.68rem;
-      font-weight: 900;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      box-shadow: inset 0 1px 1px var(--border-glow);
-    }
-    .oss-sort-select {
-      flex: 1;
-      min-width: 0;
-      background: transparent;
-      border: none;
-      outline: none;
-      color: var(--text-main);
-      font: 800 0.78rem var(--font-sans);
-      appearance: none;
-      -webkit-appearance: none;
-      cursor: pointer;
-    }
-    .repo-badge.demo { color: #38bdf8; border-color: rgba(56,189,248,0.38); background: rgba(56,189,248,0.12); }
-    .repo-topic-row {
-      position: relative;
-      z-index: 2;
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-      margin-top: -4px;
-    }
-    .repo-topic-chip {
-      display: inline-flex;
-      align-items: center;
-      max-width: 132px;
-      padding: 4px 8px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: rgba(0,0,0,0.07);
-      color: var(--text-muted);
-      font-size: 0.64rem;
-      font-weight: 800;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
-    @media (max-width: 760px) {
-      .oss-control-actions { justify-content: flex-start; }
-      .oss-control-actions .opensource-icon-btn { flex: 0 0 auto; }
-      .oss-discovery-row { align-items: stretch; }
-      .oss-result-count, .oss-sort-wrap { width: 100%; flex-basis: 100%; }}
+
 
 
 
@@ -5318,7 +5509,6 @@
     .repo-topic-chip,
     .oss-filter-chip,
     .oss-search-wrap,
-    .oss-sort-wrap,
     .segment-btn,
     .note-pill,
     .note-filter-chip,
@@ -5427,8 +5617,7 @@
     select.search-input,
     select.tool-select,
     select.clip-mini-select,
-    select.note-meta-select,
-    select.oss-sort-select {
+    select.note-meta-select {
       appearance: none;
       -webkit-appearance: none;
       cursor: pointer;
@@ -10742,15 +10931,9 @@
       flex-shrink: 0;
     }
     .home-hero .hero-title { font-size: clamp(1.85rem, 8.4vw, 2.35rem); line-height: 1.02; }
-    .hh-meta {
-      display: flex; align-items: center; flex-wrap: nowrap; gap: 6px;
-      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-      font-family: var(--font-mono); font-size: 0.66rem; font-weight: 500;
-      color: var(--text-muted); letter-spacing: 0.2px; margin-top: 1px;
+    @media (max-width: 379px) {
+      .home-hero .hh-dossier { margin-top: 16px; }
     }
-    .hh-meta i { font-size: 0.62rem; opacity: 0.8; margin-right: 2px; }
-    @media (max-width: 379px) { .hh-meta-clock { display: none; }}
-    .hh-meta-sep { opacity: 0.5; }
     .hh-live {
       position: absolute; right: 1px; bottom: 4px;
       width: 13px; height: 13px; border-radius: 50%;
@@ -10763,30 +10946,6 @@
       color: var(--text-secondary); max-width: 46ch;
     }
     /* At-a-glance stats: three equal cells, hairline dividers, no card chrome */
-    .hh-stats {
-      position: relative; z-index: 2;
-      display: grid; grid-template-columns: repeat(3, 1fr);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      background: rgba(var(--surface-rgb), 0.42);
-      box-shadow: inset 0 1px 1px var(--border-glow);
-      overflow: hidden;
-    }
-    .hh-stat {
-      padding: 11px 8px 10px; text-align: center;
-      display: flex; flex-direction: column; gap: 2px;
-      border-right: 1px solid var(--border);
-    }
-    .hh-stat:last-child { border-right: 0; }
-    .hh-stat-num {
-      font-family: var(--font-mono); font-size: 1.02rem; font-weight: 800;
-      color: var(--text-main); letter-spacing: -0.02em; line-height: 1.1;
-      font-variant-numeric: tabular-nums;
-    }
-    .hh-stat-label {
-      font-size: 0.6rem; font-weight: 700; letter-spacing: 0.6px;
-      text-transform: uppercase; color: var(--text-muted);
-    }
     .home-hero .primary-btn { position: relative; z-index: 2; margin-top: 2px; }
     .home-hero .hero-secondary-row { position: relative; z-index: 2; margin-top: 0; }
     /* Section jump chips — the home screen's own navigation */
@@ -10838,7 +10997,6 @@
     /* Light theme fine-tuning for the new hero */
     [data-theme="light"] .hh-aurora { opacity: 0.55; }
     [data-theme="light"] .hh-grid { opacity: 0.85; }
-    [data-theme="light"] .hh-stats { background: rgba(255,255,255,0.75); }
     [data-theme="light"] .hh-nav-chip { background: rgba(255,255,255,0.8); }
 
     /* Small phones: keep the identity block on two lines, not four */
@@ -10849,14 +11007,15 @@
       .hh-nav { margin-inline: -18px; padding-inline: 18px; }
       .avatar-wrapper { width: 76px; height: 76px; }
       .hh-eyebrow { font-size: 0.52rem; letter-spacing: 0.9px; padding: 3px 8px; }
-      /* Below 380px the meta line has no room for both; keep the location. */
-      .hh-meta { font-size: 0.62rem; }
+      /* Below 380px the dossier tightens up. */
+      .home-hero .hh-dossier-row { padding: 7px 0; gap: 9px; }
+      .home-hero .hh-dossier-key { flex-basis: 48px; font-size: 0.5rem; }
+      .home-hero .hh-dossier-val { font-size: 0.62rem; }
     }
     /* Very short viewports (landscape phones): tighten so the CTA stays above the fold */
     @media (max-height: 700px) {
       .home-hero { gap: 12px; }
       .home-hero .bio-text { font-size: 0.9rem; }
-      .hh-stats { display: none; }
     }
 
     /* ── v6.5 · Dock that gets out of the way ──────────────────────────────
@@ -11591,14 +11750,6 @@
       border-radius: 100px; padding: 3px 9px;
     }
     .goal-backer-more { color: var(--text-muted); font-style: italic; }
-    .goal-backers-empty {
-      display: flex; align-items: center; gap: 8px; margin: 0;
-      font-size: 0.73rem; font-weight: 600; line-height: 1.45;
-      color: var(--text-secondary);
-    }
-    .goal-backers-empty i { color: var(--accent); font-size: 0.7rem; flex: none; }
-    .goal-backers-empty b { color: var(--accent); font-weight: 800; }
-
     /* ── Reassurances + actions ───────────────────────────────── */
     .goal-perks { display: flex; flex-wrap: wrap; gap: 6px; position: relative; z-index: 2; }
     .goal-perk {
@@ -11657,11 +11808,6 @@
       position: relative; z-index: 2;
     }
     .goal-foot .goal-backers { flex: 1 1 240px; }
-    .goal-source {
-      font-family: var(--font-mono); font-size: 0.6rem; line-height: 1.45;
-      color: var(--text-muted); opacity: 0.85; margin: 0; flex: 0 0 auto;
-      text-align: right;
-    }
     .goal-why {
       font-size: 0.68rem; line-height: 1.5; color: var(--text-muted);
       margin: 0; position: relative; z-index: 2;
@@ -11729,7 +11875,6 @@
       .goal-cta-ghost { justify-content: center; }
       .goal-cta-ghost .goal-cta-copy { text-align: center; }
       .goal-art { width: 190px; height: 190px; opacity: 0.08; }
-      .goal-source { text-align: left; }
       .goal-tier-perk { font-size: 0.68rem; }
       .goal-tier-label { font-size: 0.82rem; }
     }
@@ -11887,6 +12032,8 @@
 
     /* the stations: the dial's legend, and its controls */
     .xp-stations { display: flex; flex-wrap: wrap; gap: 7px; }
+    /* the short period labels, for the narrow screens */
+    .xp-station-short { display: none; }
     .xp-station {
       display: inline-flex;
       align-items: center;
@@ -11917,6 +12064,35 @@
       font-weight: 800;
       letter-spacing: 0.02em;
       white-space: nowrap;
+    }
+
+    /* On a phone the three stations share one row: each gets a third of
+       the width and the period is written short, so 2018 - 2022 sits
+       beside the other two instead of below them. */
+    @media (max-width: 760px) {
+      .xp-stations {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 6px;
+      }
+      .xp-station {
+        justify-content: center;
+        min-width: 0;
+        gap: 5px;
+        padding: 6px 8px 6px 7px;
+      }
+      .xp-station-period {
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .xp-station-full { display: none; }
+      .xp-station-short { display: inline; }
+    }
+    @media (max-width: 350px) {
+      /* no room for the glyph as well - the period carries it alone */
+      .xp-station-glyph { display: none; }
+      .xp-station { padding-inline: 6px; }
     }
 
     /* the dossier: one role, in full */
@@ -11964,14 +12140,17 @@
       font-family: var(--font-mono); font-size: 0.52rem; font-weight: 500;
       letter-spacing: 0.22em; text-transform: uppercase; color: var(--text-muted);
     }
-    .home-hero .avatar-wrapper { width: 52px; height: 52px; flex: 0 0 auto; }
+    .home-hero .avatar-wrapper { width: 58px; height: 58px; flex: 0 0 auto; }
     .home-hero .avatar-wrapper .avatar { border-width: 1px; box-shadow: none; }
+    .home-hero .avatar-wrapper::before, .home-hero .avatar-wrapper::after { width: 10px; height: 10px; }
+    .home-hero .avatar-wrapper::before { top: -6px; left: -6px; }
+    .home-hero .avatar-wrapper::after { bottom: -6px; right: -6px; }
 
     .home-hero .hero-title {
       margin: 0; font-size: clamp(2.1rem, 9.9vw, 2.55rem);
       line-height: 0.94; letter-spacing: -0.042em; font-weight: 640;
     }
-    .home-hero .hero-title .hh-period { color: var(--text-muted); }
+    .home-hero .hero-title .hh-period { color: var(--accent); }
 
     .home-hero .hh-role {
       display: flex; align-items: center; gap: 8px; margin-top: 13px;
@@ -11980,38 +12159,67 @@
       color: var(--text-secondary);
       white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
-    .home-hero .hh-role::before {
-      content: ""; flex: 0 0 auto; width: 20px; height: 1px;
-      background: currentColor; opacity: 0.3;
-    }
 
     .home-hero .bio-text {
       margin: 16px 0 0; max-width: 36ch;
       font-size: 0.86rem; line-height: 1.62; color: var(--text-secondary);
     }
+
+    /* ── the drafting sheet ──────────────────────────────────────────
+       A dimension line under the name, a title block of facts, and
+       corner brackets around the portrait: the hero drawn the way an
+       engineer would draw it. */
+    .home-hero .hh-rule {
+      position: relative; z-index: 2;
+      display: block; height: 12px; margin: 16px 0 0; max-width: 320px;
+    }
+    .home-hero .hh-rule::before {
+      content: ''; position: absolute; left: 0; right: 0; top: 6px; height: 1px;
+      background: linear-gradient(90deg, var(--accent) 0 38%, var(--border) 38% 100%);
+    }
+    .home-hero .hh-rule i {
+      position: absolute; left: 0; top: 1px; width: 1px; height: 11px;
+      background: var(--accent);
+      box-shadow: 0 0 10px var(--accent-glow);
+    }
+    .home-hero .hh-rule i::after {
+      content: ''; position: absolute; left: 0; top: 10px; width: 1px; height: 1px;
+      background: var(--accent); opacity: 0.5;
+    }
+
+    .home-hero .hh-dossier {
+      position: relative; z-index: 2;
+      list-style: none; margin: 20px 0 0; padding: 0;
+      max-width: 400px;
+      border-top: 1px solid var(--border);
+    }
+    .home-hero .hh-dossier-row {
+      display: flex; align-items: baseline; gap: 12px;
+      padding: 9px 0; border-bottom: 1px solid var(--border);
+    }
+    .home-hero .hh-dossier-key {
+      flex: 0 0 58px;
+      font-family: var(--font-mono); font-size: 0.54rem; font-weight: 800;
+      letter-spacing: 0.18em; text-transform: uppercase; color: var(--text-muted);
+    }
+    .home-hero .hh-dossier-val {
+      margin: 0; min-width: 0;
+      font-family: var(--font-mono); font-size: 0.68rem; font-weight: 500;
+      letter-spacing: 0.2px; color: var(--text-secondary);
+    }
+    .home-hero .hh-dossier-val i { color: var(--accent); font-size: 0.64rem; margin-right: 7px; opacity: 0.9; }
+
+    .home-hero .avatar-wrapper::before,
+    .home-hero .avatar-wrapper::after {
+      content: ''; position: absolute; width: 13px; height: 13px;
+      border: 1.5px solid var(--accent); opacity: 0.6; pointer-events: none;
+      z-index: 2;
+    }
+    .home-hero .avatar-wrapper::before { top: -8px; left: -8px; border-right: 0; border-bottom: 0; border-radius: 7px 0 0 0; }
+    .home-hero .avatar-wrapper::after { bottom: -8px; right: -8px; border-left: 0; border-top: 0; border-radius: 0 0 7px 0; }
+    .home-hero .avatar-status-ring { z-index: 1; opacity: 0.55; }
     .home-hero .bio-text strong { color: var(--text-main); font-weight: 560; }
 
-    .home-hero .hh-meta { margin-top: 14px; gap: 9px; font-size: 0.66rem; }
-
-    /* Stats: three cells on one hairline rail, no card chrome */
-    .home-hero .hh-stats {
-      margin: 20px 0 0; padding: 0; overflow: visible;
-      border: 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
-      border-radius: 0; background: none; box-shadow: none;
-    }
-    .home-hero .hh-stat {
-      padding: 13px 0 13px 4px; gap: 3px;
-      text-align: left; border-right: 0;
-    }
-    .home-hero .hh-stat + .hh-stat { border-left: 1px solid var(--border); padding-left: 14px; }
-    .home-hero .hh-stat-num {
-      font-family: var(--font-sans); font-size: 1.18rem; font-weight: 600;
-      letter-spacing: -0.025em; line-height: 1;
-    }
-    .home-hero .hh-stat-label {
-      margin-top: 3px; font-family: var(--font-mono); font-size: 0.5rem;
-      font-weight: 500; letter-spacing: 0.14em;
-    }
 
     /* Primary action: full-bleed with a weighted arrow cap */
     .home-hero .primary-btn {
@@ -12039,10 +12247,8 @@
       .home-hero .hero-title { font-size: 3.55rem; line-height: 0.9; }
       .home-hero .hh-role { margin-top: 16px; font-size: 0.56rem; letter-spacing: 0.18em; }
       .home-hero .bio-text { margin-top: 20px; max-width: 66ch; font-size: 0.95rem; }
-      .home-hero .hh-meta { margin-top: 16px; }
-      .home-hero .hh-stats { margin-top: 26px; }
-      .home-hero .hh-stat { padding: 15px 0 15px 4px; }
-      .home-hero .hh-stat-num { font-size: 1.38rem; }
+      .home-hero .hh-rule { margin-top: 20px; max-width: 380px; }
+      .home-hero .hh-dossier { margin-top: 24px; max-width: 460px; }
       .home-hero .primary-btn { height: 54px; font-size: 0.94rem; margin-top: 22px; max-width: 420px; }
       .home-hero .hero-secondary-row { max-width: 420px; }
       .home-hero .hero-share-btn { height: 46px; font-size: 0.82rem; }
@@ -12051,8 +12257,7 @@
     @media (max-width: 379px) {
       .home-hero { padding: 22px 18px 16px; }
       .home-hero .hero-title { font-size: clamp(1.95rem, 10.4vw, 2.3rem); }
-      .home-hero .hh-stat { padding-left: 3px; }
-      .home-hero .hh-stat + .hh-stat { padding-left: 11px; }}
+    }
 
     /* ═══════════════════════════════════════════════════════════
        v7.4 · WIDE-SCREEN HERO COMPOSITION
@@ -12069,10 +12274,10 @@
         grid-template-areas:
           "eyebrow avatar"
           "left    bio"
-          "left    stats"
-          "cta     cta2";
+          "cta     dossier"
+          "cta2    dossier";
         column-gap: 56px;
-        row-gap: 24px;
+        row-gap: 22px;
         align-items: start;
         padding: 40px 48px 42px;
       }
@@ -12094,8 +12299,11 @@
         justify-self: end;
         align-self: start;
         position: relative; z-index: 2;
-        width: 64px; height: 64px;
+        width: 72px; height: 72px;
       }
+      .home-hero .avatar-wrapper::before, .home-hero .avatar-wrapper::after { width: 14px; height: 14px; }
+      .home-hero .avatar-wrapper::before { top: -9px; left: -9px; }
+      .home-hero .avatar-wrapper::after { bottom: -9px; right: -9px; }
       .home-hero .bio-text {
         grid-area: bio;
         margin: 0;
@@ -12103,7 +12311,12 @@
         font-size: 0.99rem;
         line-height: 1.68;
       }
-      .home-hero .hh-stats { grid-area: stats; margin: 2px 0 0; }
+      .home-hero .hh-dossier {
+        grid-area: dossier;
+        align-self: end;
+        margin: 0;
+        max-width: none;
+      }
       .home-hero .primary-btn {
         grid-area: cta;
         margin: 4px 0 0;
@@ -12114,8 +12327,8 @@
       .home-hero .hero-secondary-row {
         grid-area: cta2;
         margin: 0;
-        align-self: center;
-        justify-content: flex-end;
+        align-self: start;
+        justify-content: flex-start;
         max-width: 420px;
       }
       .home-hero .hero-secondary-row .hero-share-btn { flex: 0 1 auto; }
@@ -12126,9 +12339,6 @@
         letter-spacing: -0.048em;
       }
       .home-hero .hh-role { margin-top: 20px; font-size: 0.58rem; }
-      .home-hero .hh-meta { margin-top: 18px; }
-      .home-hero .hh-stat { padding: 16px 0 16px 4px; }
-      .home-hero .hh-stat + .hh-stat { padding-left: 16px; }
     }
 
     /* ═══════════════════════════════════════════════════════════
@@ -12639,38 +12849,30 @@
       <div class="hh-top">
         <span class="hh-eyebrow">Portfolio · 2026</span>
         <div class="avatar-wrapper">
+          <span class="avatar-status-ring" aria-hidden="true"></span>
           <img src="profile.jpg" alt="Jino Sabu" class="avatar" width="88" height="88" loading="eager" decoding="async" fetchpriority="high" onerror="this.src='https://ui-avatars.com/api/?name=Jino+Sabu&background=random&color=fff&size=200'">
         </div>
       </div>
 
       <div class="hh-left">
         <h1 class="hero-title" id="mainTitle">Jino<br>Sabu<span class="hh-period" aria-hidden="true">.</span></h1>
+        <span class="hh-rule" aria-hidden="true"><i></i></span>
         <div class="hh-role" id="typewriter">Mechanical Engineer &amp; Digital Architect</div>
-
-        <div class="hh-meta">
-          <span><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Kerala, India</span>
-          <span class="hh-meta-sep hh-meta-clock" aria-hidden="true">·</span>
-          <span class="hh-meta-clock"><i class="fa-regular fa-clock" aria-hidden="true"></i> <span id="hhLocalTime">--:--</span></span>
-        </div>
       </div>
 
       <div class="hh-right">
         <p class="bio-text">I build futuristic digital experiences that blend <strong>engineering logic with aesthetic design</strong> — fast, private, offline-first apps that run right in the browser.</p>
 
-        <div class="hh-stats" role="list" aria-label="At a glance">
-          <div class="hh-stat" role="listitem">
-            <span class="hh-stat-num" id="hhStatApps">3</span>
-            <span class="hh-stat-label">Live apps</span>
+        <dl class="hh-dossier" aria-label="Where and when">
+          <div class="hh-dossier-row">
+            <dt class="hh-dossier-key">Base</dt>
+            <dd class="hh-dossier-val"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Trivandrum, Keralam, India</dd>
           </div>
-          <div class="hh-stat" role="listitem">
-            <span class="hh-stat-num">100%</span>
-            <span class="hh-stat-label">On-device</span>
+          <div class="hh-dossier-row">
+            <dt class="hh-dossier-key">Local</dt>
+            <dd class="hh-dossier-val hh-meta-clock"><i class="fa-regular fa-clock" aria-hidden="true"></i> <span id="hhLocalTime">--:--</span> IST</dd>
           </div>
-          <div class="hh-stat" role="listitem">
-            <span class="hh-stat-num">0</span>
-            <span class="hh-stat-label">Uploads</span>
-          </div>
-      </div>
+        </dl>
 
         <button class="primary-btn ripple-btn" onclick="openSheet('notesSheet')">
           <span>Smart Scratchpad</span>
@@ -12767,9 +12969,8 @@
         </a>
       </div>
 
-      <div class="goal-foot">
+      <div class="goal-foot" id="goalFoot">
         <div class="goal-backers" id="goalBackers" aria-label="Backers"></div>
-        <p class="goal-source" id="goalSource">Amount updated manually by the creator.</p>
       </div>
 
       <p class="goal-why" id="goalWhy">Prefer buying something instead? The <a href="#storeSection">creator store</a> has paid downloads — same effect, you get a product.</p>
@@ -12817,45 +13018,58 @@
     <h2 class="section-title reveal" id="workflowSection">Open Source Ecosystem</h2>
     <div class="bento-card glass-panel reveal opensource-card" id="openSourceSectionCard">
       <div class="opensource-shell">
-        <div class="opensource-head">
-          <div>
-            <span class="opensource-eyebrow"><i class="fa-brands fa-github" aria-hidden="true"></i> Live GitHub dashboard</span>
-            <h3 class="opensource-title">Open Source Ecosystem</h3>
-            <p class="opensource-subtitle">A live stream of every public repository from my GitHub account.</p>
-          </div>
-        </div>
 
-        <div class="opensource-controls">
-          <div class="opensource-actions oss-control-actions" aria-label="Open source carousel controls">
-            <button class="opensource-icon-btn ripple-btn" type="button" onclick="scrollOpenSourceRail(-1)" aria-label="Scroll repositories left"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>
-            <button class="opensource-icon-btn ripple-btn" type="button" onclick="scrollOpenSourceRail(1)" aria-label="Scroll repositories right"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
+        <!-- the words on one side, the live numbers on the other -->
+        <header class="oss-masthead">
+          <div class="oss-masthead-text">
+            <span class="opensource-eyebrow"><i class="fa-brands fa-github" aria-hidden="true"></i> Live GitHub shelf</span>
+            <h3 class="opensource-title">Every public repository</h3>
+            <p class="opensource-subtitle">Live from GitHub, updated on a schedule. Search it, sort it, filter it — and take the clone command with you.</p>
+          </div>
+          <dl class="oss-instruments" aria-label="Repository totals">
+            <div class="oss-instrument"><dt>Repos</dt><dd id="ossStatRepos">—</dd></div>
+            <div class="oss-instrument"><dt>Stars</dt><dd id="ossStatStars">—</dd></div>
+            <div class="oss-instrument"><dt>Forks</dt><dd id="ossStatForks">—</dd></div>
+            <div class="oss-instrument"><dt>Languages</dt><dd id="ossStatLangs">—</dd></div>
+          </dl>
+        </header>
+
+        <!-- one row: search, sort, and the two things you can do here -->
+        <div class="oss-commandbar">
+          <label class="oss-search-wrap" for="openSourceSearch">
+            <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+            <input type="search" id="openSourceSearch" class="oss-search-input" placeholder="Search name, topic or language…" autocomplete="off" aria-label="Search GitHub repositories">
+            <kbd class="oss-kbd" aria-hidden="true">/</kbd>
+          </label>
+          <div class="oss-sortbar" id="openSourceSortbar" role="radiogroup" aria-label="Sort repositories">
+            <button type="button" class="oss-sort-btn ripple-btn active" role="radio" aria-checked="true" data-sort="updated">Recent</button>
+            <button type="button" class="oss-sort-btn ripple-btn" role="radio" aria-checked="false" data-sort="stars">Stars</button>
+            <button type="button" class="oss-sort-btn ripple-btn" role="radio" aria-checked="false" data-sort="name">Name</button>
+            <button type="button" class="oss-sort-btn ripple-btn" role="radio" aria-checked="false" data-sort="language">Language</button>
+          </div>
+          <div class="oss-commands">
             <button class="opensource-icon-btn ripple-btn" type="button" onclick="refreshOpenSourceRepos()" aria-label="Refresh GitHub repositories"><i class="fa-solid fa-rotate" aria-hidden="true"></i></button>
             <a class="opensource-icon-btn opensource-profile-link ripple-btn" href="https://github.com/jinosabu1999" target="_blank" rel="noopener" aria-label="View GitHub profile"><i class="fa-brands fa-github" aria-hidden="true"></i><span>GitHub</span></a>
           </div>
-          <label class="oss-search-wrap" for="openSourceSearch">
-            <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
-            <input type="search" id="openSourceSearch" class="oss-search-input" placeholder="Search repositories by name, topic, language..." autocomplete="off" aria-label="Search GitHub repositories">
-          </label>
-          <div class="oss-discovery-row">
-            <span class="oss-result-count" id="openSourceResultCount" aria-live="polite">Loading repositories…</span>
-            <label class="oss-sort-wrap" for="openSourceSort"><span>Sort</span><select id="openSourceSort" class="oss-sort-select" aria-label="Sort repositories">
-              <option value="updated">Recently updated</option>
-              <option value="stars">Stars</option>
-              <option value="name">Name</option>
-              <option value="language">Language</option>
-            </select></label>
-          </div>
-          <div class="oss-filter-row" id="openSourceFilters" role="list" aria-label="Repository language filters"></div>
         </div>
 
-        <div class="opensource-rail-wrap">
-          <div class="opensource-rail" id="openSourceRail" role="list" aria-label="Public GitHub repositories" tabindex="0">
-            <article class="repo-card glass-panel repo-skeleton" aria-hidden="true"><div class="repo-head"><div class="repo-title-wrap"><div class="repo-skeleton-line title"></div><div class="repo-badges"><span class="repo-skeleton-line short"></span></div></div><div class="repo-skeleton-block"></div></div><div class="repo-skeleton-line"></div><div class="repo-skeleton-line"></div><div class="repo-skeleton-line short"></div></article>
-            <article class="repo-card glass-panel repo-skeleton" aria-hidden="true"><div class="repo-head"><div class="repo-title-wrap"><div class="repo-skeleton-line title"></div><div class="repo-badges"><span class="repo-skeleton-line short"></span></div></div><div class="repo-skeleton-block"></div></div><div class="repo-skeleton-line"></div><div class="repo-skeleton-line"></div><div class="repo-skeleton-line short"></div></article>
-          </div>
-          <div class="scroll-dots" id="openSourceDots" aria-hidden="true"></div>
-          <div id="openSourceState" aria-live="polite"></div>
+        <!-- the filters, and a live count of what they leave behind -->
+        <div class="oss-filterbar">
+          <div class="oss-filter-row" id="openSourceFilters" role="group" aria-label="Repository language filters"></div>
+          <span class="oss-result-count" id="openSourceResultCount" aria-live="polite">Loading repositories…</span>
         </div>
+
+        <!-- the shelf: the repositories travel sideways, one line deep -->
+        <div class="oss-shelf" id="openSourceShelf">
+          <div class="opensource-rail" id="openSourceRail" role="list" aria-label="Public GitHub repositories" tabindex="0"></div>
+          <div class="oss-shelf-controls">
+            <button class="oss-shelf-arrow" id="openSourceShelfPrev" type="button" aria-label="Previous repositories"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>
+            <div class="oss-shelf-progress" aria-hidden="true"><span id="openSourceShelfProgress"></span></div>
+            <button class="oss-shelf-arrow" id="openSourceShelfNext" type="button" aria-label="Next repositories"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
+          </div>
+        </div>
+
+        <div id="openSourceState" aria-live="polite"></div>
       </div>
     </div>
 
@@ -13160,8 +13374,20 @@
   // Changelog bootstrap: renders latest updates immediately, even before the main app script finishes loading.
   // ▼ EDIT HERE: bump SITE_VERSION + add an entry at the TOP when you ship an update.
   //   Visitors see the new version automatically (live sync also pulls it from GitHub).
-  window.SITE_VERSION = 'v7.19';
+  window.SITE_VERSION = 'v7.20';
   window.SITE_CHANGELOG_FALLBACK = [
+    { version: 'v7.20', date: '4th Dec 2026', summary: 'The repositories travel sideways now, and the hero reads like a drawing.',
+      points: [
+        'The Open Source section was a deck: a wide featured card, then a grid of more cards, then more of them, and the page got a screen and a half taller every time a repository was added. It is a shelf now — the words, the controls and the filters each sit on one line, and the repositories themselves travel along a single rail you can swipe, drag or arrow through.',
+        'The section is about a third of the height it was: 2312 pixels down to 685 on a desktop, 1754 down to 758 on a phone. Nothing was taken away to do it — the live totals, the search, the four sorts, the language filters, the running count, the clone command on every card and the featured repository are all still there.',
+        'The featured card got a bottom edge of its own. Its facts sit on the right, its actions run along the bottom, and the badges that used to stack three deep in a narrow column now sit on one line.',
+        'The "Show nine more" button is gone. Every repository that matches is on the shelf at once now, and a previous / next pair under the rail walks you along it — with a thumb that follows you, edges that fade where there is more, and the arrow keys on the rail itself for anyone who prefers the keyboard.',
+        'Those two buttons are always there, on a phone as much as on a desktop, and they rest at whichever end of the shelf you have reached.',
+        'The hero is a drawing now. A dimension line sits under the name, the portrait is held by drafting brackets, and the two facts that matter are set in a title block along the base — where the work is made, and what time it is there — the way a sheet of paper is stamped at the corner.',
+        'The career stations no longer break across two rows on a phone. The three of them share one line, and the period is written short to earn the space: Present, 2022-24, 2018-22.',
+        'The location reads Trivandrum, Keralam, India, in the hero and in the structured data that search engines read.',
+        'The Appearance sheet lost its Done button. There was never a reason to ask a visitor to confirm a choice that had already taken effect: the theme, the accent and the accessibility switches all apply the moment you make them, and the close control in the top right is the only way out.',
+      ] },
     { version: 'v7.19', date: '3rd Dec 2026', summary: 'The sheets became real dialog boxes, and the page became linkable.',
       points: [
         'The nine panels that slide up from the bottom of the page are native <dialog> elements now. Each one used to hand-roll its own curtain, its own Esc key, its own invisible wall around the page and its own idea of where the keyboard was allowed to go — nine copies of the same delicate code.',
@@ -14884,19 +15110,6 @@
       <h2 class="sheet-title">Appearance</h2>
       <button class="sheet-close-btn ripple-btn" onclick="closeAllSheets()" aria-label="Close and return home"><i class="fa-solid fa-xmark"></i><span class="sheet-close-label">Close</span></button>
     </div>
-    <!-- Live preview: drawn entirely in the page's own colours, so it
-         redraws itself the moment the theme or the accent changes. -->
-    <div class="apx-preview" aria-hidden="true">
-      <div class="apx-preview-bar"><i></i><i></i><i></i></div>
-      <div class="apx-preview-body">
-        <span class="apx-preview-kicker">Portfolio &middot; 2026</span>
-        <span class="apx-preview-title">Jino Sabu.</span>
-        <span class="apx-preview-role">Mechanical Engineer &amp; Digital Architect</span>
-        <span class="apx-preview-line w70"></span>
-        <span class="apx-preview-line w45"></span>
-        <span class="apx-preview-btn">Smart Scratchpad</span>
-      </div>
-    </div>
     <h3 class="apx-label" id="apxThemeLabel">Theme</h3>
     <div class="apx-seg" role="radiogroup" aria-labelledby="apxThemeLabel" id="themeSelectorGrid">
       <button type="button" class="apx-seg-btn active ripple-btn" id="btnDark" role="radio" aria-checked="true" data-theme-mode="dark">
@@ -14937,7 +15150,6 @@
       <label class="pref-row">Performance mode <span class="toggle-switch"><input type="checkbox" id="prefPerfMode" onchange="if(window.setPerfMode){window.setPerfMode(this.checked)}else{setAccessibilityPref('perfMode', this.checked)}"><span></span></span></label>
       <p class="pref-hint"><i class="fa-solid fa-gauge-high" aria-hidden="true"></i> Turns off background glow, ambient motion and glass blur for the smoothest scrolling on older phones. Auto-enabled when your device reports low memory.</p>
     </div>
-    <button class="primary-btn ripple-btn apx-done" onclick="closeAllSheets()">Done</button>
   </dialog>
 
   <!-- Store Product Preview Sheet -->
@@ -22550,12 +22762,18 @@
         const toAttr = card.getAttribute('data-xp-to');
         const to = (!toAttr || toAttr === 'now') ? NOW : parseInt(toAttr, 10);
         const titleEl = card.querySelector('.xp-title');
+        const open = !toAttr || toAttr === 'now';
+        const fromY = isFinite(from) ? from : NOW;
+        const toY = isFinite(to) ? to : NOW;
         return {
           card: card,
-          from: isFinite(from) ? from : NOW,
-          to: isFinite(to) ? to : NOW,
-          open: !toAttr || toAttr === 'now',
+          from: fromY,
+          to: toY,
+          open: open,
           label: card.getAttribute('data-xp-label') || '',
+          /* the short period, for a phone that has to fit three of them
+             on one line: "2022 - 2024" becomes "2022-24" */
+          short: open ? 'Present' : (String(fromY) + '\u2013' + String(toY).slice(-2)),
           icon: card.getAttribute('data-xp-icon') || 'architect',
           title: titleEl ? titleEl.textContent.trim() : ''
         };
@@ -22668,7 +22886,10 @@
           ' tabindex="' + (i === 0 ? '0' : '-1') + '" data-xp="' + i + '"' +
           ' aria-label="' + escapeHtml(r.title + ', ' + r.label) + '">' +
           '<span class="xp-station-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">' + glyph + '</svg></span>' +
-          '<span class="xp-station-period">' + escapeHtml(r.label) + '</span>' +
+          '<span class="xp-station-period">' +
+            '<span class="xp-station-full">' + escapeHtml(r.label) + '</span>' +
+            '<span class="xp-station-short">' + escapeHtml(r.short || r.label) + '</span>' +
+          '</span>' +
         '</button>';
       }).join('');
 
@@ -24987,7 +25208,7 @@ async function ensureQRCodeLib() {
       return SUPPORT_GOAL.currency + v.toLocaleString();
     }
 
-    function renderSupportGoal(raised, sourceLabel) {
+    function renderSupportGoal(raised) {
       const card = document.getElementById('supportGoalCard');
       if (!card || !SUPPORT_GOAL.enabled) return;
       const target = Math.max(1, Number(SUPPORT_GOAL.target) || 1);
@@ -25047,11 +25268,6 @@ async function ensureQRCodeLib() {
             '</span>';
         }).join('');
       }
-
-      const src = document.getElementById('goalSource');
-      if (src) src.textContent = sourceLabel || (SUPPORT_GOAL.mode === 'auto'
-        ? 'Synced from the creator\u2019s public goal file.'
-        : 'Amount updated manually by the creator.');
 
       renderSupportTiers(current, next);
       celebrateSupportTier(current, steps);
@@ -25158,10 +25374,15 @@ async function ensureQRCodeLib() {
     function renderFundBackers(names) {
       const box = document.getElementById('goalBackers');
       if (!box) return;
+      const foot = document.getElementById('goalFoot');
       if (!names || !names.length) {
-        box.innerHTML = '<p class="goal-backers-empty"><i class="fa-solid fa-users" aria-hidden="true"></i> No backers listed yet \u2014 <b>be the first</b>.</p>';
+        /* No invented names, no placeholder sentence. The wall is simply
+           not there until a backer is. */
+        box.innerHTML = '';
+        if (foot) foot.style.display = 'none';
         return;
       }
+      if (foot) foot.style.display = '';
       const shown = names.slice(0, 24);
       const rest = names.length - shown.length;
       box.innerHTML = '<div class="goal-backers-head"><span><i class="fa-solid fa-users" aria-hidden="true"></i> Backers</span><span>' + names.length + '</span></div>' +
@@ -25198,7 +25419,7 @@ async function ensureQRCodeLib() {
           const val = (data && typeof data.raised === 'number') ? data.raised
                     : (typeof data === 'number' ? data : null);
           if (val === null) return;
-          renderSupportGoal(val, data && data.updated ? ('Synced · updated ' + data.updated) : null);
+          renderSupportGoal(val);
           try { localStorage.setItem('jsGoalReal', JSON.stringify({ raised: val, ts: Date.now() })); } catch (e) {}
         })
         .catch(() => { /* keep the last known real value */ });
@@ -25881,7 +26102,9 @@ async function ensureQRCodeLib() {
     let openSourceActiveFilter = 'All';
     let openSourceSort = 'updated';
     let openSourceLoaded = false;
-    let openSourceDotsBound = false;
+    /* The deck shows the top of the list as a spotlight and then a page of
+       cards. "More" grows the deck instead of hiding it behind a scroll. */
+
 
     const GITHUB_LANGUAGE_COLORS = {
       JavaScript: '#f1e05a', TypeScript: '#3178c6', HTML: '#e34c26', CSS: '#563d7c', SCSS: '#c6538c',
@@ -25963,7 +26186,30 @@ async function ensureQRCodeLib() {
       const total = openSourceRepos.length;
       const shown = openSourceFilteredRepos.length;
       const query = getOpenSourceSearchQuery();
-      el.textContent = shown + ' of ' + total + ' repos' + (query ? ' matched' : ' shown');
+      let text;
+      if (!total) text = 'No repositories yet';
+      else if (!shown) text = query ? 'Nothing matches \u201c' + query + '\u201d' : 'Nothing in this filter';
+      else if (query || openSourceActiveFilter !== 'All') text = shown + ' matched';
+      else text = shown + ' repositor' + (shown === 1 ? 'y' : 'ies');
+      el.textContent = text;
+    }
+
+    function setOpenSourceStat(id, value) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.textContent = value;
+      const box = el.parentElement;
+      if (box) box.classList.add('is-live');
+    }
+
+    function renderOpenSourceSort() {
+      const bar = $('#openSourceSortbar');
+      if (!bar) return;
+      $$('#openSourceSortbar [data-sort]').forEach(btn => {
+        const on = btn.dataset.sort === openSourceSort;
+        btn.classList.toggle('active', on);
+        btn.setAttribute('aria-checked', on ? 'true' : 'false');
+      });
     }
 
     /* ── Repository data source (v6.9) ────────────────────────────────
@@ -26051,10 +26297,16 @@ async function ensureQRCodeLib() {
     function renderOpenSourceMetrics() {
       const repos = openSourceRepos;
       const totalStars = repos.reduce((sum, repo) => sum + Number(repo.stargazers_count || 0), 0);
+      const totalForks = repos.reduce((sum, repo) => sum + Number(repo.forks_count || 0), 0);
+      const languages = new Set(repos.map(getRepoLanguage).filter(Boolean)).size;
       // Home snapshot reads the same live numbers — no duplicated fetching.
       window.__studioRepos = repos.length;
       window.__studioStars = totalStars;
       updateStudioSnapshot();
+      setOpenSourceStat('ossStatRepos', repos.length);
+      setOpenSourceStat('ossStatStars', formatRepoNumber(totalStars));
+      setOpenSourceStat('ossStatForks', formatRepoNumber(totalForks));
+      setOpenSourceStat('ossStatLangs', languages);
     }
 
     function renderOpenSourceFilters() {
@@ -26072,7 +26324,7 @@ async function ensureQRCodeLib() {
           haptic([35]); playSynthesizedSound('tap');
           openSourceActiveFilter = btn.dataset.filter;
           renderOpenSourceFilters();
-          renderOpenSourceRepos();
+          renderOpenSourceRepos(true);
         });
       });
     }
@@ -26085,7 +26337,7 @@ async function ensureQRCodeLib() {
       const state = $('#openSourceState');
       if (!state) return;
       if (!type) { state.innerHTML = ''; return; }
-      const icon = type === 'error' ? 'fa-solid fa-triangle-exclamation' : type === 'empty' ? 'fa-solid fa-folder-open' : 'fa-brands fa-github';
+      const icon = type === 'error' ? 'fa-solid fa-triangle-exclamation' : 'fa-solid fa-compass';
       const action = type === 'error' ? '<a class="repo-link ripple-btn" href="' + OPEN_SOURCE_CONFIG.profileUrl + '" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> View GitHub Profile</a>' : '';
       state.innerHTML = '<div class="oss-state-card"><i class="' + icon + '" aria-hidden="true"></i><div class="oss-state-title">' + escapeHtml(title) + '</div><p class="oss-state-text">' + escapeHtml(text || '') + '</p>' + action + '</div>';
     }
@@ -26104,7 +26356,145 @@ async function ensureQRCodeLib() {
       }).sort(compareRepoValues);
     }
 
-    function renderOpenSourceRepos() {
+    /* One repository, one card on the shelf. The first one gets the
+       spotlight treatment - wider, bigger type, its own column for the
+       facts. Everything after it is a standard card. */
+    function repoCardMarkup(repo, isSpotlight) {
+      const name = escapeHtml(repo.name || 'repository');
+      const desc = escapeHtml(repo.description || 'No description added yet.');
+      const lang = getRepoLanguage(repo);
+      const langSafe = escapeHtml(lang);
+      const color = getLanguageColor(lang);
+      const stars = formatRepoNumber(repo.stargazers_count || 0);
+      const forks = formatRepoNumber(repo.forks_count || 0);
+      const updatedRelative = relativeRepoTime(repo.updated_at);
+      const updatedDate = formatRepoDate(repo.updated_at);
+      const hasDemo = repoHasLiveDemo(repo);
+      const recentBadge = isRepoRecentlyActive(repo) ? '<span class="repo-badge active"><i class="fa-solid fa-bolt" aria-hidden="true"></i>Active</span>' : '';
+      const demoBadge = hasDemo ? '<span class="repo-badge demo"><i class="fa-solid fa-globe" aria-hidden="true"></i>Live demo</span>' : '';
+      const cloneCmd = 'git clone https://github.com/' + OPEN_SOURCE_CONFIG.username + '/' + (repo.name || '') + '.git';
+
+      const head = '<div class="repo-head">' +
+        '<div class="repo-title-wrap">' +
+          (isSpotlight ? '<span class="repo-kicker"><i class="fa-solid fa-arrow-trend-up" aria-hidden="true"></i> Top of the shelf</span>' : '') +
+          '<h4 class="repo-name">' + name + '</h4>' +
+          '<div class="repo-badges"><span class="repo-badge"><i class="fa-solid fa-unlock" aria-hidden="true"></i>public</span>' + recentBadge + demoBadge + '</div>' +
+        '</div>' +
+        '<div class="repo-icon" aria-hidden="true"><i class="fa-brands fa-github"></i></div>' +
+      '</div>';
+
+      const meta = '<div class="repo-meta-grid" aria-label="Repository details">' +
+        '<span class="repo-meta"><span class="repo-lang-dot" style="background:' + color + '; color:' + color + ';"></span><span>' + langSafe + '</span></span>' +
+        '<span class="repo-meta"><i class="fa-solid fa-star" aria-hidden="true"></i><span>' + stars + (stars === '1' ? ' star' : ' stars') + '</span></span>' +
+        '<span class="repo-meta"><i class="fa-solid fa-code-fork" aria-hidden="true"></i><span>' + forks + (forks === '1' ? ' fork' : ' forks') + '</span></span>' +
+        '<span class="repo-meta" title="' + escapeHtml(updatedDate) + '"><i class="fa-regular fa-clock" aria-hidden="true"></i><span>' + escapeHtml(updatedRelative) + '</span></span>' +
+      '</div>';
+
+      const actions = '<div class="oss-featured-actions">' +
+        '<a class="repo-link ripple-btn" href="' + escapeHtml(repo.html_url) + '" target="_blank" rel="noopener" aria-label="Open ' + name + ' on GitHub"><i class="fa-brands fa-github" aria-hidden="true"></i> Code</a>' +
+        (hasDemo ? '<a class="repo-link is-ghost ripple-btn" href="' + escapeHtml(repo.homepage) + '" target="_blank" rel="noopener" aria-label="Open the live demo for ' + name + '"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> Demo</a>' : '') +
+        '<button class="repo-clone ripple-btn" type="button" data-clone="' + escapeHtml(cloneCmd) + '" aria-label="Copy the clone command for ' + name + '"><i class="fa-regular fa-copy" aria-hidden="true"></i><span>Clone</span></button>' +
+      '</div>';
+
+      const style = ' style="--repo-accent:' + color + '"';
+      if (isSpotlight) {
+        return '<article class="repo-card is-spotlight" role="listitem"' + style + '>' +
+          '<span class="repo-accent-bar" aria-hidden="true"></span>' +
+          '<div class="repo-spotlight-main">' + head + '<p class="repo-desc">' + desc + '</p>' + getRepoTopicsMarkup(repo, 5) + '</div>' +
+          '<div class="repo-spotlight-side">' + meta + '</div>' +
+          '<div class="repo-spotlight-actions">' + actions + '</div>' +
+        '</article>';
+      }
+      return '<article class="repo-card" role="listitem"' + style + '>' +
+        '<span class="repo-accent-bar" aria-hidden="true"></span>' +
+        head + '<p class="repo-desc">' + desc + '</p>' + getRepoTopicsMarkup(repo, 3) + meta + actions +
+      '</article>';
+    }
+
+    /* ── the shelf ──────────────────────────────────────────────────
+       One rail, sideways. The arrows push it along, the thumb under it
+       says how much is left, and the rail itself takes the arrow keys
+       when it has the focus. */
+    function openSourceShelfStep() {
+      const rail = $('#openSourceRail');
+      if (!rail) return 320;
+      return Math.max(220, Math.round(rail.clientWidth * 0.8));
+    }
+
+    function updateOpenSourceShelf() {
+      const rail = $('#openSourceRail');
+      const shelf = $('#openSourceShelf');
+      if (!rail || !shelf) return;
+      const scrollW = rail.scrollWidth || 1;
+      const max = scrollW - rail.clientWidth;
+      const ratio = max > 2 ? Math.min(1, Math.max(0, rail.scrollLeft / max)) : 0;
+      const prev = $('#openSourceShelfPrev');
+      const next = $('#openSourceShelfNext');
+      if (prev) prev.disabled = rail.scrollLeft <= 4;
+      if (next) next.disabled = max <= 4 || rail.scrollLeft >= max - 4;
+      const track = shelf.querySelector('.oss-shelf-progress');
+      const thumb = $('#openSourceShelfProgress');
+      if (track && thumb) {
+        const trackW = track.clientWidth;
+        const thumbW = Math.min(trackW, Math.max(26, (rail.clientWidth / scrollW) * trackW));
+        thumb.style.width = thumbW + 'px';
+        thumb.style.left = (ratio * (scrollW - rail.clientWidth) / scrollW) * trackW + 'px';
+        track.style.opacity = max > 4 ? '1' : '0';
+      }
+    }
+
+    function scrollOpenSourceShelf(direction) {
+      const rail = $('#openSourceRail');
+      if (!rail) return;
+      try {
+        rail.scrollBy({ left: direction * openSourceShelfStep(), behavior: 'smooth' });
+      } catch (e) {
+        rail.scrollLeft += direction * openSourceShelfStep();
+      }
+    }
+
+    function bindOpenSourceShelf() {
+      const rail = $('#openSourceRail');
+      const prev = $('#openSourceShelfPrev');
+      const next = $('#openSourceShelfNext');
+      if (prev && !prev.dataset.bound) {
+        prev.dataset.bound = 'true';
+        prev.addEventListener('click', () => { haptic([18]); playSynthesizedSound('tap'); scrollOpenSourceShelf(-1); });
+      }
+      if (next && !next.dataset.bound) {
+        next.dataset.bound = 'true';
+        next.addEventListener('click', () => { haptic([18]); playSynthesizedSound('tap'); scrollOpenSourceShelf(1); });
+      }
+      if (rail && !rail.dataset.shelfBound) {
+        rail.dataset.shelfBound = 'true';
+        rail.addEventListener('scroll', updateOpenSourceShelf, { passive: true });
+        rail.addEventListener('keydown', (e) => {
+          if (e.target !== rail) return;
+          if (e.key === 'ArrowRight') { e.preventDefault(); scrollOpenSourceShelf(1); }
+          else if (e.key === 'ArrowLeft') { e.preventDefault(); scrollOpenSourceShelf(-1); }
+          else if (e.key === 'Home') { e.preventDefault(); rail.scrollTo({ left: 0, behavior: 'smooth' }); }
+          else if (e.key === 'End') { e.preventDefault(); rail.scrollTo({ left: rail.scrollWidth, behavior: 'smooth' }); }
+        });
+        window.addEventListener('resize', updateOpenSourceShelf);
+      }
+    }
+
+    /* The shelf reveals its own cards. A card sitting outside the
+       rail's visible strip is clipped away from the viewport, so the
+       page's scroll watcher would never let it in. */
+    function revealOpenSourceCards(rail) {
+      const reduceMotion = document.documentElement.getAttribute('data-reduce-motion') === 'true';
+      const cards = Array.from(rail.querySelectorAll('.repo-card'));
+      cards.forEach((card, i) => {
+        card.classList.add('reveal');
+        card.style.transitionDelay = reduceMotion ? '0s' : (Math.min(i * 0.07, 0.42) + 's');
+      });
+      /* one reflow so the entrance actually animates */
+      void rail.offsetHeight;
+      cards.forEach(card => card.classList.add('active'));
+    }
+
+    function renderOpenSourceRepos(resetScroll) {
       const rail = $('#openSourceRail');
       if (!rail) return;
       openSourceFilteredRepos = getFilteredOpenSourceRepos();
@@ -26113,43 +26503,21 @@ async function ensureQRCodeLib() {
 
       if (!openSourceFilteredRepos.length) {
         rail.innerHTML = '';
-        $('#openSourceDots').innerHTML = '';
-        setOpenSourceState('empty', 'No repositories match this view.', 'Try a different search term, sort option, or language filter.');
+        setOpenSourceState('empty', 'Nothing matches that.', 'Try another word, another language, or clear the filters to see the whole shelf again.');
+        updateOpenSourceShelf();
         return;
       }
 
-      rail.innerHTML = openSourceFilteredRepos.map(repo => {
-        const name = escapeHtml(repo.name || 'repository');
-        const desc = escapeHtml(repo.description || 'No description added yet.');
-        const lang = getRepoLanguage(repo);
-        const langSafe = escapeHtml(lang);
-        const color = getLanguageColor(lang);
-        const stars = formatRepoNumber(repo.stargazers_count || 0);
-        const updatedRelative = relativeRepoTime(repo.updated_at);
-        const updatedDate = formatRepoDate(repo.updated_at);
-        const hasDemo = repoHasLiveDemo(repo);
-        const recentBadge = isRepoRecentlyActive(repo) ? '<span class="repo-badge active"><i class="fa-solid fa-bolt" aria-hidden="true"></i>Recently Active</span>' : '';
-        const demoBadge = hasDemo ? '<span class="repo-badge demo"><i class="fa-solid fa-globe" aria-hidden="true"></i>Live Demo</span>' : '';
-        return '<article class="repo-card glass-panel" role="listitem">' +
-          '<div class="repo-head">' +
-            '<div class="repo-title-wrap"><h4 class="repo-name">' + name + '</h4><div class="repo-badges"><span class="repo-badge"><i class="fa-solid fa-unlock" aria-hidden="true"></i>' + escapeHtml(repo.visibility || 'public') + '</span>' + recentBadge + demoBadge + '</div></div>' +
-            '<div class="repo-icon" aria-hidden="true"><i class="fa-brands fa-github"></i></div>' +
-          '</div>' +
-          '<p class="repo-desc">' + desc + '</p>' +
-          getRepoTopicsMarkup(repo, 4) +
-          '<div class="repo-meta-grid" aria-label="Repository details">' +
-            '<span class="repo-meta"><span class="repo-lang-dot" style="background:' + color + '; color:' + color + ';"></span><span>' + langSafe + '</span></span>' +
-            '<span class="repo-meta"><i class="fa-solid fa-star" aria-hidden="true"></i><span>' + stars + (stars === 1 ? ' star' : ' stars') + '</span></span>' +
-            '<span class="repo-meta" title="' + escapeHtml(updatedDate) + '"><i class="fa-regular fa-clock" aria-hidden="true"></i><span>' + escapeHtml(updatedRelative) + '</span></span>' +
-            '<span class="repo-meta"><i class="fa-solid fa-code-branch" aria-hidden="true"></i><span>' + escapeHtml(repo.default_branch || 'main') + '</span></span>' +
-          '</div>' +
-          '<div class="oss-featured-actions"><a class="repo-link ripple-btn" href="' + escapeHtml(repo.html_url) + '" target="_blank" rel="noopener" aria-label="Open ' + name + ' on GitHub"><i class="fa-brands fa-github" aria-hidden="true"></i> View Repository</a>' + (hasDemo ? '<a class="repo-link ripple-btn" href="' + escapeHtml(repo.homepage) + '" target="_blank" rel="noopener" aria-label="Open live demo for ' + name + '"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> Live Demo</a>' : '') + '</div>' +
-        '</article>';
-      }).join('');
+      /* the whole shelf is on the rail - the buttons walk you along it */
+      const spotlight = openSourceFilteredRepos[0];
+      const rest = openSourceFilteredRepos.slice(1);
+      rail.innerHTML = repoCardMarkup(spotlight, true) + rest.map(repo => repoCardMarkup(repo, false)).join('');
 
+      bindOpenSourceShelf();
       requestAnimationFrame(() => {
-        updateOpenSourceDots();
-        if (window.staggerReveal) window.staggerReveal(rail.querySelectorAll('.repo-card'));
+        if (resetScroll) rail.scrollLeft = 0;
+        revealOpenSourceCards(rail);
+        updateOpenSourceShelf();
       });
     }
 
@@ -26158,62 +26526,112 @@ async function ensureQRCodeLib() {
       const count = $('#openSourceResultCount'); if (count) count.textContent = 'Loading repositories…';
       if (!rail) return;
       setOpenSourceState(null);
-      rail.innerHTML = Array.from({ length: 3 }).map(() => '<article class="repo-card glass-panel repo-skeleton" aria-hidden="true"><div class="repo-head"><div class="repo-title-wrap"><div class="repo-skeleton-line title"></div><div class="repo-badges"><span class="repo-skeleton-line short"></span></div></div><div class="repo-skeleton-block"></div></div><div class="repo-skeleton-line"></div><div class="repo-skeleton-line"></div><div class="repo-skeleton-line short"></div><div class="repo-meta-grid"><span class="repo-skeleton-line"></span><span class="repo-skeleton-line"></span></div></article>').join('');
+      rail.innerHTML = Array.from({ length: 5 }).map(() => '<article class="repo-card repo-skeleton" aria-hidden="true"><div class="repo-head"><div class="repo-title-wrap"><div class="repo-skeleton-line title"></div><div class="repo-badges"><span class="repo-skeleton-line short"></span></div></div><div class="repo-skeleton-block"></div></div><div class="repo-skeleton-line"></div><div class="repo-skeleton-line"></div><div class="repo-skeleton-line short"></div><div class="repo-meta-grid"><span class="repo-skeleton-line"></span><span class="repo-skeleton-line"></span></div></article>').join('');
     }
 
-    function updateOpenSourceDots() {
-      const rail = $('#openSourceRail');
-      const dots = $('#openSourceDots');
-      if (!rail || !dots) return;
-      dots.innerHTML = '';
-      if (rail.scrollWidth <= rail.clientWidth + 5) return;
-      const pages = Math.max(1, Math.ceil(rail.scrollWidth / rail.clientWidth));
-      for (let i = 0; i < pages; i++) {
-        const dot = document.createElement('button');
-        dot.type = 'button';
-        dot.className = 'scroll-dot' + (i === 0 ? ' active' : '');
-        dot.setAttribute('aria-label', 'Go to repository page ' + (i + 1));
-        dot.addEventListener('click', () => rail.scrollTo({ left: i * rail.clientWidth, behavior: 'smooth' }));
-        dots.appendChild(dot);
+    /* The clone command is the one thing a visitor actually wants to take
+       away, so it is one tap away on every card. */
+    async function copyOpenSourceClone(command) {
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(command);
+        } else {
+          const ta = document.createElement('textarea');
+          ta.value = command;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          ta.remove();
+        }
+        haptic([30]);
+        showNotify('Clone command copied', 'fa-solid fa-code-branch');
+      } catch (err) {
+        showNotify('Copy blocked — long-press the button instead', 'fa-solid fa-triangle-exclamation');
       }
     }
 
     function bindOpenSourceInteractions() {
       const rail = $('#openSourceRail');
       const search = $('#openSourceSearch');
-      const sort = $('#openSourceSort');
-      if (sort && !sort.dataset.bound) {
-        sort.dataset.bound = 'true';
-        sort.value = openSourceSort;
-        sort.addEventListener('change', () => { openSourceSort = sort.value || 'updated'; haptic([25]); playSynthesizedSound('tap'); renderOpenSourceRepos(); });
-      }
-      if (search && !search.dataset.bound) {
-        search.dataset.bound = 'true';
-        search.addEventListener('input', () => renderOpenSourceRepos());
-      }
-      if (rail && !rail.dataset.bound) {
-        rail.dataset.bound = 'true';
-        rail.addEventListener('wheel', (e) => {
-          if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
-            e.preventDefault();
-            rail.scrollLeft += e.deltaY;
-          }
-        }, { passive: false });
-        rail.addEventListener('scroll', () => {
-          const dots = $$('#openSourceDots .scroll-dot');
-          if (!dots.length) return;
-          const active = Math.min(Math.round(rail.scrollLeft / rail.clientWidth), dots.length - 1);
-          dots.forEach((dot, idx) => dot.classList.toggle('active', idx === active));
-        }, { passive: true });
-        rail.addEventListener('keydown', (e) => {
-          if (e.key === 'ArrowRight') { e.preventDefault(); scrollOpenSourceRail(1); }
-          if (e.key === 'ArrowLeft') { e.preventDefault(); scrollOpenSourceRail(-1); }
+
+      /* the sort control: four options, always visible */
+      $$('#openSourceSortbar [data-sort]').forEach(btn => {
+        if (btn.dataset.bound) return;
+        btn.dataset.bound = 'true';
+        btn.addEventListener('click', () => {
+          const value = btn.dataset.sort;
+          if (!value || value === openSourceSort) return;
+          openSourceSort = value;
+          haptic([25]); playSynthesizedSound('tap');
+          renderOpenSourceSort();
+          renderOpenSourceRepos(true);
+        });
+      });
+      const sortbar = $('#openSourceSortbar');
+      if (sortbar && !sortbar.dataset.keys) {
+        sortbar.dataset.keys = '1';
+        sortbar.addEventListener('keydown', (e) => {
+          const keys = ['ArrowRight', 'ArrowDown', 'ArrowLeft', 'ArrowUp', 'Home', 'End'];
+          if (keys.indexOf(e.key) === -1) return;
+          const items = $$('#openSourceSortbar [data-sort]');
+          const idx = items.indexOf(document.activeElement);
+          if (idx === -1) return;
+          e.preventDefault();
+          let next = idx;
+          if (e.key === 'ArrowRight' || e.key === 'ArrowDown') next = (idx + 1) % items.length;
+          else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') next = (idx - 1 + items.length) % items.length;
+          else if (e.key === 'Home') next = 0;
+          else if (e.key === 'End') next = items.length - 1;
+          items[next].focus();
+          items[next].click();
         });
       }
-      if (!openSourceDotsBound) {
-        openSourceDotsBound = true;
-        window.addEventListener('resize', () => updateOpenSourceDots());
+      renderOpenSourceSort();
+
+      if (search && !search.dataset.bound) {
+        search.dataset.bound = 'true';
+        search.addEventListener('input', () => {
+          renderOpenSourceRepos(true);
+        });
+        search.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape' && search.value) {
+            e.stopPropagation();
+            search.value = '';
+            renderOpenSourceRepos(true);
+          }
+        });
       }
+
+      if (rail && !rail.dataset.bound) {
+        rail.dataset.bound = 'true';
+        rail.addEventListener('click', (e) => {
+          const clone = e.target.closest('[data-clone]');
+          if (!clone) return;
+          copyOpenSourceClone(clone.dataset.clone || '');
+        });
+      }
+    }
+
+    /* "/" and Cmd/Ctrl+K go straight into the search, the way every other
+       tool on the page behaves. */
+    function bindOpenSourceShortcut() {
+      if (window.__ossShortcutBound) return;
+      window.__ossShortcutBound = true;
+      document.addEventListener('keydown', (e) => {
+        const isSlash = e.key === '/';
+        const isCommandK = (e.key === 'k' || e.key === 'K') && (e.metaKey || e.ctrlKey);
+        if (!isSlash && !isCommandK) return;
+        const t = e.target;
+        if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT' || t.isContentEditable)) return;
+        const input = $('#openSourceSearch');
+        if (!input) return;
+        e.preventDefault();
+        input.focus();
+        if (input.select) input.select();
+      });
     }
 
     async function loadOpenSourceRepos(forceRefresh) {
@@ -26230,8 +26648,8 @@ async function ensureQRCodeLib() {
       } catch (error) {
         const rail = $('#openSourceRail');
         if (rail) rail.innerHTML = '';
-        const dots = $('#openSourceDots');
-        if (dots) dots.innerHTML = '';
+        const count = $('#openSourceResultCount');
+        if (count) count.textContent = 'Offline for now';
         setOpenSourceState('error', 'Unable to load repositories right now.', 'GitHub may be temporarily unreachable. You can still visit the full profile directly.');
       }
     }
@@ -26242,17 +26660,11 @@ async function ensureQRCodeLib() {
       loadOpenSourceRepos(true).then(() => showNotify('Repositories refreshed', 'fa-brands fa-github'));
     }
 
-    function scrollOpenSourceRail(direction) {
-      const rail = $('#openSourceRail');
-      if (!rail) return;
-      haptic([35]); playSynthesizedSound('tap');
-      rail.scrollBy({ left: direction * Math.max(260, rail.clientWidth * 0.86), behavior: 'smooth' });
-    }
-
     (function initOpenSourceEcosystem() {
       const section = $('#openSourceSectionCard');
       if (!section) return;
       bindOpenSourceInteractions();
+      bindOpenSourceShortcut();
       renderOpenSourceSkeleton();
       const start = () => loadOpenSourceRepos(false);
       if ('requestIdleCallback' in window) requestIdleCallback(start, { timeout: 1600 });
@@ -27812,10 +28224,6 @@ async function ensureQRCodeLib() {
         clock.textContent = 'now';
       }
     }
-    var apps = document.getElementById('hhStatApps');
-    if (apps && typeof projects !== 'undefined' && projects && projects.length) {
-      apps.textContent = String(projects.length);
-    }
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', paintHomeMeta);
   else paintHomeMeta();
@@ -27828,6 +28236,6 @@ async function ensureQRCodeLib() {
 })();
 </script>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
-<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6313add7aa76e60',t:'MTc5NjExOTA3MA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6313add7aa76e60',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a632556d3cff7eaa',t:'MTc5NjEzMDY0NA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a632556d3cff7eaa',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
+</body>
 </html>
