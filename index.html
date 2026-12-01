@@ -786,31 +786,114 @@
     .t-desc { font-size: 0.9rem; color: var(--text-secondary); line-height: 1.55; }
 
     /* ═══════════════════════════════════════════════════════════
-       FOOTER, SITEMAP & SCROLL CONTROLS
+       FOOTER — a signed-off block: who this is, what is true about
+       this page, where everything lives, and the line at the bottom.
        ═══════════════════════════════════════════════════════════ */
-    .site-footer { 
-      margin-top: 48px; padding: 32px 20px 140px; 
-      border-top: 1px solid var(--border); 
-      text-align: center; color: var(--text-muted); 
+    .site-footer {
+      margin-top: 56px; padding: 0 20px 150px;
+      color: var(--text-muted); text-align: left;
+      position: relative;
     }
-    .footer-metrics { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-bottom: 20px; }
-    .footer-metric-pill { 
-      font-family: var(--font-mono); font-size: 0.8rem; 
-      display: inline-flex; align-items: center; gap: 8px; 
-      background: var(--surface-solid); padding: 8px 14px; 
-      border-radius: 100px; border: 1px solid var(--border); 
-      box-shadow: inset 0 1px 1px var(--border-glow); 
-      color: var(--text-muted); transition: all 0.3s; cursor: default;
+    .footer-inner {
+      max-width: 880px; margin: 0 auto; padding-top: 40px;
+      border-top: 1px solid var(--border);
+      display: grid; grid-template-columns: minmax(0, 1fr);
+      gap: 26px 52px;
     }
-    .footer-metric-pill i { color: var(--accent); }
-    .footer-sitemap {
-      display: flex; flex-wrap: wrap; justify-content: center; gap: 8px;
-      margin-bottom: 20px; font-size: 0.82rem; font-weight: 600;
+    /* v7.23 - the brand block is gone. The footer's top line now carries
+       the promise on the left and the two numbers the page can actually
+       prove on the right, and the three navigation columns get the whole
+       width underneath them. */
+    .footer-topline {
+      display: flex; flex-wrap: wrap; align-items: center;
+      justify-content: space-between; gap: 12px 20px;
     }
-    .footer-sitemap-link { color: var(--text-muted); text-decoration: none; cursor: pointer; font-size: 0.74rem; padding: 7px 13px; transition: color 0.2s, transform 0.2s, border-color 0.2s; }
-    .footer-sitemap-link:hover, .footer-sitemap-link:focus-visible { color: var(--accent); border-color: var(--accent); transform: translateY(-1px); }
-    .footer-pill-btn { font-family: var(--font-mono); font-weight: 600; }
-    .footer-text { font-size: 0.85rem; opacity: 0.7; }
+    .footer-metrics { display: flex; flex-wrap: wrap; gap: 10px; }
+    .footer-metric-pill {
+      font-family: var(--font-mono); font-size: 0.78rem;
+      position: relative;
+      display: inline-flex; flex-direction: column; align-items: flex-start; gap: 4px;
+      background: rgba(var(--surface-rgb), 0.45); padding: 10px 14px;
+      border-radius: 14px; border: 1px solid var(--border);
+      color: var(--text-muted); transition: border-color 0.25s, background 0.25s; cursor: default;
+      min-width: 0;
+    }
+    .footer-metric-head { display: inline-flex; align-items: center; gap: 7px; padding-right: 14px; }
+    .footer-metric-pill i { color: var(--accent); font-size: 0.68rem; }
+    .footer-metric-key {
+      font-size: 0.52rem; font-weight: 800; letter-spacing: 0.16em;
+      text-transform: uppercase; color: var(--text-muted);
+    }
+    .footer-metric-val { color: var(--text-main); font-weight: 700; font-variant-numeric: tabular-nums; }
+    /* v7.22 - the three columns share one row at every width. On a phone
+       that means each one gets a third of the screen, so the icons step
+       aside and let the labels have the room. */
+    .footer-nav { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px 10px; }
+    @media (min-width: 620px) { .footer-nav { gap: 26px 28px; } }
+    .footer-nav-col { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+    .footer-nav-head {
+      margin: 0 0 11px; padding-bottom: 9px; border-bottom: 1px solid var(--border);
+      font-family: var(--font-mono); font-size: 0.54rem; font-weight: 800;
+      letter-spacing: 0.18em; text-transform: uppercase; color: var(--text-muted);
+    }
+    .footer-sitemap-link, .footer-out-link {
+      display: inline-flex; align-items: center; gap: 9px;
+      color: var(--text-secondary); text-decoration: none; cursor: pointer;
+      font-family: inherit; font-size: 0.82rem; font-weight: 600; letter-spacing: -0.006em;
+      padding: 7px 10px; margin-left: -10px; border-radius: 10px;
+      border: 1px solid transparent; background: none; text-align: left;
+      transition: color 0.2s, background 0.2s, border-color 0.2s;
+    }
+    .footer-sitemap-link i, .footer-out-link i {
+      color: var(--text-muted); font-size: 0.7rem; width: 14px; flex: none;
+      text-align: center; transition: color 0.2s;
+    }
+    .footer-sitemap-link:hover, .footer-sitemap-link:focus-visible,
+    .footer-out-link:hover, .footer-out-link:focus-visible {
+      color: var(--accent-text); background: var(--accent); border-color: var(--accent);
+    }
+    .footer-sitemap-link:hover i, .footer-sitemap-link:focus-visible i,
+    .footer-out-link:hover i, .footer-out-link:focus-visible i { color: var(--accent-text); }
+    /* On a phone the three columns share one row, so each one gets a
+       third of the screen: the icons step aside and the labels get the
+       room. This sits after the rules above so it wins. */
+    @media (max-width: 619px) {
+      .footer-nav-head {
+        font-size: 0.5rem; letter-spacing: 0.13em; margin-bottom: 9px; padding-bottom: 8px;
+      }
+      .footer-sitemap-link, .footer-out-link {
+        font-size: 0.7rem; letter-spacing: -0.012em; gap: 0;
+        padding: 6px 4px; margin-left: -4px;
+        align-items: flex-start; line-height: 1.35; overflow-wrap: break-word;
+      }
+      .footer-sitemap-link i, .footer-out-link i { display: none; }
+    }
+    .footer-base {
+      max-width: 880px; margin: 36px auto 0; padding-top: 20px;
+      border-top: 1px solid var(--border);
+      display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px;
+      justify-content: space-between;
+    }
+    .footer-claims {
+      margin: 0; display: inline-flex; align-items: center; gap: 7px;
+      font-size: 0.71rem; font-weight: 700; color: var(--text-muted);
+    }
+    .footer-claims i { color: var(--accent); font-size: 0.68rem; }
+    .footer-base-tail { display: inline-flex; align-items: center; gap: 10px; margin-left: auto; }
+    .footer-text { margin: 0; font-size: 0.79rem; color: var(--text-muted); }
+    .site-footer .jx-footer-version { margin-left: 0; }
+    .footer-top-btn {
+      display: inline-flex; align-items: center; gap: 7px;
+      font-family: var(--font-mono); font-size: 0.66rem; font-weight: 800;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--text-muted); background: rgba(var(--surface-rgb), 0.45);
+      border: 1px solid var(--border); border-radius: 100px;
+      padding: 8px 14px; cursor: pointer;
+      transition: color 0.2s, background 0.2s, border-color 0.2s;
+    }
+    .footer-top-btn:hover, .footer-top-btn:focus-visible {
+      color: var(--accent-text); background: var(--accent); border-color: var(--accent);
+    }
     :where(#introSection, #workflowSection, #experienceSection, #testimonialsSection, #projectsSection, #storeSection, #contactSection) { scroll-margin-top: 92px; }
 
     .scroll-fab { 
@@ -7194,6 +7277,34 @@
       background: var(--accent);
       opacity: 0.75;
     }
+    /* v7.23 - a recent update is a heading first. The version, the date
+       and the headline are what you see; the long notes are one click
+       away, folded under the heading they belong to. */
+    .jcl-entry--brief { display: block; padding: 0; }
+    .jcl-brief {
+      display: flex; align-items: center; gap: 12px;
+      padding: 12px 14px; cursor: pointer; list-style: none;
+      transition: background 0.2s;
+    }
+    .jcl-brief::-webkit-details-marker { display: none; }
+    .jcl-brief::marker { content: ''; }
+    .jcl-brief:hover { background: rgba(var(--surface-rgb), 0.55); }
+    .jcl-brief:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+    .jcl-brief-copy { display: flex; flex-direction: column; gap: 3px; min-width: 0; flex: 1 1 auto; }
+    @media (max-width: 620px) {
+      .jcl-brief { align-items: flex-start; }
+      .jcl-brief .jcl-version-badge { margin-top: 2px; }
+    }
+    .jcl-brief .changelog-summary { margin: 0; font-size: 0.88rem; line-height: 1.35; }
+    .jcl-brief .changelog-date { font-size: 0.64rem; }
+    .jcl-brief-caret {
+      flex: none; color: var(--text-muted); font-size: 0.7rem;
+      transition: transform 0.22s ease;
+    }
+    .jcl-entry--brief[open] .jcl-brief-caret { transform: rotate(180deg); }
+    .jcl-entry--brief[open] .jcl-brief { border-bottom: 1px solid var(--border); }
+    .jcl-brief-body { padding: 0 14px 13px 14px; }
+    .jcl-brief-body .changelog-points { padding-top: 11px; border-top: 0; }
     .jcl-muted { color: var(--text-muted); font-size: 0.8em; }
 
     /* ── Footer version label ────────────────────────────────── */
@@ -7395,6 +7506,48 @@
       margin-bottom: 10px;
     }
 
+    /* ── Toolkit launcher (v7.22) ─────────────────────────────────
+       Nine tools in a flat grid had no shape: the launcher answered
+       "what is here" but never "what is in it". The tools are now
+       grouped by what they are for, and every tile carries one
+       honest line about what is actually inside it on this device. */
+    /* The toolkit button polish below makes every button in the sheet a
+       999px pill. The launcher is a grid of cards, so it opts back out. */
+    #vibeSheet .jx-tool-tile {
+      border-radius: 20px; min-height: 122px; white-space: normal; line-height: normal;
+    }
+    #vibeSheet .jx-tool-wide {
+      border-radius: 20px; min-height: 0; white-space: normal; line-height: normal;
+    }
+    #vibeSheet .jx-tool-continue {
+      border-radius: 18px; min-height: 0; white-space: normal; line-height: normal;
+    }
+    .jx-tools-launcher { max-width: 1120px; }
+    .jx-tools-groups { display: flex; flex-direction: column; gap: 22px; }
+    @media (min-width: 900px) {
+      .jx-tools-groups {
+        display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 26px 44px; align-items: start;
+      }
+    }
+    .jx-tool-group { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+    .jx-tool-group-head {
+      margin: 0; display: flex; align-items: center; gap: 12px;
+      font-family: var(--font-mono); font-size: 0.54rem; font-weight: 800;
+      letter-spacing: 0.2em; text-transform: uppercase; color: var(--text-muted);
+    }
+    .jx-tool-group-head::after {
+      content: ''; flex: 1; height: 1px; min-width: 14px;
+      background: linear-gradient(90deg, var(--border), transparent);
+    }
+    .jx-tool-group-grid {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px;
+    }
+    @media (min-width: 640px) {
+      .jx-tool-group-grid { grid-template-columns: repeat(auto-fill, minmax(152px, 1fr)); gap: 12px; }
+    }
+    @media (max-width: 380px) { .jx-tool-group-grid { gap: 8px; } }
+
     /* Continue-where-you-left-off banner */
     .jx-tool-continue {
       display: flex; align-items: center; gap: 12px;
@@ -7423,22 +7576,20 @@
     .jx-continue-copy { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
     .jx-continue-copy small { font-size: 0.6rem; font-weight: 850; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); }
     .jx-continue-copy strong { font-size: 0.92rem; font-weight: 850; letter-spacing: -0.01em; }
-
-    /* Compact 3-column tool grid */
-    .jx-tools-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 10px;
+    .jx-continue-status {
+      font-family: var(--font-mono); font-size: 0.62rem; font-weight: 700;
+      letter-spacing: 0.02em; color: var(--text-secondary); margin-top: 1px;
     }
-    @media (min-width: 640px) {
-      .jx-tools-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }}
+
+    /* Tool tiles */
     .jx-tool-tile {
       position: relative;
       display: flex; flex-direction: column;
-      align-items: center; justify-content: center;
-      gap: 9px;
+      align-items: center; justify-content: flex-start;
+      gap: 7px;
       text-align: center;
-      padding: 16px 6px 13px;
+      padding: 14px 6px 12px;
+      min-height: 122px;
       border-radius: 20px;
       border: 1px solid var(--border);
       background: linear-gradient(165deg, rgba(var(--surface-rgb), 0.8), rgba(var(--surface-rgb), 0.48));
@@ -7472,15 +7623,14 @@
       box-shadow: inset 0 0 0 1px rgba(var(--tile), 0.3);
     }
     [data-theme="light"] .jx-tile-icon { filter: saturate(1.5) brightness(0.78); }
-    .jx-tile-name { width: 100%; font-size: 0.72rem; font-weight: 800; letter-spacing: -0.01em; line-height: 1.15; }
-    .jx-tile-recent {
-      position: absolute; top: 8px; right: 8px;
-      font-size: 0.52rem; font-weight: 900;
-      letter-spacing: 0.07em; text-transform: uppercase;
-      color: var(--accent);
-      background: var(--accent-glow);
-      border: 1px solid var(--border-strong);
-      padding: 2px 6px; border-radius: 999px;
+    .jx-tile-name {
+      width: 100%; margin-top: auto; font-size: 0.72rem; font-weight: 800;
+      letter-spacing: -0.01em; line-height: 1.15;
+    }
+    .jx-tile-status {
+      width: 100%; font-family: var(--font-mono); font-size: 0.55rem; font-weight: 700;
+      letter-spacing: 0.01em; line-height: 1.25; color: var(--text-muted);
+      max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
     }
 
     /* Wide Scratchpad feature card */
@@ -7512,44 +7662,39 @@
     /* On-device privacy footer */
     .jx-tools-foot {
       display: flex; align-items: center; justify-content: center; gap: 7px;
-      padding: 2px 0 0;
+      padding: 6px 0 0;
       font-size: 0.66rem; font-weight: 700;
       color: var(--text-muted);
+      text-align: center;
     }
     .jx-tools-foot i { color: var(--accent); }
 
-    .bottom-sheet.open .jx-tool-tile { animation: jxTileIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) backwards; }
-    .bottom-sheet.open .jx-tool-tile:nth-child(1) { animation-delay: 0.03s; }
-    .bottom-sheet.open .jx-tool-tile:nth-child(2) { animation-delay: 0.06s; }
-    .bottom-sheet.open .jx-tool-tile:nth-child(3) { animation-delay: 0.09s; }
-    .bottom-sheet.open .jx-tool-tile:nth-child(4) { animation-delay: 0.12s; }
-    .bottom-sheet.open .jx-tool-tile:nth-child(5) { animation-delay: 0.15s; }
-    .bottom-sheet.open .jx-tool-tile:nth-child(6) { animation-delay: 0.18s; }
-    .bottom-sheet.open .jx-tool-tile:nth-child(7) { animation-delay: 0.21s; }
-    .bottom-sheet.open .jx-tool-tile:nth-child(8) { animation-delay: 0.24s; }
-    .bottom-sheet.open .jx-tool-tile:nth-child(9) { animation-delay: 0.27s; }
+    .bottom-sheet.open .jx-tool-group { animation: jxTileIn 0.45s cubic-bezier(0.16, 1, 0.3, 1) backwards; }
+    .bottom-sheet.open .jx-tool-group:nth-child(1) { animation-delay: 0.04s; }
+    .bottom-sheet.open .jx-tool-group:nth-child(2) { animation-delay: 0.1s; }
+    .bottom-sheet.open .jx-tool-group:nth-child(3) { animation-delay: 0.16s; }
+    .bottom-sheet.open .jx-tool-group:nth-child(4) { animation-delay: 0.22s; }
     .bottom-sheet.open .jx-tool-continue { animation: jxTileIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) 0.05s backwards; }
     .bottom-sheet.open .jx-tool-wide { animation: jxTileIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) 0.3s backwards; }
     .bottom-sheet.open .jx-tools-foot { animation: fadeIn 0.5s ease-out 0.4s backwards; }
     @keyframes jxTileIn { from { opacity: 0; transform: translateY(14px) scale(0.97); } to { opacity: 1; transform: none; } }
     #toolkitTabWrap[hidden] { display: none !important; }
     @media (max-width: 380px) {
-      .jx-tools-grid { gap: 8px; }
-      .jx-tool-tile { padding: 13px 4px 11px; }
+      .jx-tool-tile { padding: 12px 4px 10px; min-height: 112px; }
       .jx-tile-icon { width: 42px; height: 42px; font-size: 1.05rem; }
       .jx-tile-name { font-size: 0.66rem; }}
     @media (prefers-reduced-motion: reduce) {
-      .jx-tool-tile, .jx-tool-wide, .jx-tool-continue { transition: none !important; animation: none !important; }
+      .jx-tool-tile, .jx-tool-wide, .jx-tool-continue, .jx-tool-group { transition: none !important; animation: none !important; }
       .jx-tool-tile:hover { transform: none; }
       .jx-tool-back { transition: none !important; }}
-
     /* Honest visitor counter: state dot on the footer pill */
     .footer-metric-pill[data-state="live"]::after,
     .footer-metric-pill[data-state="cache"]::after,
     .footer-metric-pill[data-state="off"]::after {
       content: '';
+      position: absolute; top: 12px; right: 12px;
       width: 7px; height: 7px; flex: none;
-      border-radius: 50%; margin-left: 2px;
+      border-radius: 50%; margin-left: 0;
     }
     .footer-metric-pill[data-state="live"]::after { background: #30d158; box-shadow: 0 0 8px rgba(48, 209, 88, 0.7); }
     .footer-metric-pill[data-state="cache"]::after { background: #ffd60a; }
@@ -12210,8 +12355,11 @@
     .home-hero .avatar-wrapper::after { bottom: -6px; right: -6px; }
 
     .home-hero .hero-title {
-      margin: 0; font-size: clamp(2.1rem, 9.9vw, 2.55rem);
+      margin: 0; font-size: clamp(1.95rem, 9.2vw, 2.45rem);
       line-height: 0.94; letter-spacing: -0.042em; font-weight: 640;
+      /* v7.22 - the name is one line. It is never allowed to wrap,
+         and the type below is sized to fit the column at every width. */
+      white-space: nowrap;
     }
     .home-hero .hero-title .hh-period { color: var(--accent); }
 
@@ -12307,7 +12455,7 @@
        rather than splitting into two columns */
     @media (min-width: 700px) {
       .home-hero { padding: 34px 36px 30px; }
-      .home-hero .hero-title { font-size: 3.55rem; line-height: 0.9; }
+      .home-hero .hero-title { font-size: 3.4rem; line-height: 0.9; }
       .home-hero .hh-role { margin-top: 16px; font-size: 0.56rem; letter-spacing: 0.18em; }
       .home-hero .bio-text { margin-top: 20px; max-width: 66ch; font-size: 0.95rem; }
       .home-hero .hh-rule { margin-top: 20px; max-width: 380px; }
@@ -12397,7 +12545,7 @@
       .home-hero .hero-secondary-row .hero-share-btn { flex: 0 1 auto; }
 
       .home-hero .hero-title {
-        font-size: 4.9rem;
+        font-size: clamp(3.3rem, 5.6vw, 4.5rem);
         line-height: 0.86;
         letter-spacing: -0.048em;
       }
@@ -12918,7 +13066,7 @@
       </div>
 
       <div class="hh-left">
-        <h1 class="hero-title" id="mainTitle">Jino<br>Sabu<span class="hh-period" aria-hidden="true">.</span></h1>
+        <h1 class="hero-title" id="mainTitle">Jino Sabu<span class="hh-period" aria-hidden="true">.</span></h1>
         <span class="hh-rule" aria-hidden="true"><i></i></span>
         <div class="hh-role" id="typewriter">Mechanical Engineer &amp; Digital Architect</div>
       </div>
@@ -13438,8 +13586,26 @@
   // Changelog bootstrap: renders latest updates immediately, even before the main app script finishes loading.
   // ▼ EDIT HERE: bump SITE_VERSION + add an entry at the TOP when you ship an update.
   //   Visitors see the new version automatically (live sync also pulls it from GitHub).
-  window.SITE_VERSION = 'v7.21';
+  window.SITE_VERSION = 'v7.23';
   window.SITE_CHANGELOG_FALLBACK = [
+    { version: 'v7.23', date: '6th Dec 2026', summary: 'The footer stops repeating itself, PayPal points at the right account, and the release notes are headings again.',
+      points: [
+        'The footer had a brand block again \u2014 a monogram, the name, the job title and a sentence about what this page is \u2014 sitting above three columns of links. It is gone. The page already says who this is at the top of it, and saying it twice was noise, not information.',
+        'What is left in the footer is the part that earns its place: the two numbers the page can actually prove, the three columns of places to go, the privacy line, the version and the way back to the top. The numbers moved to the right edge, on the same axis as the way back up.',
+        'The PayPal link was wrong. It pointed at paypal.me/jinosabu, which is not the account \u2014 it is paypal.me/jinosabu1999 now, in the Contribute sheet and in the platform list behind it.',
+        'The recent updates were five long walls of prose. Each one is now a heading \u2014 the version, the date and the headline \u2014 with the notes folded underneath it, so a reader can see what changed in one pass and open the one they care about. The older releases keep their notes open, the way they were.',
+        'Nothing was taken away. The same nine tools, the same scratchpad, the same Creator Fund, the same one-line hero name and the same footer links.',
+      ] },
+    { version: 'v7.22', date: '5th Dec 2026', summary: 'The name is one line, the footer is a signature, and the toolkit is a board.',
+      points: [
+        'The name in the hero was set on two rows by a line break. It is one line now \u2014 Jino Sabu. \u2014 and the type is sized against the column rather than the page, so it still fits at 320 pixels and at 1440.',
+        'The footer was a row of pills with a copyright underneath. It is a signed-off block now: a mark, a name, one honest sentence about what this page is, the two numbers it can actually prove (the local time and the visit count), three columns of places to go, and a base line with the version and a way back to the top.',
+        'The rules in it line up with the content above them instead of stretching across the whole window, so the page ends on the same measure it started on.',
+        'The toolkit was a flat grid of nine names with no shape to it. It is a board now: the tools are grouped by what they are for \u2014 time and focus, tasks and habits, private by design, capture and create \u2014 and every tile carries one honest line about what is actually inside that tool on this device.',
+        'That line is read from the same storage the tools themselves write, so it is never a guess: Focus Timer says how many minutes you focused today, Missions says how many are still open, the Clipboard says how many snippets are on it, and a tool with nothing in it says exactly that.',
+        'The tiles were ellipses. The toolkit turns every button in the sheet into a pill, and the launcher now opts back out \u2014 it is a grid of cards again, with the icon at the top, the name at the bottom, and the live line under it.',
+        'Nothing was taken away. The same nine tools, the same scratchpad, the same continue-where-you-left-off banner and the same note that everything runs on your own device.',
+      ] },
     { version: 'v7.21', date: '5th Dec 2026', summary: 'Paying is a choice now, not a redirect.',
       points: [
         'The Contribute button on the Creator Fund was a link straight to Ko-fi. PayPal was written underneath it in small type and never actually offered \u2014 the label said "Ko-fi \u00b7 PayPal" and the button only ever took you to one of them.',
@@ -13709,6 +13875,22 @@
   ];
   (function renderChangelogBootstrap(){
     var esc = function(v){ return String(v == null ? '' : v).replace(/[&<>"']/g, function(ch){ return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'})[ch]; }); };
+    var briefItem = function(entry){
+      var points = Array.isArray(entry.points) ? entry.points.filter(Boolean) : [];
+      if (!points.length && entry.text) points.push(entry.text);
+      var bullets = points.map(function(p){ return '<li>' + esc(p) + '</li>'; }).join('');
+      return '<details class="jcl-entry jcl-entry--brief">' +
+        '<summary class="jcl-brief">' +
+          '<span class="jcl-version-badge">' + esc(entry.version) + '</span>' +
+          '<span class="jcl-brief-copy">' +
+            '<span class="changelog-summary">' + esc(entry.summary || '') + '</span>' +
+            '<span class="changelog-date">' + esc(entry.date) + '</span>' +
+          '</span>' +
+          '<i class="fa-solid fa-chevron-down jcl-brief-caret" aria-hidden="true"></i>' +
+        '</summary>' +
+        (bullets ? '<div class="jcl-brief-body"><ul class="changelog-points">' + bullets + '</ul></div>' : '') +
+      '</details>';
+    };
     var item = function(entry){
       var points = Array.isArray(entry.points) ? entry.points.filter(Boolean) : [];
       if (!points.length && entry.text) points.push(entry.text);
@@ -13725,7 +13907,7 @@
     };
     var latestWrap = document.getElementById('autoChangelogList');
     var olderWrap = document.getElementById('olderAutoChangelogList');
-    if (latestWrap) latestWrap.innerHTML = window.SITE_CHANGELOG_FALLBACK.slice(0, 5).map(item).join('');
+    if (latestWrap) latestWrap.innerHTML = window.SITE_CHANGELOG_FALLBACK.slice(0, 5).map(briefItem).join('');
     if (olderWrap) olderWrap.innerHTML = window.SITE_CHANGELOG_FALLBACK.slice(5).map(item).join('');
   })();
 </script>
@@ -13734,27 +13916,54 @@
 
   <!-- Footer -->
   <footer class="site-footer reveal" id="contactSection">
-    <div class="footer-metrics">
-      <div class="footer-metric-pill" title="Local Time">
-        <i class="fa-regular fa-clock"></i> 
-        <span id="localTime">--:--:--</span>
+    <div class="footer-inner">
+      <div class="footer-topline">
+        <p class="footer-claims"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> No trackers &middot; No cookies &middot; No accounts</p>
+        <div class="footer-metrics">
+        <div class="footer-metric-pill" title="Local time in Trivandrum">
+          <span class="footer-metric-head"><i class="fa-regular fa-clock" aria-hidden="true"></i><span class="footer-metric-key">Local</span></span>
+          <span class="footer-metric-val" id="localTime">--:--:--</span>
+        </div>
+        <div class="footer-metric-pill" title="Page views, counted without a cookie">
+          <span class="footer-metric-head"><i class="fa-regular fa-eye" aria-hidden="true"></i><span class="footer-metric-key">Visits</span></span>
+          <span class="footer-metric-val" id="visitCount">Counting\u2026</span>
+        </div>
+        </div>
       </div>
-      <div class="footer-metric-pill" title="Privacy-friendly page views">
-        <i class="fa-regular fa-eye"></i>
-        <span id="visitCount">Loading visits...</span>
-      </div>
+
+      <nav class="footer-nav" aria-label="Footer navigation">
+        <div class="footer-nav-col">
+          <h3 class="footer-nav-head">Explore</h3>
+          <a href="#introSection" class="footer-sitemap-link" data-target="introSection"><i class="fa-solid fa-user" aria-hidden="true"></i> Intro</a>
+          <a href="#workflowSection" class="footer-sitemap-link" data-target="workflowSection"><i class="fa-brands fa-github" aria-hidden="true"></i> Open Source</a>
+          <a href="#experienceSection" class="footer-sitemap-link" data-target="experienceSection"><i class="fa-solid fa-briefcase" aria-hidden="true"></i> Experience</a>
+          <a href="#projectsSection" class="footer-sitemap-link" data-target="projectsSection"><i class="fa-solid fa-diagram-project" aria-hidden="true"></i> Projects</a>
+        </div>
+        <div class="footer-nav-col">
+          <h3 class="footer-nav-head">Read &amp; use</h3>
+          <a href="#testimonialsSection" class="footer-sitemap-link" data-target="testimonialsSection"><i class="fa-solid fa-quote-left" aria-hidden="true"></i> Recommen&shy;dations</a>
+          <a href="#storeSection" class="footer-sitemap-link" data-target="storeSection"><i class="fa-solid fa-bag-shopping" aria-hidden="true"></i> Store</a>
+          <button type="button" class="footer-sitemap-link footer-pill-btn" data-sheet="vibeSheet" onclick="openSheet('vibeSheet')"><i class="fa-solid fa-toolbox" aria-hidden="true"></i> Digital Toolkit</button>
+          <button type="button" class="footer-sitemap-link footer-pill-btn" data-sheet="notesSheet" onclick="openSheet('notesSheet')"><i class="fa-solid fa-pen-nib" aria-hidden="true"></i> Scratchpad</button>
+        </div>
+        <div class="footer-nav-col">
+          <h3 class="footer-nav-head">Elsewhere</h3>
+          <a href="https://github.com/jinosabu1999" target="_blank" rel="noopener" class="footer-out-link"><i class="fa-brands fa-github" aria-hidden="true"></i> GitHub</a>
+          <a href="https://www.x.com/jinosabu1999" target="_blank" rel="noopener" class="footer-out-link"><i class="fa-brands fa-x-twitter" aria-hidden="true"></i> X / Twitter</a>
+          <a href="https://www.instagram.com/jinosabu1999" target="_blank" rel="noopener" class="footer-out-link"><i class="fa-brands fa-instagram" aria-hidden="true"></i> Instagram</a>
+          <a href="https://www.youtube.com/@JinoSabu1999" target="_blank" rel="noopener" class="footer-out-link"><i class="fa-brands fa-youtube" aria-hidden="true"></i> YouTube</a>
+          <a href="https://www.threads.com/@jinosabu1999" target="_blank" rel="noopener" class="footer-out-link"><i class="fa-brands fa-threads" aria-hidden="true"></i> Threads</a>
+        </div>
+      </nav>
     </div>
-    <nav class="footer-sitemap" aria-label="Footer navigation">
-      <a href="#introSection" class="footer-sitemap-link footer-metric-pill" data-target="introSection"><i class="fa-solid fa-user"></i> Intro</a>
-      <a href="#workflowSection" class="footer-sitemap-link footer-metric-pill" data-target="workflowSection"><i class="fa-brands fa-github"></i> Open Source</a>
-      <a href="#experienceSection" class="footer-sitemap-link footer-metric-pill" data-target="experienceSection"><i class="fa-solid fa-briefcase"></i> Experience</a>
-      <a href="#testimonialsSection" class="footer-sitemap-link footer-metric-pill" data-target="testimonialsSection"><i class="fa-solid fa-quote-left"></i> Recommendations</a>
-      <a href="#projectsSection" class="footer-sitemap-link footer-metric-pill" data-target="projectsSection"><i class="fa-solid fa-diagram-project"></i> Projects</a>
-      <a href="#storeSection" class="footer-sitemap-link footer-metric-pill" data-target="storeSection"><i class="fa-solid fa-bag-shopping"></i> Store</a>
-      <button class="footer-sitemap-link footer-metric-pill footer-pill-btn" data-sheet="vibeSheet" onclick="openSheet('vibeSheet')"><i class="fa-solid fa-toolbox"></i> Tools</button>
-      <button class="footer-sitemap-link footer-metric-pill footer-pill-btn" data-sheet="notesSheet" onclick="openSheet('notesSheet')"><i class="fa-solid fa-pen-nib"></i> Notes</button>
-    </nav>
-    <p class="footer-text">&copy; <span id="currentYear"></span> Jino Sabu. Engineered for precision. <span class="jx-footer-version" id="siteVersionLabel"></span></p>
+
+    <div class="footer-base">
+      <p class="footer-text">&copy; <span id="currentYear"></span> Jino Sabu &middot; Engineered for precision</p>
+      <span class="footer-base-tail">
+        <span class="jx-footer-version" id="siteVersionLabel"></span>
+        <button type="button" class="footer-top-btn" onclick="scrollToTop()"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i> Top</button>
+      </span>
+    </div>
   </footer>
 
   <!-- Scroll FAB -->
@@ -15177,7 +15386,7 @@
         <span class="pay-btn-copy"><strong>Ko-fi</strong><small>One-time or monthly</small></span>
         <i class="fa-solid fa-arrow-right pay-btn-go" aria-hidden="true"></i>
       </a>
-      <a class="pay-btn ripple-btn" id="payPalBtn" href="https://paypal.me/jinosabu" target="_blank" rel="noopener">
+      <a class="pay-btn ripple-btn" id="payPalBtn" href="https://paypal.me/jinosabu1999" target="_blank" rel="noopener">
         <span class="pay-btn-icon paypal" aria-hidden="true"><i class="fa-brands fa-paypal"></i></span>
         <span class="pay-btn-copy"><strong>PayPal</strong><small>Card or PayPal balance</small></span>
         <i class="fa-solid fa-arrow-right pay-btn-go" aria-hidden="true"></i>
@@ -15531,51 +15740,134 @@
     };
     function jxLastTool() { try { return localStorage.getItem('jxLastTool') || ''; } catch (e) { return ''; } }
 
+    /* ── Toolkit groups (v7.22) ───────────────────────────────────
+       Nine tools in a flat grid had no shape: the launcher answered
+       "what is here" but never "what is in it". The tools are grouped
+       by what they are for, and every tile carries one honest line
+       about what is actually inside it on this device. */
+    const JX_TOOL_GROUPS = [
+      { id: 'jxGroupFocus',   label: 'Time & focus',      tools: ['tabFocus', 'tabStopwatch'] },
+      { id: 'jxGroupTasks',   label: 'Tasks & habits',    tools: ['tabPlan', 'tabCounters'] },
+      { id: 'jxGroupPrivate', label: 'Private by design', tools: ['tabPass', 'tabClip', 'tabData'] },
+      { id: 'jxGroupCapture', label: 'Capture & create',  tools: ['tabScanner', 'tabQR'] }
+    ];
+
+    /* One honest line per tool, read from the same localStorage keys
+       the tools themselves write. A tool with nothing in it says so -
+       nothing here is invented and nothing is estimated. */
+    function jxToolStatus(tabId) {
+      const read = (key) => {
+        try { const v = safeStoreGet(key, []); return Array.isArray(v) ? v : []; } catch (e) { return []; }
+      };
+      const plural = (n, one, many) => n + ' ' + (n === 1 ? one : many);
+      const today = new Date().toISOString().slice(0, 10);
+      try {
+        if (tabId === 'tabFocus') {
+          const s = read('jsFocusSessions').filter(x => x && x.date === today);
+          const mins = s.reduce((a, x) => a + (Number(x.minutes) || 0), 0);
+          return mins ? mins + 'm today' : 'No session yet';
+        }
+        if (tabId === 'tabPlan') {
+          const t = read('jsTasks');
+          const open = t.filter(x => x && !x.done).length;
+          if (open) return open + ' open';
+          return t.length ? 'All clear' : 'Nothing open';
+        }
+        if (tabId === 'tabStopwatch') {
+          const s = read('jsStopwatchSessions');
+          return s.length ? plural(s.length, 'session', 'sessions') : 'No laps yet';
+        }
+        if (tabId === 'tabPass') {
+          const p = read('jsPasswords');
+          return p.length ? plural(p.length, 'key', 'keys') : 'No keys yet';
+        }
+        if (tabId === 'tabClip') {
+          const c = read('jsClipboard');
+          return c.length ? plural(c.length, 'clip', 'clips') : 'Clipboard empty';
+        }
+        if (tabId === 'tabCounters') {
+          const c = read('jsCounters');
+          return c.length ? plural(c.length, 'counter', 'counters') : 'No counters yet';
+        }
+        if (tabId === 'tabScanner') {
+          const h = read('jsScanHistory');
+          return h.length ? plural(h.length, 'scan', 'scans') : 'Nothing scanned';
+        }
+        if (tabId === 'tabQR') {
+          /* QR Studio keeps nothing, so there is no count to show - it
+             says what it makes instead. */
+          return 'Links \u00b7 Wi-Fi \u00b7 vCard';
+        }
+        if (tabId === 'tabData') {
+          const total = read('jsSmartNotes').length + read('jsTasks').length +
+                        read('jsCounters').length + read('jsClipboard').length +
+                        read('jsPasswords').length;
+          return total ? plural(total, 'item', 'items') + ' stored' : 'Nothing stored';
+        }
+      } catch (e) {}
+      return '';
+    }
+
     function renderToolsLauncher() {
       const wrap = document.getElementById('jxToolsLauncher');
       if (!wrap) return;
       const last = jxLastTool();
       const parts = [];
 
-      // Continue-where-you-left-off banner
-      const hasBanner = !!(last && JX_TOOLS[last]);
-      if (hasBanner) {
+      /* Continue where you left off */
+      if (last && JX_TOOLS[last]) {
         const d = JX_TOOLS[last];
+        const st = jxToolStatus(last);
         parts.push(
           '<button class="jx-tool-continue ripple-btn" type="button" onclick="jxOpenTool(\'' + last + '\')">' +
             '<span class="jx-continue-icon"><i class="fa-solid ' + d.icon + '" aria-hidden="true"></i></span>' +
-            '<span class="jx-continue-copy"><small>Continue where you left off</small><strong>' + escapeHtml(d.name) + '</strong></span>' +
+            '<span class="jx-continue-copy"><small>Continue where you left off</small><strong>' + escapeHtml(d.name) + '</strong>' +
+              (st ? '<span class="jx-continue-status">' + escapeHtml(st) + '</span>' : '') +
+            '</span>' +
             '<i class="fa-solid fa-arrow-right jx-continue-arrow" aria-hidden="true"></i>' +
           '</button>'
         );
       }
 
-      // Compact 3×3 grid of the nine tools
-      parts.push('<div class="jx-tools-grid" role="list" aria-label="All tools">');
-      Object.keys(JX_TOOLS).forEach(tabId => {
-        const def = JX_TOOLS[tabId];
-        parts.push(
-          '<button class="jx-tool-tile ripple-btn" type="button" role="listitem" data-tool="' + tabId + '"' +
-          ' style="--tile:' + def.hue + '" title="' + escapeHtml(def.desc) + '" aria-label="' + escapeHtml(def.name) + ' — ' + escapeHtml(def.desc) + '" onclick="jxOpenTool(\'' + tabId + '\')">' +
-          (!hasBanner && tabId === last ? '<span class="jx-tile-recent">Recent</span>' : '') +
-          '<span class="jx-tile-icon"><i class="fa-solid ' + def.icon + '" aria-hidden="true"></i></span>' +
-          '<span class="jx-tile-name">' + escapeHtml(def.name) + '</span>' +
-          '</button>'
-        );
+      /* The nine tools, grouped by what they are for */
+      parts.push('<div class="jx-tools-groups">');
+      JX_TOOL_GROUPS.forEach(g => {
+        parts.push('<section class="jx-tool-group" aria-labelledby="' + g.id + '">');
+        parts.push('<h3 class="jx-tool-group-head" id="' + g.id + '">' + escapeHtml(g.label) + '</h3>');
+        parts.push('<div class="jx-tool-group-grid">');
+        g.tools.forEach(tabId => {
+          const def = JX_TOOLS[tabId];
+          if (!def) return;
+          const st = jxToolStatus(tabId);
+          parts.push(
+            '<button class="jx-tool-tile ripple-btn" type="button" data-tool="' + tabId + '"' +
+            ' style="--tile:' + def.hue + '" title="' + escapeHtml(def.desc) + '"' +
+            ' onclick="jxOpenTool(\'' + tabId + '\')">' +
+              '<span class="jx-tile-icon"><i class="fa-solid ' + def.icon + '" aria-hidden="true"></i></span>' +
+              '<span class="jx-tile-name">' + escapeHtml(def.name) + '</span>' +
+              '<span class="jx-tile-status">' + escapeHtml(st) + '</span>' +
+            '</button>'
+          );
+        });
+        parts.push('</div></section>');
       });
       parts.push('</div>');
 
-      // Wide Scratchpad feature card
+      /* The scratchpad is a notebook, not a tool - it gets its own card */
+      let noteCount = 0;
+      try { const n = safeStoreGet('jsSmartNotes', []); noteCount = Array.isArray(n) ? n.length : 0; } catch (e) {}
       parts.push(
         '<button class="jx-tool-wide ripple-btn" type="button" style="--tile:255,149,0" onclick="closeAllSheets(); setTimeout(() => openSheet(\'notesSheet\'), 240)">' +
           '<span class="jx-tile-icon"><i class="fa-solid fa-pen-nib" aria-hidden="true"></i></span>' +
-          '<span class="jx-wide-copy"><strong>Smart Scratchpad</strong><small>Markdown notes, backlinks, images &amp; export</small></span>' +
+          '<span class="jx-wide-copy"><strong>Smart Scratchpad</strong><small>' +
+            (noteCount ? noteCount + (noteCount === 1 ? ' note' : ' notes') + ' \u00b7 ' : '') +
+            'Markdown, backlinks, images &amp; export</small></span>' +
           '<i class="fa-solid fa-arrow-right jx-continue-arrow" aria-hidden="true"></i>' +
         '</button>'
       );
 
-      // Privacy footer
-      parts.push('<div class="jx-tools-foot"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> Everything runs 100% on your device · works offline</div>');
+      /* Privacy footer */
+      parts.push('<div class="jx-tools-foot"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> Everything runs 100% on your device \u00b7 works offline</div>');
 
       wrap.innerHTML = parts.join('');
     }
@@ -15899,7 +16191,7 @@
       const shouldHit = !countedThisSession && (Date.now() - lastHit) > HIT_THROTTLE_MS;
       const endpoint = 'https://abacus.jasoncameron.dev/' + (shouldHit ? 'hit/' : 'get/') + encodeURIComponent(namespace) + '/' + encodeURIComponent(key);
       const paint = (n, state) => {
-        el.textContent = n.toLocaleString() + ' visits';
+        el.textContent = n.toLocaleString();
         const mine = Number(safeStoreGet('jsMyVisits', 0));
         if (pill) {
           pill.dataset.state = state;
@@ -24506,6 +24798,29 @@ async function ensureQRCodeLib() {
       '</div>';
     }
 
+    /* v7.23 - the five newest releases are headings. The notes are still
+       written and still there; they are simply folded under the heading
+       so the list can be read in one pass. */
+    function renderChangelogBrief(entry) {
+      const version = entry.version || 'HTML';
+      const points = Array.isArray(entry.points) ? entry.points.filter(Boolean) : [];
+      if (!points.length && entry.text) points.push(entry.text);
+      const bullets = points
+        .map(p => '<li>' + escapeHtml(String(p)) + '</li>')
+        .join('');
+      return '<details class="jcl-entry jcl-entry--brief">' +
+        '<summary class="jcl-brief">' +
+          '<span class="jcl-version-badge">' + escapeHtml(version) + '</span>' +
+          '<span class="jcl-brief-copy">' +
+            '<span class="changelog-summary">' + escapeHtml(entry.summary || '') + '</span>' +
+            '<span class="changelog-date">' + escapeHtml(entry.date || '') + '</span>' +
+          '</span>' +
+          '<i class="fa-solid fa-chevron-down jcl-brief-caret" aria-hidden="true"></i>' +
+        '</summary>' +
+        (bullets ? '<div class="jcl-brief-body"><ul class="changelog-points">' + bullets + '</ul></div>' : '') +
+      '</details>';
+    }
+
     function jclRelTime(ts) {
       if (!ts) return 'just now';
       const s = Math.max(0, Math.floor((Date.now() - ts) / 1000));
@@ -24523,7 +24838,7 @@ async function ensureQRCodeLib() {
       const latestWrap = $('#autoChangelogList');
       const olderWrap = $('#olderAutoChangelogList');
       const official = jclSortEntries(jclState.official);
-      if (latestWrap) latestWrap.innerHTML = official.slice(0, 5).map(entry => renderChangelogItem(entry)).join('');
+      if (latestWrap) latestWrap.innerHTML = official.slice(0, 5).map(entry => renderChangelogBrief(entry)).join('');
       if (olderWrap) olderWrap.innerHTML = official.slice(5).map(entry => renderChangelogItem(entry)).join('');
       const vLabel = document.getElementById('jclVersionLabel');
       if (vLabel) vLabel.textContent = jclState.version;
@@ -25432,7 +25747,7 @@ async function ensureQRCodeLib() {
        closes it and #sheet=paymentSheet opens it directly. */
     const SUPPORT_PLATFORMS = {
       kofi:   { name: 'Ko-fi',  url: 'https://ko-fi.com/jinosabu1999', icon: 'fa-solid fa-mug-hot', note: 'One-time or monthly' },
-      paypal: { name: 'PayPal', url: 'https://paypal.me/jinosabu',     icon: 'fa-brands fa-paypal', note: 'Card or PayPal balance' }
+      paypal: { name: 'PayPal', url: 'https://paypal.me/jinosabu1999',     icon: 'fa-brands fa-paypal', note: 'Card or PayPal balance' }
     };
 
     /* Open the contribute sheet, optionally naming the milestone the
@@ -28377,6 +28692,6 @@ async function ensureQRCodeLib() {
 })();
 </script>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6327c993c56a8f5',t:'MTc5NjEzMjI0OA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6327c993c56a8f5',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
 </body>
 </html>
