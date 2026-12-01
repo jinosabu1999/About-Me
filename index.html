@@ -11735,6 +11735,22 @@
     }
     .goal-tier.next .goal-tier-gap { color: var(--accent); }
 
+    /* v7.21 - the milestone cards are buttons. The whole card opens the
+       contribute sheet, so the card itself has to look like something
+       you can press. */
+    .goal-tier {
+      font: inherit; color: inherit; text-align: left; width: 100%;
+      cursor: pointer; appearance: none; -webkit-appearance: none;
+    }
+    .goal-tier:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    .goal-tier-label, .goal-tier-perk, .goal-tier-bar { display: block; }
+    .goal-tier-go {
+      font-size: 0.6rem; color: var(--text-muted); flex: none;
+      align-self: center; margin-left: 4px;
+      transition: transform 0.25s var(--ease-glide), color 0.25s;
+    }
+    .goal-tier:hover .goal-tier-go { color: var(--accent); transform: translateX(3px); }
+
     /* ── Backers wall ─────────────────────────────────────────── */
     .goal-backers { display: flex; flex-direction: column; gap: 7px; min-width: 0; position: relative; z-index: 2; }
     .goal-backers-head {
@@ -11773,6 +11789,9 @@
       position: relative; overflow: hidden;
     }
     .goal-cta:active { transform: scale(0.97); }
+    /* v7.21 - the primary action is a button now, not a link to Ko-fi. */
+    .goal-cta { font-family: inherit; font-size: inherit; cursor: pointer; text-align: left; }
+    .goal-cta:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
     .goal-cta-primary {
       flex: 1 1 auto; justify-content: flex-start; min-width: 0;
       background: var(--accent); color: var(--accent-text);
@@ -11798,6 +11817,50 @@
       border-color: var(--border-strong); color: var(--text-main);
     }
     .goal-cta-ghost i { font-size: 0.95rem; color: var(--accent); flex: none; }
+
+    /* ── Contribute sheet (v7.21) ────────────────────────────────
+       One panel for every way of paying: the Contribute button and
+       each milestone card on the fund land here, and the two
+       platforms sit side by side so the choice is a real one. */
+    .pay-lead { color: var(--text-secondary); font-size: 0.9rem; margin: 0 0 18px; line-height: 1.55; }
+    .pay-context {
+      display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+      border: 1px solid var(--border); border-radius: 14px;
+      background: rgba(var(--surface-rgb), 0.45);
+      padding: 10px 13px; margin: 0 0 16px;
+    }
+    .pay-context[hidden] { display: none; }
+    .pay-context-chip {
+      font-size: 0.58rem; font-weight: 900; letter-spacing: 1px; text-transform: uppercase;
+      color: var(--accent-text); background: var(--accent); border-radius: 100px; padding: 3px 9px;
+      flex: none;
+    }
+    .pay-context-text { font-size: 0.8rem; font-weight: 700; color: var(--text-secondary); min-width: 0; }
+    .pay-grid { display: flex; flex-direction: column; gap: 11px; }
+    .pay-btn {
+      display: flex; align-items: center; gap: 13px;
+      width: 100%; min-height: 62px; padding: 11px 15px;
+      border-radius: 16px; border: 1px solid var(--border);
+      background: rgba(var(--surface-rgb), 0.5); color: var(--text-main);
+      font: inherit; text-align: left; cursor: pointer; text-decoration: none;
+      transition: transform 0.2s var(--ease-glide), border-color 0.25s, box-shadow 0.25s, background 0.25s;
+    }
+    .pay-btn:hover { transform: translateY(-2px); border-color: var(--border-strong); }
+    .pay-btn:active { transform: scale(0.985); }
+    .pay-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    .pay-btn-icon {
+      width: 40px; height: 40px; border-radius: 12px; flex: none;
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 1.02rem; color: #fff;
+    }
+    .pay-btn-icon.kofi { background: #166f99; }
+    .pay-btn-icon.paypal { background: #0079c1; }
+    .pay-btn-copy { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+    .pay-btn-copy strong { font-size: 0.98rem; font-weight: 900; letter-spacing: -0.01em; }
+    .pay-btn-copy small { font-size: 0.7rem; font-weight: 700; color: var(--text-muted); }
+    .pay-btn-go { margin-left: auto; flex: none; font-size: 0.78rem; color: var(--text-muted); }
+    .pay-btn:hover .pay-btn-go { color: var(--accent); }
+    .pay-note { font-size: 0.68rem; line-height: 1.5; color: var(--text-muted); margin: 16px 0 0; }
     .goal-cta-ghost .goal-cta-copy small { opacity: 0.6; }
     .goal-cta:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
@@ -12958,11 +13021,12 @@
       </div>
 
       <div class="goal-cta-row">
-        <a class="goal-cta goal-cta-primary ripple-btn" href="https://ko-fi.com/jinosabu1999" target="_blank" rel="noopener">
+        <button type="button" class="goal-cta goal-cta-primary ripple-btn" id="goalContributeBtn"
+                aria-haspopup="dialog" aria-controls="paymentSheet" onclick="openContributeSheet(null)">
           <i class="fa-solid fa-mug-hot" aria-hidden="true"></i>
           <span class="goal-cta-copy"><strong>Contribute</strong><small>Ko-fi · PayPal</small></span>
           <i class="fa-solid fa-arrow-right goal-cta-arrow" aria-hidden="true"></i>
-        </a>
+        </button>
         <a class="goal-cta goal-cta-ghost ripple-btn" href="https://www.patreon.com/jinosabu1999" target="_blank" rel="noopener" aria-label="Support monthly on Patreon">
           <i class="fa-brands fa-patreon" aria-hidden="true"></i>
           <span class="goal-cta-copy"><strong>Patreon</strong><small>Monthly</small></span>
@@ -13374,8 +13438,16 @@
   // Changelog bootstrap: renders latest updates immediately, even before the main app script finishes loading.
   // ▼ EDIT HERE: bump SITE_VERSION + add an entry at the TOP when you ship an update.
   //   Visitors see the new version automatically (live sync also pulls it from GitHub).
-  window.SITE_VERSION = 'v7.20';
+  window.SITE_VERSION = 'v7.21';
   window.SITE_CHANGELOG_FALLBACK = [
+    { version: 'v7.21', date: '5th Dec 2026', summary: 'Paying is a choice now, not a redirect.',
+      points: [
+        'The Contribute button on the Creator Fund was a link straight to Ko-fi. PayPal was written underneath it in small type and never actually offered \u2014 the label said "Ko-fi \u00b7 PayPal" and the button only ever took you to one of them.',
+        'It is a sheet now. Contribute opens a panel with both platforms side by side, Ko-fi and PayPal, each with a short line about what it is, and each opens in a new tab so the payment page never replaces the page you were reading.',
+        'The four milestones are buttons too. Seed, Build, Drop and Release each open the same sheet with the milestone named at the top and its amount beside it, so it is clear which one the money is going toward before a platform is picked.',
+        'The sheet is a real <dialog>, like the other nine panels: Esc closes it, the scrim is the platform\u2019s, the page behind it is inert while it is open, and #sheet=paymentSheet opens it directly.',
+        'The card that asked for money and the card that took the payment are now the same card. Nothing was removed \u2014 Ko-fi and PayPal were both always there, and Patreon is still where it was.',
+      ] },
     { version: 'v7.20', date: '4th Dec 2026', summary: 'The repositories travel sideways now, and the hero reads like a drawing.',
       points: [
         'The Open Source section was a deck: a wide featured card, then a grid of more cards, then more of them, and the page got a screen and a half taller every time a repository was added. It is a shelf now — the words, the controls and the filters each sit on one line, and the repositories themselves travel along a single rail you can swipe, drag or arrow through.',
@@ -15086,23 +15158,32 @@
   </dialog>
 
   <!-- Appearance Sheet -->
-  <dialog class="bottom-sheet" id="paymentSheet" tabindex="-1" aria-label="Support the Creator">
+  <dialog class="bottom-sheet" id="paymentSheet" tabindex="-1" aria-labelledby="paymentSheetTitle">
     <div class="drag-handle"></div>
     <div class="sheet-header">
-      <h2 class="sheet-title">Support the Creator</h2>
+      <h2 class="sheet-title" id="paymentSheetTitle">Contribute</h2>
       <button class="sheet-close-btn ripple-btn" onclick="closeAllSheets()" aria-label="Close">
         <i class="fa-solid fa-xmark"></i>
       </button>
     </div>
-    <p style="color:var(--text-secondary); font-size:0.9rem; margin-bottom:20px;">Choose a platform to send your support.</p>
-    <div style="display:flex; flex-direction:column; gap:12px; margin-bottom:24px;">
-      <a class="primary-btn ripple-btn" href="https://ko-fi.com/jinosabu1999" target="_blank" style="background:#166f99; color:#fff; border:none; justify-content:center;">
-        <i class="fa-solid fa-mug-hot"></i> Support on Ko-fi
+    <p class="pay-lead" id="paymentSheetLead">Pick a platform to send your support. Both open in a new tab.</p>
+    <div class="pay-context" id="paymentSheetContext" hidden>
+      <span class="pay-context-chip" id="paymentSheetTier">Seed</span>
+      <span class="pay-context-text" id="paymentSheetTierText"></span>
+    </div>
+    <div class="pay-grid">
+      <a class="pay-btn ripple-btn" id="payKofiBtn" href="https://ko-fi.com/jinosabu1999" target="_blank" rel="noopener">
+        <span class="pay-btn-icon kofi" aria-hidden="true"><i class="fa-solid fa-mug-hot"></i></span>
+        <span class="pay-btn-copy"><strong>Ko-fi</strong><small>One-time or monthly</small></span>
+        <i class="fa-solid fa-arrow-right pay-btn-go" aria-hidden="true"></i>
       </a>
-      <a class="primary-btn ripple-btn" href="https://paypal.me/jinosabu" target="_blank" style="background:#0079C1; color:#fff; border:none; justify-content:center;">
-        <i class="fa-brands fa-paypal"></i> Support on PayPal
+      <a class="pay-btn ripple-btn" id="payPalBtn" href="https://paypal.me/jinosabu" target="_blank" rel="noopener">
+        <span class="pay-btn-icon paypal" aria-hidden="true"><i class="fa-brands fa-paypal"></i></span>
+        <span class="pay-btn-copy"><strong>PayPal</strong><small>Card or PayPal balance</small></span>
+        <i class="fa-solid fa-arrow-right pay-btn-go" aria-hidden="true"></i>
       </a>
     </div>
+    <p class="pay-note">Every contribution goes straight to the person who builds these tools. Nothing here is sponsored and nothing is tracked.</p>
   </dialog>
   <dialog class="bottom-sheet" id="themeSheet" tabindex="-1" aria-label="Appearance">
     <div class="drag-handle"></div>
@@ -25313,19 +25394,24 @@ async function ensureQRCodeLib() {
         if (reached) { icon = 'fa-circle-check'; label = 'Unlocked'; }
         else if (isNext) { icon = 'fa-bullseye'; label = 'Next up'; }
         else { icon = 'fa-lock'; label = 'Locked'; }
-        return '<div class="goal-tier' + (reached ? ' reached' : '') + (isNext ? ' next' : '') + '">' +
-          '<div class="goal-tier-head">' +
+        const tierLabel = 'Fund the ' + t.name + ' milestone \u2014 ' + goalMoney(t.amount) +
+          (t.labels.length ? ', ' + t.labels.join(' ') : '');
+        return '<button type="button" class="goal-tier' + (reached ? ' reached' : '') + (isNext ? ' next' : '') + '"' +
+          ' data-tier-key="' + escapeHtml(t.key) + '"' +
+          ' aria-label="' + escapeHtml(tierLabel) + '">' +
+          '<span class="goal-tier-head">' +
             '<span class="goal-tier-name">' + (reached || isNext ? '<i class="fa-solid ' + icon + '" aria-hidden="true"></i>' : '') + escapeHtml(t.name) + '</span>' +
             '<span class="goal-tier-amt">' + goalMoney(t.amount) + '</span>' +
-          '</div>' +
-          '<p class="goal-tier-label">' + escapeHtml(t.labels.join(' \u00b7 ')) + '</p>' +
-          (t.perk ? '<p class="goal-tier-perk">' + escapeHtml(t.perk) + '</p>' : '') +
-          '<div class="goal-tier-bar"><span data-fill="' + filled + '"></span></div>' +
-          '<div class="goal-tier-foot">' +
+            '<i class="fa-solid fa-chevron-right goal-tier-go" aria-hidden="true"></i>' +
+          '</span>' +
+          '<span class="goal-tier-label">' + escapeHtml(t.labels.join(' \u00b7 ')) + '</span>' +
+          (t.perk ? '<span class="goal-tier-perk">' + escapeHtml(t.perk) + '</span>' : '') +
+          '<span class="goal-tier-bar"><span data-fill="' + filled + '"></span></span>' +
+          '<span class="goal-tier-foot">' +
             '<span class="goal-tier-mile"><i class="fa-solid ' + icon + '" aria-hidden="true"></i>' + label + '</span>' +
             (reached ? '' : '<span class="goal-tier-gap">' + goalMoney(gap) + ' to go</span>') +
-          '</div>' +
-        '</div>';
+          '</span>' +
+        '</button>';
       }).join('');
       /* Let the per-tier bars grow into place once the cards are laid out. */
       requestAnimationFrame(() => {
@@ -25333,6 +25419,61 @@ async function ensureQRCodeLib() {
           const pct = el.getAttribute('data-fill') || '0';
           setTimeout(() => { el.style.width = pct + '%'; }, 60 + i * 80);
         });
+      });
+      wireGoalTierClicks();
+    }
+
+    /* ── Contribute (v7.21) ────────────────────────────────────────
+       The Contribute button used to be a link straight to Ko-fi, so
+       PayPal was printed underneath it in small type and never
+       actually offered. Every way into paying now lands on the same
+       sheet: the button, and each milestone card on the fund. The
+       sheet is a native <dialog> like the other nine panels, so Esc
+       closes it and #sheet=paymentSheet opens it directly. */
+    const SUPPORT_PLATFORMS = {
+      kofi:   { name: 'Ko-fi',  url: 'https://ko-fi.com/jinosabu1999', icon: 'fa-solid fa-mug-hot', note: 'One-time or monthly' },
+      paypal: { name: 'PayPal', url: 'https://paypal.me/jinosabu',     icon: 'fa-brands fa-paypal', note: 'Card or PayPal balance' }
+    };
+
+    /* Open the contribute sheet, optionally naming the milestone the
+       contribution is going toward. */
+    function openContributeSheet(tier) {
+      const lead = document.getElementById('paymentSheetLead');
+      const ctxBox = document.getElementById('paymentSheetContext');
+      const ctxName = document.getElementById('paymentSheetTier');
+      const ctxText = document.getElementById('paymentSheetTierText');
+      if (tier && tier.key) {
+        if (lead) lead.textContent = 'Pick a platform to send your support toward the ' + tier.name + ' milestone. Both open in a new tab.';
+        if (ctxName) ctxName.textContent = tier.name;
+        if (ctxText) {
+          const bits = [];
+          if (tier.labels && tier.labels.length) bits.push(tier.labels.join(' \u00b7 '));
+          if (tier.amount) bits.push(goalMoney(tier.amount));
+          ctxText.textContent = bits.join(' \u00b7 ');
+        }
+        if (ctxBox) ctxBox.hidden = false;
+      } else {
+        if (lead) lead.textContent = 'Pick a platform to send your support. Both open in a new tab.';
+        if (ctxBox) ctxBox.hidden = true;
+      }
+      if (typeof openSheet === 'function') openSheet('paymentSheet');
+    }
+
+    /* One delegated listener for every milestone card - the cards are
+       re-rendered whenever the fund changes, so the listener lives on
+       the container rather than on the cards themselves. */
+    function wireGoalTierClicks() {
+      const box = document.getElementById('goalTiers');
+      if (!box || box.__tierWired) return;
+      box.__tierWired = true;
+      box.addEventListener('click', (e) => {
+        const card = e.target && e.target.closest ? e.target.closest('.goal-tier') : null;
+        if (!card || !box.contains(card)) return;
+        const key = card.getAttribute('data-tier-key');
+        if (!key) return;
+        const tier = getSupportTiers().find(t => t.key === key);
+        if (!tier) return;
+        openContributeSheet(tier);
       });
     }
 
@@ -28236,6 +28377,6 @@ async function ensureQRCodeLib() {
 })();
 </script>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a632556d3cff7eaa',t:'MTc5NjEzMDY0NA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a632556d3cff7eaa',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6327c993c56a8f5',t:'MTc5NjEzMjI0OA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6327c993c56a8f5',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
 </body>
 </html>
