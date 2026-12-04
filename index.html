@@ -882,18 +882,6 @@
     .footer-base-tail { display: inline-flex; align-items: center; gap: 10px; margin-left: auto; }
     .footer-text { margin: 0; font-size: 0.79rem; color: var(--text-muted); }
     .site-footer .jx-footer-version { margin-left: 0; }
-    .footer-top-btn {
-      display: inline-flex; align-items: center; gap: 7px;
-      font-family: var(--font-mono); font-size: 0.66rem; font-weight: 800;
-      letter-spacing: 0.1em; text-transform: uppercase;
-      color: var(--text-muted); background: rgba(var(--surface-rgb), 0.45);
-      border: 1px solid var(--border); border-radius: 100px;
-      padding: 8px 14px; cursor: pointer;
-      transition: color 0.2s, background 0.2s, border-color 0.2s;
-    }
-    .footer-top-btn:hover, .footer-top-btn:focus-visible {
-      color: var(--accent-text); background: var(--accent); border-color: var(--accent);
-    }
     :where(#introSection, #workflowSection, #experienceSection, #testimonialsSection, #projectsSection, #storeSection, #contactSection) { scroll-margin-top: 92px; }
 
     .scroll-fab { 
@@ -4752,10 +4740,24 @@
     }
 
     .qr-studio-grid {
-      display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 16px; align-items: start;
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: 14px; align-items: start;
     }
-    @media (max-width: 720px) {
-      .qr-studio-grid { grid-template-columns: 1fr; }}
+    /* one column of settings, one column of the code itself */
+    .qr-area-left { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+    .qr-area-fields { min-width: 0; }
+    .qr-area-design { min-width: 0; }
+    .qr-area-preview { position: sticky; top: 10px; min-width: 0; }
+    @media (max-width: 768px) {
+      /* the settings column comes apart, and the code sits between the
+         two halves of it: what you type, then the result, then the look */
+      .qr-studio-grid { grid-template-columns: minmax(0, 1fr); }
+      .qr-area-left { display: contents; }
+      .qr-area-fields { order: 1; }
+      .qr-area-preview { order: 2; position: static; }
+      .qr-area-design { order: 3; }
+    }
 
     .qr-form-panel {
       display: flex; flex-direction: column; gap: 10px;
@@ -4903,6 +4905,240 @@
     }
     .scanner-result-actions {
       display: flex; gap: 8px; align-items: center; flex-wrap: wrap;
+    }
+
+    /* ── v7.24 · QR Studio 3.0 — presets, design groups, verify, batch ── */
+    .qr-preset-row {
+      display: flex; align-items: center; gap: 8px; overflow-x: auto;
+      scrollbar-width: none; padding-bottom: 4px;
+    }
+    .qr-preset-row::-webkit-scrollbar { display: none; }
+    .qr-rail-label {
+      font-size: 0.68rem; font-weight: 850; color: var(--text-muted);
+      text-transform: uppercase; letter-spacing: 0.08em; flex: 0 0 auto;
+    }
+    .qr-preset-chip {
+      flex: 0 0 auto; display: inline-flex; align-items: center; gap: 6px;
+      padding: 6px 12px; border-radius: 999px; border: 1.2px solid var(--border);
+      background: rgba(0,0,0,0.05); color: var(--text-secondary);
+      font-size: 0.74rem; font-weight: 750; cursor: pointer; white-space: nowrap;
+      transition: all 0.18s ease;
+    }
+    .qr-preset-chip:hover { border-color: var(--accent); color: var(--accent); background: var(--surface-hover); }
+    .qr-preset-chip.active { background: var(--accent); color: var(--accent-text); border-color: var(--accent); }
+
+    .qr-design-group {
+      border: 1.2px solid var(--border); border-radius: 14px;
+      background: rgba(0,0,0,0.04); overflow: hidden;
+    }
+    .qr-design-group > summary {
+      list-style: none; cursor: pointer; padding: 10px 12px;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      font-size: 0.72rem; font-weight: 850; color: var(--text-muted);
+      text-transform: uppercase; letter-spacing: 0.06em;
+    }
+    .qr-design-group > summary::-webkit-details-marker { display: none; }
+    .qr-design-group > summary::marker { content: ''; }
+    .qr-design-group > summary::after {
+      content: '\f078'; font-family: 'Font Awesome 6 Free'; font-weight: 900;
+      font-size: 0.7rem; transition: transform 0.2s ease; color: var(--accent);
+    }
+    .qr-design-group[open] > summary::after { transform: rotate(180deg); }
+    .qr-design-group > summary:hover { color: var(--text-main); }
+    .qr-design-body { padding: 0 12px 12px; display: flex; flex-direction: column; gap: 11px; }
+
+    .qr-field-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .qr-field-label { font-size: 0.7rem; font-weight: 800; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; }
+    .qr-design-group select.search-input,
+    .qr-design-group input.search-input { padding: 7px 10px; font-size: 0.78rem; margin: 0; }
+    .qr-range-row { display: flex; align-items: center; gap: 10px; }
+    .qr-range-row input[type="range"] { flex: 1 1 auto; accent-color: var(--accent); min-width: 0; }
+    .qr-range-value { font-family: var(--font-mono); font-size: 0.72rem; color: var(--text-main); min-width: 46px; text-align: right; }
+    .qr-color-custom { display: flex; align-items: center; gap: 8px; }
+    .qr-color-custom input[type="color"] {
+      width: 34px; height: 30px; padding: 0; border: 1.2px solid var(--border);
+      border-radius: 9px; background: transparent; cursor: pointer; flex: 0 0 auto;
+    }
+    .qr-color-custom input[type="text"] { flex: 1 1 auto; min-width: 0; font-family: var(--font-mono); font-size: 0.74rem; padding: 6px 10px; }
+
+    .qr-verify-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 5px 11px; border-radius: 999px;
+      font-size: 0.7rem; font-weight: 850; letter-spacing: 0.02em;
+      border: 1.2px solid var(--border); color: var(--text-muted);
+      background: rgba(0,0,0,0.06);
+    }
+    .qr-verify-badge.ok { color: #16a34a; border-color: rgba(22,163,74,0.45); background: rgba(22,163,74,0.12); }
+    .qr-verify-badge.bad { color: #dc2626; border-color: rgba(220,38,38,0.45); background: rgba(220,38,38,0.12); }
+    .qr-verify-badge.warn { color: #b45309; border-color: rgba(180,83,9,0.45); background: rgba(180,83,9,0.12); }
+    [data-theme="light"] .qr-verify-badge.ok { color: #15803d; }
+    [data-theme="light"] .qr-verify-badge.bad { color: #b91c1c; }
+    [data-theme="light"] .qr-verify-badge.warn { color: #a16207; }
+
+    .qr-meta-strip {
+      display: flex; flex-wrap: wrap; gap: 6px; justify-content: center;
+      font-family: var(--font-mono); font-size: 0.66rem; color: var(--text-muted);
+    }
+    .qr-meta-strip span {
+      padding: 3px 7px; border-radius: 7px; background: rgba(0,0,0,0.06);
+      border: 1px solid var(--border);
+    }
+
+    .qr-inspector {
+      border: 1.2px solid var(--border); border-radius: 14px;
+      background: rgba(0,0,0,0.04); padding: 10px 12px;
+      display: flex; flex-direction: column; gap: 6px;
+    }
+    .qr-inspector code {
+      display: block; font-family: var(--font-mono); font-size: 0.72rem;
+      color: var(--text-secondary); word-break: break-all; max-height: 74px; overflow-y: auto;
+      background: rgba(0,0,0,0.05); padding: 7px 9px; border-radius: 9px; margin: 0;
+    }
+
+    .qr-history-row { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; padding-bottom: 4px; }
+    .qr-history-row::-webkit-scrollbar { display: none; }
+    .qr-history-chip {
+      flex: 0 0 auto; max-width: 220px; display: inline-flex; align-items: center; gap: 6px;
+      padding: 6px 10px; border-radius: 10px; border: 1.2px solid var(--border);
+      background: rgba(0,0,0,0.05); color: var(--text-secondary);
+      font-size: 0.72rem; cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .qr-history-chip:hover { border-color: var(--accent); color: var(--accent); }
+    .qr-history-empty { font-size: 0.72rem; color: var(--text-muted); font-style: italic; }
+
+    .qr-batch-preview { display: flex; flex-direction: column; gap: 8px; align-items: center; }
+    .qr-batch-preview canvas { max-width: 100%; height: auto; border-radius: 12px; background: #fff; box-shadow: 0 8px 24px rgba(0,0,0,0.16); }
+    .qr-action-buttons-row.grid4 .qr-action-btn.primary { grid-column: auto; }
+    .qr-action-buttons-row.grid3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .qr-action-buttons-row.grid3 .qr-action-btn.primary { grid-column: auto; }
+
+    /* ── v7.25 — the design bar: four short tabs instead of four long panels ── */
+    .qr-design-tabs {
+      display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none;
+      padding: 2px 0 2px; margin-bottom: 2px;
+    }
+    .qr-design-tabs::-webkit-scrollbar { display: none; }
+    .qr-design-tab {
+      flex: 0 0 auto; display: inline-flex; align-items: center; gap: 6px;
+      padding: 7px 13px; border-radius: 999px; border: 1.2px solid var(--border);
+      background: rgba(0,0,0,0.05); color: var(--text-muted);
+      font-size: 0.77rem; font-weight: 780; cursor: pointer; white-space: nowrap;
+      transition: all 0.18s ease; user-select: none;
+    }
+    .qr-design-tab:hover { color: var(--text-main); border-color: var(--accent); background: var(--surface-hover); }
+    .qr-design-tab.active {
+      background: var(--accent); color: var(--accent-text); border-color: var(--accent);
+      box-shadow: 0 4px 12px var(--accent-glow);
+    }
+    .qr-design-panel { display: none; flex-direction: column; gap: 11px; }
+    .qr-design-panel.active { display: flex; animation: qrPanelIn 0.22s ease; }
+    @keyframes qrPanelIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: none; } }
+
+    /* ── v7.25 — the colour picker button ── */
+    .qr-pick-btn {
+      display: inline-flex; align-items: center; gap: 8px; flex: 0 0 auto;
+      padding: 4px 13px 4px 5px; border-radius: 999px; border: 1.2px solid var(--border);
+      background: var(--surface-solid); color: var(--text-main);
+      font-size: 0.76rem; font-weight: 780; cursor: pointer; transition: all 0.18s ease;
+    }
+    .qr-pick-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .qr-pick-chip {
+      width: 22px; height: 22px; border-radius: 50%; background: #000;
+      box-shadow: inset 0 0 0 1px rgba(128,128,128,0.45); flex: 0 0 auto;
+    }
+    .qr-native-color {
+      width: 34px; height: 30px; padding: 0; flex: 0 0 auto;
+      border: 1.2px solid var(--border); border-radius: 9px;
+      background: none; cursor: pointer;
+    }
+    .qr-native-color { display: none; }
+    body.qr-picker-fallback .qr-native-color { display: block; }
+    body.qr-picker-fallback .qr-pick-btn { display: none; }
+
+    /* the picker wears the colours of this site, not the colours of the library */
+    .pcr-app {
+      background: var(--surface-solid, #fff) !important;
+      border: 1px solid var(--border) !important;
+      border-radius: 14px !important;
+      box-shadow: 0 18px 48px rgba(0,0,0,0.34) !important;
+      font-family: inherit !important;
+      width: 252px !important;
+      right: auto !important;
+      bottom: auto !important;
+      margin: 0 !important;
+      padding: 9px !important;
+      overflow: visible !important;
+    }
+    .pcr-app .pcr-interaction { border: 0 !important; padding: 6px !important; }
+    .pcr-app .pcr-interaction input {
+      background: var(--surface-hover) !important; color: var(--text-main) !important;
+      border: 1px solid var(--border) !important; border-radius: 8px !important;
+      padding: 4px 7px !important; font-family: var(--font-mono) !important;
+      font-size: 0.76rem !important;
+    }
+    .pcr-app .pcr-label { color: var(--text-muted) !important; font-size: 0.7rem !important; }
+    .pcr-app .pcr-swatches > button { border-radius: 50% !important; }
+    .pcr-app .pcr-prev { border-radius: 50% !important; box-shadow: 0 0 0 1px rgba(128,128,128,0.45) !important; }
+
+    @media (max-width: 560px) {
+      .qr-studio-card { padding: 12px; gap: 10px; }
+      .qr-preview-panel { padding: 13px; gap: 9px; }
+      .qr-canvas-holder { width: 168px; height: 168px; border-radius: 12px; }
+      .qr-action-btn { padding: 8px 6px; font-size: 0.74rem; }
+    }
+
+    /* ── v7.24 · Scanner 3.0 — zoom, batch mode, format readout ── */
+    .scanner-options-row {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
+      padding: 9px 12px; border-radius: 13px; border: 1.2px solid var(--border);
+      background: rgba(0,0,0,0.04);
+    }
+    .scanner-mode-toggle {
+      display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px;
+      border-radius: 999px; border: 1.2px solid var(--border);
+      background: rgba(0,0,0,0.05); color: var(--text-muted);
+      font-size: 0.74rem; font-weight: 800; cursor: pointer; transition: all 0.18s ease;
+      white-space: nowrap;
+    }
+    .scanner-mode-toggle:hover { border-color: var(--accent); color: var(--accent); }
+    .scanner-mode-toggle.active {
+      background: var(--accent); color: var(--accent-text); border-color: var(--accent);
+      box-shadow: 0 4px 12px var(--accent-glow);
+    }
+    .scanner-zoom-row { display: flex; align-items: center; gap: 8px; flex: 1 1 150px; min-width: 130px; }
+    .scanner-zoom-row input[type="range"] { flex: 1 1 auto; accent-color: var(--accent); min-width: 0; }
+    .scanner-zoom-row span { font-family: var(--font-mono); font-size: 0.68rem; color: var(--text-muted); flex: 0 0 auto; }
+    .scanner-readout {
+      display: flex; flex-wrap: wrap; gap: 6px; align-items: center; justify-content: center;
+      font-family: var(--font-mono); font-size: 0.66rem; color: var(--text-muted);
+    }
+    .scanner-readout span {
+      padding: 3px 8px; border-radius: 7px; background: rgba(0,0,0,0.06);
+      border: 1px solid var(--border); display: inline-flex; align-items: center; gap: 5px;
+    }
+    .scanner-readout span.hot { color: var(--accent); border-color: var(--accent-border-soft); }
+    .scanner-history-tools { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; flex: 1 1 auto; justify-content: flex-end; }
+    .scanner-history-search {
+      flex: 1 1 130px; min-width: 0; max-width: 200px; padding: 5px 10px; border-radius: 9px;
+      border: 1.2px solid var(--border); background: rgba(0,0,0,0.05);
+      color: var(--text-main); font-size: 0.74rem;
+    }
+    .scanner-history-item {
+      display: flex; align-items: center; gap: 8px; padding: 8px 10px;
+      border-radius: 10px; border: 1px solid var(--border); background: rgba(0,0,0,0.04);
+    }
+    .scanner-history-item .scanner-hi-text {
+      flex: 1 1 auto; min-width: 0; font-size: 0.76rem; font-weight: 700;
+      color: var(--text-main); overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+      cursor: pointer; text-align: left; background: none; border: 0; padding: 0;
+    }
+    .scanner-history-item .scanner-hi-text:hover { color: var(--accent); }
+    .scanner-paste-row { display: flex; gap: 8px; align-items: center; }
+    .scanner-paste-row input { flex: 1 1 auto; min-width: 0; }
+    @media (max-width: 560px) {
+      .scanner-paste-row { flex-wrap: wrap; }
+      .scanner-paste-row input { flex: 1 1 100%; }
+      .scanner-paste-row button { flex: 1 1 auto; justify-content: center; }
     }
 
     @media (max-width: 768px) {
@@ -10703,10 +10939,11 @@
       align-items: stretch;
     }
     .qr-preview-side .qr-action-buttons-row {
-      grid-template-columns: 1fr 1fr !important;
+      grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
       gap: 7px !important;
       width: 100% !important;
     }
+    .qr-preview-side .qr-action-buttons-row .qr-action-btn.primary { grid-column: auto !important; }
     .qr-preview-side .qr-action-btn {
       padding: 9px 10px !important;
       font-size: 0.78rem !important;
@@ -10755,7 +10992,7 @@
       .qr-preview-side { width: 100%; align-items: stretch; }
       .qr-preview-side #qrBadgeInfo { justify-content: center !important; }
       .qr-preview-side #qrBadgeText { flex: 0 1 auto !important; }
-      .qr-preview-side .qr-action-buttons-row { grid-template-columns: 1fr 1fr !important; }}
+      .qr-preview-side .qr-action-buttons-row { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }}
 
     /* ═══════════════════════════════════════════════════════════
        v6.4 — SCROLL SMOOTHNESS + UX POLISH LAYER
@@ -13586,8 +13823,27 @@
   // Changelog bootstrap: renders latest updates immediately, even before the main app script finishes loading.
   // ▼ EDIT HERE: bump SITE_VERSION + add an entry at the TOP when you ship an update.
   //   Visitors see the new version automatically (live sync also pulls it from GitHub).
-  window.SITE_VERSION = 'v7.23';
+  window.SITE_VERSION = 'v7.25';
   window.SITE_CHANGELOG_FALLBACK = [
+    { version: 'v7.25', date: '6th Dec 2026', summary: 'The QR studio got shorter, the colour picker got real, and the logo stopped wearing a frame.',
+      points: [
+        'Two questions are gone. The error correction and the quiet zone are no longer yours to answer \u2014 the code always uses the safest redundancy and the standard border, so the code that comes out is one that scans.',
+        'The studio fits on a screen now. The four long panels became four short tabs \u2014 Style, Colour, Logo, More \u2014 and only one of them is open at a time. What you type comes first, then the code, then the look of it.',
+        'The colour picker is a real one now \u2014 a wheel, a hue slider, a hex field and a row of swatches, from a small free library that is fetched only when you ask for it. If the network says no, the browser\u2019s own colour box takes over and nothing breaks.',
+        'The logo no longer wears a border. The mark sits in a clean hole in the code, and your own picture keeps its own shape instead of being squashed into a square.',
+        'The foot\u2019s Top button is gone. The floating arrow at the side of the screen has been doing that job all along.',
+      ] },
+    { version: 'v7.24', date: '6th Dec 2026', summary: 'The scanner reads the whole family of barcodes, and the QR studio proves its own work.',
+      points: [
+        'The QR studio was a form and a picture. It is a studio now. The error correction is yours to choose, the quiet zone is yours to set, the export size is yours to pick, the background can be transparent, the foreground can be a gradient, and your own image can sit in the middle of the code. Everything is remembered on the device.',
+        'Every code is checked before you are shown it. The browser decodes the finished image again and tells you plainly whether it reads back. If it does not \u2014 a pale colour, a logo that covers too much \u2014 the badge says so instead of quietly handing you a code that will not scan.',
+        'The finder patterns are always drawn solid, whatever shape the rest of the code takes. That is what a scanner locks onto, so a rounded, dotted or diamond code is still a code that reads.',
+        'There is a vector export now. The SVG is sharp at any size, which is what a poster or a business card needs. There is a print view, a batch sheet that puts many codes on one page, and a row of one-tap presets for the six things people actually make.',
+        'The scanner reads more than QR codes. A second engine reads the whole barcode family \u2014 EAN, Code 128, ITF, Data Matrix, Aztec, PDF417 \u2014 and it is only fetched when the first reader comes back empty, so nothing is downloaded for nothing.',
+        'The scanner has batch mode, a zoom control, and a readout that names what was just read. A scan can be searched, reopened, and taken away as a table or as data. A contact card now becomes a contact file, and a pasted code can be previewed without a camera at all.',
+        'The libraries were brought up to date: the QR encoder, the PDF reader and the OCR engine all moved to their current releases, and the PDF reader now loads the modern build with the older one kept as a fallback.',
+        'Nothing was taken away. The same nine tools, the same nine kinds of code, the same Wi-Fi join sheet, the same OCR, the same history \u2014 all of it still there, and all of it still on your own device.',
+      ] },
     { version: 'v7.23', date: '6th Dec 2026', summary: 'The footer stops repeating itself, PayPal points at the right account, and the release notes are headings again.',
       points: [
         'The footer had a brand block again \u2014 a monogram, the name, the job title and a sentence about what this page is \u2014 sitting above three columns of links. It is gone. The page already says who this is at the top of it, and saying it twice was noise, not information.',
@@ -13961,7 +14217,6 @@
       <p class="footer-text">&copy; <span id="currentYear"></span> Jino Sabu &middot; Engineered for precision</p>
       <span class="footer-base-tail">
         <span class="jx-footer-version" id="siteVersionLabel"></span>
-        <button type="button" class="footer-top-btn" onclick="scrollToTop()"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i> Top</button>
       </span>
     </div>
   </footer>
@@ -14997,8 +15252,30 @@
           <button class="btn-secondary ripple-btn" type="button" onclick="runScannerOCR()"><i class="fa-solid fa-font"></i> OCR Text</button>
         </div>
 
+        <!-- Viewfinder options: batch mode, zoom, live readout -->
+        <div class="scanner-options-row">
+          <button class="scanner-mode-toggle ripple-btn" type="button" id="scannerBatchToggle" onclick="toggleScannerBatch()" aria-pressed="false"><i class="fa-solid fa-layer-group"></i> Batch mode</button>
+          <div class="scanner-zoom-row">
+            <i class="fa-solid fa-magnifying-glass-plus" style="font-size:0.72rem; color:var(--text-muted);"></i>
+            <input type="range" id="scannerZoomRange" min="1" max="4" step="0.1" value="1" oninput="setScannerZoom(this.value)" aria-label="Camera zoom">
+            <span id="scannerZoomValue">1.0×</span>
+          </div>
+        </div>
+
         <!-- Scanner Status -->
         <p class="scanner-status" id="scannerStatus" style="font-size:0.8rem; text-align:center; margin:-2px 0 0;">Ready to scan. Tap Start Scanner, upload images or a PDF, or tap to sample colors.</p>
+
+        <!-- What the last hit actually was -->
+        <div class="scanner-readout" id="scannerReadout">
+          <span id="scannerFormatTag"><i class="fa-solid fa-barcode"></i> Waiting</span>
+          <span id="scannerCountTag">0 captured</span>
+        </div>
+
+        <!-- Preview what a scanner would do with a payload, without a camera -->
+        <div class="scanner-paste-row">
+          <input type="text" class="search-input" id="scannerPasteInput" placeholder="Paste a code to preview it — https://…, WIFI:…, BEGIN:VCARD…" aria-label="Paste a code to preview">
+          <button class="btn-secondary ripple-btn" type="button" onclick="previewScannerPayload()"><i class="fa-solid fa-eye"></i> Preview</button>
+        </div>
 
         <!-- Batch scan results (multi-file / multi-page) -->
         <div id="scannerBatchPanel" style="display:none; margin-top:12px;">
@@ -15065,9 +15342,14 @@
 
         <!-- Recent Scans Vault -->
         <div id="scannerHistorySection" style="margin-top:8px;">
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; gap:8px; flex-wrap:wrap;">
             <span style="font-size:0.76rem; font-weight:850; color:var(--text-muted); text-transform:uppercase; letter-spacing:0.04em;"><i class="fa-solid fa-clock-rotate-left"></i> Recent Scans</span>
-            <button class="mission-mini-btn" type="button" onclick="clearScanHistory()" title="Clear scan history" style="width:auto; padding:2px 8px; font-size:0.68rem;">Clear</button>
+            <div class="scanner-history-tools">
+              <input type="search" class="scanner-history-search" id="scannerHistorySearch" placeholder="Search scans…" aria-label="Search scan history" oninput="renderScanHistory()">
+              <button class="mission-mini-btn" type="button" onclick="exportScanHistory('csv')" title="Export scan history as CSV" style="width:auto; padding:3px 9px; font-size:0.66rem;"><i class="fa-solid fa-file-csv"></i> CSV</button>
+              <button class="mission-mini-btn" type="button" onclick="exportScanHistory('json')" title="Export scan history as JSON" style="width:auto; padding:3px 9px; font-size:0.66rem;"><i class="fa-solid fa-file-code"></i> JSON</button>
+              <button class="mission-mini-btn delete" type="button" onclick="clearScanHistory()" title="Clear scan history" style="width:auto; padding:3px 9px; font-size:0.66rem;"><i class="fa-solid fa-broom"></i> Clear</button>
+            </div>
           </div>
           <div id="scannerHistoryList" style="display:flex; flex-direction:column; gap:6px;"></div>
         </div>
@@ -15077,7 +15359,8 @@
     <!-- QR Tab -->
     <div id="tabQR" class="tab-content">
       <div class="qr-studio-card">
-        <!-- Interactive Type Selector Bar -->
+
+        <!-- What kind of code -->
         <div class="qr-studio-type-bar" id="qrStudioTypeBar">
           <button class="qr-type-chip active ripple-btn" type="button" data-qr-type="url" onclick="setQRStudioType('url')"><i class="fa-solid fa-link"></i> URL</button>
           <button class="qr-type-chip ripple-btn" type="button" data-qr-type="text" onclick="setQRStudioType('text')"><i class="fa-solid fa-font"></i> Text</button>
@@ -15090,87 +15373,199 @@
           <button class="qr-type-chip ripple-btn" type="button" data-qr-type="social" onclick="setQRStudioType('social')"><i class="fa-solid fa-at"></i> Social</button>
         </div>
 
-        <!-- Studio 2-Column Responsive Grid -->
+        <!-- Quick fill presets -->
+        <div class="qr-preset-row" id="qrPresetRow">
+          <span class="qr-rail-label">Quick fill</span>
+          <button class="qr-preset-chip ripple-btn" type="button" data-qr-preset="portfolio"><i class="fa-solid fa-globe"></i> Portfolio</button>
+          <button class="qr-preset-chip ripple-btn" type="button" data-qr-preset="wifi"><i class="fa-solid fa-wifi"></i> Guest WiFi</button>
+          <button class="qr-preset-chip ripple-btn" type="button" data-qr-preset="contact"><i class="fa-solid fa-address-card"></i> Contact</button>
+          <button class="qr-preset-chip ripple-btn" type="button" data-qr-preset="upi"><i class="fa-solid fa-indian-rupee-sign"></i> UPI</button>
+          <button class="qr-preset-chip ripple-btn" type="button" data-qr-preset="email"><i class="fa-solid fa-envelope"></i> Email</button>
+          <button class="qr-preset-chip ripple-btn" type="button" data-qr-preset="event"><i class="fa-solid fa-calendar-days"></i> Event</button>
+        </div>
+
         <div class="qr-studio-grid">
 
-          <!-- Live Preview & Export Panel (pinned above the form — your QR is instantly visible) -->
-          <div class="qr-preview-panel">
+          <!-- the settings, in one column -->
+          <div class="qr-area-left">
+
+          <!-- 1 · what goes into the code -->
+          <div class="qr-area-fields">
+            <div id="qrStudioFields"></div>
+          </div>
+
+
+          <!-- 3 · how it looks -->
+          <div class="qr-area-design">
+            <div class="qr-design-tabs" id="qrDesignTabs" role="tablist" aria-label="Design the code">
+              <button type="button" class="qr-design-tab active" role="tab" aria-selected="true" data-qr-design="style" onclick="setQRDesignTab('style')"><i class="fa-solid fa-shapes"></i> Style</button>
+              <button type="button" class="qr-design-tab" role="tab" aria-selected="false" data-qr-design="colour" onclick="setQRDesignTab('colour')"><i class="fa-solid fa-palette"></i> Colour</button>
+              <button type="button" class="qr-design-tab" role="tab" aria-selected="false" data-qr-design="logo" onclick="setQRDesignTab('logo')"><i class="fa-solid fa-image"></i> Logo</button>
+              <button type="button" class="qr-design-tab" role="tab" aria-selected="false" data-qr-design="more" onclick="setQRDesignTab('more')"><i class="fa-solid fa-layer-group"></i> More</button>
+            </div>
+
+            <div class="qr-design-panels">
+
+              <!-- Style -->
+              <div class="qr-design-panel active" data-qr-panel="style">
+                <div>
+                  <div class="qr-field-label" style="margin-bottom:6px;">Module style</div>
+                  <div class="qr-logo-options" id="qrStyleOptions">
+                    <button type="button" class="qr-logo-chip" data-style="square" onclick="setQRModuleStyle('square', 'Classic Square')"><i class="fa-solid fa-border-all"></i> Square</button>
+                    <button type="button" class="qr-logo-chip" data-style="rounded" onclick="setQRModuleStyle('rounded', 'Soft Rounded')"><i class="fa-solid fa-vector-square"></i> Rounded</button>
+                    <button type="button" class="qr-logo-chip" data-style="dots" onclick="setQRModuleStyle('dots', 'Dot Matrix')"><i class="fa-solid fa-braille"></i> Dots</button>
+                    <button type="button" class="qr-logo-chip" data-style="diamond" onclick="setQRModuleStyle('diamond', 'Diamond')"><i class="fa-solid fa-diamond"></i> Diamond</button>
+                  </div>
+                </div>
+                <div class="qr-field-row">
+                  <span class="qr-field-label">Export size</span>
+                  <select class="search-input" id="qrSizeSelect" onchange="setQRExportSize(this.value)" style="width:auto; min-width:132px;">
+                    <option value="512">512 px</option>
+                    <option value="1024" selected>1024 px</option>
+                    <option value="2048">2048 px</option>
+                    <option value="4096">4096 px</option>
+                  </select>
+                </div>
+                <p class="qr-helper-text">A larger export stays sharp on a poster or a business card. Dot and diamond styles like the extra pixels.</p>
+              </div>
+
+              <!-- Colour -->
+              <div class="qr-design-panel" data-qr-panel="colour">
+                <div>
+                  <div class="qr-field-label" style="margin-bottom:6px;">Foreground</div>
+                  <div class="qr-color-options" id="qrColorOptions">
+                    <div class="qr-color-swatch active" style="background:#000000;" data-color="#000000" data-name="Midnight Black" onclick="setQRColor('#000000', 'Midnight Black')"></div>
+                    <div class="qr-color-swatch" style="background:#6366f1;" data-color="#6366f1" data-name="Royal Indigo" onclick="setQRColor('#6366f1', 'Royal Indigo')"></div>
+                    <div class="qr-color-swatch" style="background:#0284c7;" data-color="#0284c7" data-name="Ocean Cyan" onclick="setQRColor('#0284c7', 'Ocean Cyan')"></div>
+                    <div class="qr-color-swatch" style="background:#10b981;" data-color="#10b981" data-name="Emerald Green" onclick="setQRColor('#10b981', 'Emerald Green')"></div>
+                    <div class="qr-color-swatch" style="background:#f59e0b;" data-color="#f59e0b" data-name="Warm Amber" onclick="setQRColor('#f59e0b', 'Warm Amber')"></div>
+                    <div class="qr-color-swatch" style="background:#ec4899;" data-color="#ec4899" data-name="Rose Pink" onclick="setQRColor('#ec4899', 'Rose Pink')"></div>
+                    <div class="qr-color-swatch" style="background:#e11d48;" data-color="#e11d48" data-name="Crimson Red" onclick="setQRColor('#e11d48', 'Crimson Red')"></div>
+                  </div>
+                </div>
+                <div class="qr-color-custom">
+                  <button type="button" class="qr-pick-btn" id="qrPickBtn" onclick="openQRColorPicker()">
+                    <span class="qr-pick-chip" id="qrPickChip"></span><span id="qrPickLabel">Any colour</span>
+                  </button>
+                  <input type="color" id="qrFgPicker" class="qr-native-color" value="#000000" oninput="setQRColor(this.value, 'Custom')" aria-label="Custom foreground colour">
+                  <input type="text" class="search-input" id="qrFgHex" value="#000000" onchange="setQRColor(this.value, 'Custom')" aria-label="Foreground hex value" spellcheck="false">
+                </div>
+                <div class="qr-field-row">
+                  <span class="qr-field-label">Gradient</span>
+                  <button class="qr-logo-chip" type="button" onclick="setQRGradient(!qrGradientOn)"><i class="fa-solid fa-fill-drip"></i> <span id="qrGradientLabel">Gradient off</span></button>
+                </div>
+                <div class="qr-field-row">
+                  <span class="qr-field-label">Background</span>
+                  <select class="search-input" id="qrBgSelect" onchange="setQRBackground(this.value)" style="width:auto; min-width:168px;">
+                    <option value="#ffffff" selected>White</option>
+                    <option value="transparent">Transparent</option>
+                    <option value="#f2f3f7">Soft grey</option>
+                    <option value="#0b0b12">Deep black</option>
+                    <option value="#1b1030">Deep violet</option>
+                  </select>
+                </div>
+                <div class="qr-verify-badge warn" id="qrContrastWarn" style="display:none;"><i class="fa-solid fa-triangle-exclamation"></i> <span id="qrContrastText"></span></div>
+              </div>
+
+              <!-- Logo -->
+              <div class="qr-design-panel" data-qr-panel="logo">
+                <div class="qr-logo-options" id="qrLogoOptions">
+                  <button type="button" class="qr-logo-chip active" data-logo="none" onclick="setQRLogo('none', 'None')"><i class="fa-solid fa-ban"></i> None</button>
+                  <button type="button" class="qr-logo-chip" data-logo="bolt" onclick="setQRLogo('bolt', 'Lightning Bolt')"><i class="fa-solid fa-bolt" style="color:#00e5ff;"></i> Bolt</button>
+                  <button type="button" class="qr-logo-chip" data-logo="wifi" onclick="setQRLogo('wifi', 'Wi-Fi')"><i class="fa-solid fa-wifi" style="color:#10b981;"></i> Wi-Fi</button>
+                  <button type="button" class="qr-logo-chip" data-logo="github" onclick="setQRLogo('github', 'GitHub')"><i class="fa-brands fa-github"></i> GitHub</button>
+                  <button type="button" class="qr-logo-chip" data-logo="link" onclick="setQRLogo('link', 'Web Link')"><i class="fa-solid fa-link" style="color:#3b82f6;"></i> Link</button>
+                  <button type="button" class="qr-logo-chip" data-logo="shield" onclick="setQRLogo('shield', 'Privacy Shield')"><i class="fa-solid fa-shield-halved" style="color:#8b5cf6;"></i> Shield</button>
+                </div>
+                <div class="qr-field-row">
+                  <span class="qr-field-label">Your own image</span>
+                  <div style="display:flex; gap:6px; align-items:center;">
+                    <button class="qr-logo-chip" type="button" onclick="$('#qrLogoUpload').click()"><i class="fa-solid fa-upload"></i> Upload</button>
+                    <button class="qr-logo-chip" type="button" onclick="setQRLogo('none','None')"><i class="fa-solid fa-trash"></i> Remove</button>
+                  </div>
+                </div>
+                <input type="file" id="qrLogoUpload" accept="image/*" style="display:none;" onchange="qrHandleLogoUpload(event)">
+                <div>
+                  <div class="qr-field-row" style="margin-bottom:4px;">
+                    <span class="qr-field-label">Logo size</span>
+                    <span class="qr-range-value" id="qrLogoScaleValue">22%</span>
+                  </div>
+                  <div class="qr-range-row">
+                    <input type="range" id="qrLogoScale" min="10" max="30" step="1" value="22" oninput="setQRLogoScale(this.value)">
+                  </div>
+                </div>
+                <p class="qr-helper-text">The mark sits in a clean hole in the code — no frame, no border. Your image is drawn here in the browser; nothing leaves the device.</p>
+              </div>
+
+              <!-- More -->
+              <div class="qr-design-panel" data-qr-panel="more">
+                <div>
+                  <div class="qr-field-label" style="margin-bottom:6px;">Batch sheet</div>
+                  <textarea id="qrBatchInput" class="search-input" rows="3" placeholder="One code per line. Add a label with a | divider:&#10;Home page | https://example.com" style="padding:10px 12px; width:100%; box-sizing:border-box; font-size:0.78rem;"></textarea>
+                  <div class="qr-grid-options">
+                    <button class="qr-action-btn primary ripple-btn" type="button" onclick="generateQRBatchGrid()" style="grid-column:auto;"><i class="fa-solid fa-table-cells"></i> Build grid</button>
+                    <button class="qr-action-btn ripple-btn" type="button" onclick="downloadQRBatchGrid()" id="qrBatchDownloadBtn" style="display:none; grid-column:auto;"><i class="fa-solid fa-download"></i> PNG</button>
+                  </div>
+                  <div class="qr-batch-preview" id="qrBatchPreview"></div>
+                  <p class="qr-helper-text">Every line becomes its own code on one printable sheet. A line without a | divider uses the value as its own label.</p>
+                </div>
+                <div class="qr-inspector">
+                  <div class="qr-field-row">
+                    <span class="qr-field-label">Encoded payload</span>
+                    <span class="qr-range-value" id="qrPayloadLength">0 characters</span>
+                  </div>
+                  <code id="qrPayloadText">—</code>
+                </div>
+                <div>
+                  <div class="qr-field-row">
+                    <span class="qr-field-label">Recent codes</span>
+                    <button class="qr-logo-chip" type="button" onclick="clearQRHistory()"><i class="fa-solid fa-broom"></i> Clear</button>
+                  </div>
+                  <div class="qr-history-row" id="qrHistoryRow"></div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          </div><!-- /.qr-area-left -->
+
+          <!-- 2 · the code itself -->
+          <div class="qr-area-preview qr-preview-panel">
             <div class="qr-canvas-holder" id="qrCanvasHolder">
               <img id="qrImage" src="" alt="Live generated QR code" loading="lazy" decoding="async">
             </div>
 
             <div class="qr-preview-side">
-
-            <div id="qrBadgeInfo" style="font-size:0.78rem; font-weight:800; color:var(--text-main); display:flex; align-items:center; gap:6px;">
-              <i id="qrBadgeIcon" class="fa-solid fa-link" style="color:var(--accent);"></i>
-              <span id="qrBadgeText">URL QR Code</span>
-            </div>
-
-            <!-- Export Actions -->
-            <div class="qr-action-buttons-row">
-              <button class="qr-action-btn primary ripple-btn" type="button" onclick="downloadQR('png')"><i class="fa-solid fa-download"></i> Download PNG</button>
-              <button class="qr-action-btn ripple-btn" type="button" onclick="copyQRImageToClipboard()"><i class="fa-solid fa-copy"></i> Copy Image</button>
-              <button class="qr-action-btn ripple-btn" type="button" onclick="shareQRCode()"><i class="fa-solid fa-share-nodes"></i> Share</button>
-            </div>
-
-            <div id="qrSendRow" class="jx-send-host"></div>
-
-            </div>
-          </div>
-          <!-- Form Panel -->
-          <div class="qr-form-panel">
-            <div id="qrStudioFields"></div>
-
-            <!-- Center Logo Watermark Presets -->
-            <div style="margin-top:6px; padding:10px 12px; background:rgba(0,0,0,0.04); border-radius:12px; border:1px solid var(--border);">
-              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-                <span style="font-size:0.72rem; font-weight:800; color:var(--text-muted); text-transform:uppercase;">CENTER LOGO WATERMARK:</span>
-                <span id="qrLogoName" style="font-size:0.72rem; font-weight:750; color:var(--text-main);">None</span>
+              <div id="qrBadgeInfo" style="font-size:0.78rem; font-weight:800; color:var(--text-main); display:flex; align-items:center; gap:6px;">
+                <i id="qrBadgeIcon" class="fa-solid fa-link" style="color:var(--accent);"></i>
+                <span id="qrBadgeText">URL QR Code</span>
               </div>
-              <div class="qr-logo-options" id="qrLogoOptions">
-                <button type="button" class="qr-logo-chip active" data-logo="none" onclick="setQRLogo('none', 'None')"><i class="fa-solid fa-ban"></i> None</button>
-                <button type="button" class="qr-logo-chip" data-logo="bolt" onclick="setQRLogo('bolt', 'Lightning Bolt')"><i class="fa-solid fa-bolt" style="color:#00e5ff;"></i> Bolt</button>
-                <button type="button" class="qr-logo-chip" data-logo="wifi" onclick="setQRLogo('wifi', 'Wi-Fi')"><i class="fa-solid fa-wifi" style="color:#10b981;"></i> Wi-Fi</button>
-                <button type="button" class="qr-logo-chip" data-logo="github" onclick="setQRLogo('github', 'GitHub')"><i class="fa-brands fa-github"></i> GitHub</button>
-                <button type="button" class="qr-logo-chip" data-logo="link" onclick="setQRLogo('link', 'Web Link')"><i class="fa-solid fa-link" style="color:#3b82f6;"></i> Link</button>
-                <button type="button" class="qr-logo-chip" data-logo="shield" onclick="setQRLogo('shield', 'Privacy Shield')"><i class="fa-solid fa-shield-halved" style="color:#8b5cf6;"></i> Shield</button>
-              </div>
-            </div>
 
-            <!-- Color Palette & Customization -->
-            <div style="margin-top:6px; padding:10px 12px; background:rgba(0,0,0,0.04); border-radius:12px; border:1px solid var(--border);">
-              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-                <span style="font-size:0.72rem; font-weight:800; color:var(--text-muted); text-transform:uppercase;">QR COLOR ACCENT:</span>
-                <span id="qrColorName" style="font-size:0.72rem; font-weight:750; color:var(--text-main);">Midnight Black</span>
+              <div class="qr-meta-strip" id="qrMetaStrip">
+                <span id="qrMetaVersion">Version 1</span>
+                <span id="qrMetaModules">21 × 21</span>
+                <span id="qrMetaSize">1024 px</span>
               </div>
-              <div class="qr-color-options" id="qrColorOptions">
-                <div class="qr-color-swatch active" style="background:#000000;" data-color="#000000" data-name="Midnight Black" onclick="setQRColor('#000000', 'Midnight Black')"></div>
-                <div class="qr-color-swatch" style="background:#6366f1;" data-color="#6366f1" data-name="Royal Indigo" onclick="setQRColor('#6366f1', 'Royal Indigo')"></div>
-                <div class="qr-color-swatch" style="background:#0284c7;" data-color="#0284c7" data-name="Ocean Cyan" onclick="setQRColor('#0284c7', 'Ocean Cyan')"></div>
-                <div class="qr-color-swatch" style="background:#10b981;" data-color="#10b981" data-name="Emerald Green" onclick="setQRColor('#10b981', 'Emerald Green')"></div>
-                <div class="qr-color-swatch" style="background:#f59e0b;" data-color="#f59e0b" data-name="Warm Amber" onclick="setQRColor('#f59e0b', 'Warm Amber')"></div>
-                <div class="qr-color-swatch" style="background:#ec4899;" data-color="#ec4899" data-name="Rose Pink" onclick="setQRColor('#ec4899', 'Rose Pink')"></div>
-                <div class="qr-color-swatch" style="background:#e11d48;" data-color="#e11d48" data-name="Crimson Red" onclick="setQRColor('#e11d48', 'Crimson Red')"></div>
-              </div>
-            </div>
 
-            <!-- Module Style -->
-            <div style="margin-top:6px; padding:10px 12px; background:rgba(0,0,0,0.04); border-radius:12px; border:1px solid var(--border);">
-              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-                <span style="font-size:0.72rem; font-weight:800; color:var(--text-muted); text-transform:uppercase;">MODULE STYLE:</span>
-                <span id="qrStyleName" style="font-size:0.72rem; font-weight:750; color:var(--text-main);">Classic Square</span>
+              <div class="qr-verify-badge" id="qrVerifyBadge"><i class="fa-solid fa-circle-notch fa-spin"></i> Checking…</div>
+
+              <div class="qr-action-buttons-row grid3">
+                <button class="qr-action-btn primary ripple-btn" type="button" onclick="downloadQR('png')"><i class="fa-solid fa-download"></i> PNG</button>
+                <button class="qr-action-btn ripple-btn" type="button" onclick="downloadQR('svg')"><i class="fa-solid fa-vector-square"></i> SVG</button>
+                <button class="qr-action-btn ripple-btn" type="button" onclick="copyQRImageToClipboard()"><i class="fa-solid fa-copy"></i> Copy</button>
+                <button class="qr-action-btn ripple-btn" type="button" onclick="shareQRCode()"><i class="fa-solid fa-share-nodes"></i> Share</button>
+                <button class="qr-action-btn ripple-btn" type="button" onclick="printQRCode()"><i class="fa-solid fa-print"></i> Print</button>
+                <button class="qr-action-btn ripple-btn" type="button" onclick="globalCopyText(currentQRPayload, true)"><i class="fa-solid fa-link"></i> Payload</button>
               </div>
-              <div class="qr-logo-options" id="qrStyleOptions">
-                <button type="button" class="qr-logo-chip" data-style="square" onclick="setQRModuleStyle('square', 'Classic Square')"><i class="fa-solid fa-border-all"></i> Square</button>
-                <button type="button" class="qr-logo-chip" data-style="rounded" onclick="setQRModuleStyle('rounded', 'Soft Rounded')"><i class="fa-solid fa-vector-square"></i> Rounded</button>
-                <button type="button" class="qr-logo-chip" data-style="dots" onclick="setQRModuleStyle('dots', 'Dot Matrix')"><i class="fa-solid fa-braille"></i> Dots</button>
-              </div>
-              <p class="qr-helper-text" style="margin-top:8px;">Styles are remembered. Every code is generated with high error correction and the standard 4-module quiet zone, so it stays scannable even with the center logo watermark.</p>
+
+              <div id="qrSendRow" class="jx-send-host"></div>
             </div>
           </div>
 
 
         </div>
+
       </div>
     </div>
 
@@ -15655,6 +16050,53 @@
       if (!window.jsQR) {
         await lazyLoadScript('https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js');
       }
+      return !!window.jsQR;
+    }
+
+    /* v7.24 — the second engine. jsQR reads QR codes and nothing else;
+       ZXing reads the whole family of barcodes, and it is far more tolerant
+       of a code whose modules have been styled. It is only ever fetched when
+       the first engine comes back empty. */
+    async function ensureZXing() {
+      if (!window.ZXing) {
+        await lazyLoadScript('https://cdn.jsdelivr.net/npm/@zxing/library@0.23.0/umd/index.min.js');
+      }
+      return !!window.ZXing;
+    }
+
+    function zxFormatName(value) {
+      const fmt = window.ZXing && window.ZXing.BarcodeFormat;
+      if (!fmt) return '';
+      const keys = Object.keys(fmt).filter(k => isNaN(Number(k)));
+      for (const k of keys) {
+        if (fmt[k] === value) return k.replace(/_/g, ' ');
+      }
+      return '';
+    }
+
+    /* Decode a canvas or an image with the second engine. */
+    async function decodeWithZXing(source) {
+      try {
+        await ensureZXing();
+        if (!window.ZXing) return null;
+        const w = source.naturalWidth || source.videoWidth || source.width || 0;
+        const h = source.naturalHeight || source.videoHeight || source.height || 0;
+        if (!w || !h) return null;
+        const scale = Math.min(1, 1400 / Math.max(w, h));
+        const canvas = document.createElement('canvas');
+        canvas.width = Math.max(1, Math.round(w * scale));
+        canvas.height = Math.max(1, Math.round(h * scale));
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(source, 0, 0, canvas.width, canvas.height);
+        const reader = new window.ZXing.BrowserMultiFormatReader();
+        const result = await reader.decodeFromImageUrl(canvas.toDataURL('image/png'));
+        if (result && result.getText) {
+          let format = '';
+          try { format = zxFormatName(result.getBarcodeFormat ? result.getBarcodeFormat() : null); } catch (e) {}
+          return { text: String(result.getText()), format: format || 'Barcode' };
+        }
+      } catch (e) { /* nothing readable */ }
+      return null;
     }
     async function prepareScannerTools(silent) {
       const status = $('#scannerStatus');
@@ -15667,10 +16109,36 @@
         await lazyLoadScript('https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js');
       }
     }
+    /* v7.24 — the current OCR release first, the one that is known to work
+       second. The worker is kept between reads so the language file is
+       fetched once, not once per photograph. */
+    const TESSERACT_SOURCES = [
+      'https://cdn.jsdelivr.net/npm/tesseract.js@7/dist/tesseract.min.js',
+      'https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js'
+    ];
+    let tesseractWorker = null;
+
     async function ensureTesseract() {
-      if (!window.Tesseract) {
-        await lazyLoadScript('https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js');
+      if (window.Tesseract) return true;
+      for (const src of TESSERACT_SOURCES) {
+        try {
+          await lazyLoadScript(src);
+          if (window.Tesseract) return true;
+        } catch (e) { /* try the next one */ }
       }
+      return !!window.Tesseract;
+    }
+
+    async function tesseractReadText(canvas) {
+      await ensureTesseract();
+      if (!window.Tesseract) throw new Error('OCR engine unavailable');
+      if (typeof window.Tesseract.createWorker === 'function') {
+        if (!tesseractWorker) tesseractWorker = await window.Tesseract.createWorker('eng');
+        const result = await tesseractWorker.recognize(canvas);
+        return (result && result.data && result.data.text) ? String(result.data.text) : '';
+      }
+      const result = await window.Tesseract.recognize(canvas, 'eng');
+      return (result && result.data && result.data.text) ? String(result.data.text) : '';
     }
     async function ensureGumroad() {
       if (!document.querySelector('script[src*="gumroad"]')) {
@@ -15734,8 +16202,8 @@
       tabPass:      { name: 'Passwords',   icon: 'fa-key',            hue: '191,90,242',  desc: 'Generate & rate strong keys' },
       tabClip:      { name: 'Clipboard',   icon: 'fa-clipboard-list', hue: '10,132,255',  desc: 'Smart history & pinned snippets' },
       tabCounters:  { name: 'Counters',    icon: 'fa-plus-minus',     hue: '255,214,10',  desc: 'Tally habits, reps & anything' },
-      tabScanner:   { name: 'Scanner',     icon: 'fa-camera',         hue: '255,69,58',   desc: 'QR, barcode & text (OCR)' },
-      tabQR:        { name: 'QR Studio',   icon: 'fa-qrcode',         hue: '0,229,255',   desc: 'Links, WiFi, vCard & more' },
+      tabScanner:   { name: 'Scanner',     icon: 'fa-camera',         hue: '255,69,58',   desc: 'QR, any barcode & text (OCR)' },
+      tabQR:        { name: 'QR Studio',   icon: 'fa-qrcode',         hue: '0,229,255',   desc: 'Design, verify, print & batch' },
       tabData:      { name: 'Data Vault',  icon: 'fa-database',       hue: '142,142,153', desc: 'Backup, restore & privacy controls' }
     };
     function jxLastTool() { try { return localStorage.getItem('jxLastTool') || ''; } catch (e) { return ''; } }
@@ -23414,10 +23882,50 @@
     };
 
     
+    /* ═══════════════════════════════════════════════════════════
+       QR STUDIO 3.0 — everything about the code is a choice now:
+       the shape, the redundancy, the quiet zone, the colour, the
+       logo, the size — and every one of them is remembered on this
+       device, never sent anywhere.
+    ═══════════════════════════════════════════════════════════ */
     let activeQRStudioType = 'url';
     let currentQRColor = '#000000';
+    let currentQRColorName = 'Midnight Black';
+    let currentQRBackground = '#ffffff';
     let currentQRPayload = 'https://example.com';
     let qrDebounceTimer = null;
+    let qrVerifyTimer = null;
+    let qrHistoryTimer = null;
+    let qrBatchCanvas = null;
+    let qrCustomLogo = null;
+    let activeQRLogo = 'none';
+
+    var qrModuleStyle = 'square';   // 'square' | 'rounded' | 'dots' | 'diamond'
+    var qrErrorLevel = 'H';          // settled in v7.25 — always the safest level
+    var qrQuietZone = 4;             // settled in v7.25 — always the standard border
+    var qrExportSize = 1024;         // pixels on the long edge
+    var qrLogoScale = 22;            // per cent of the code
+    var qrGradientOn = false;
+
+    const QR_STYLE_NAMES = { square: 'Classic Square', rounded: 'Soft Rounded', dots: 'Dot Matrix', diamond: 'Diamond' };
+    const QR_QUIET_ZONE = 4;        // the standard white border, in modules
+    const QR_ERROR_CORRECTION = 'H';
+    const QR_DESIGN_KEY = 'jsQRDesign';
+    const QR_PICKER_SWATCHES = [
+      '#000000', '#6366f1', '#0284c7', '#10b981',
+      '#f59e0b', '#ec4899', '#e11d48', '#ffffff'
+    ];
+    const QR_SITE_URL = 'https://jinosabu1999.github.io/About-Me/';
+
+    /* One tap fills the whole form — the common cases, ready to go. */
+    const QR_PRESETS = {
+      portfolio: { type: 'url',    fields: { qrf_url: QR_SITE_URL } },
+      wifi:      { type: 'wifi',   fields: { qrf_wifi_ssid: 'Guest Network', qrf_wifi_pass: '', qrf_wifi_enc: 'WPA' } },
+      contact:   { type: 'vcard',  fields: { qrf_vcard_name: 'Jino Sabu', qrf_vcard_phone: '', qrf_vcard_email: '', qrf_vcard_org: 'Front-end Developer' } },
+      upi:       { type: 'upi',    fields: { qrf_upi_id: '', qrf_upi_amt: '', qrf_upi_name: 'Jino Sabu' } },
+      email:     { type: 'email',  fields: { qrf_email_to: '', qrf_email_sub: 'Hello', qrf_email_body: '' } },
+      event:     { type: 'event',  fields: { qrf_event_title: 'New Event', qrf_event_date: '', qrf_event_time: '', qrf_event_loc: '' } }
+    };
 
     function setQRStudioType(type) {
       activeQRStudioType = QR_STUDIO_META[type] ? type : 'url';
@@ -23425,56 +23933,400 @@
         btn.classList.toggle('active', btn.dataset.qrType === activeQRStudioType);
       });
       renderQRStudioFields();
+      syncQRDesignControls();
       generateQRStudio();
       haptic([30]); playSynthesizedSound('click');
     }
 
-    /* ── QR Module Style Engine ────────────────────────────────────
-       Error correction is fixed at H and the quiet zone at the
-       standard 4 modules, so every code stays scannable even with
-       the center logo watermark — no user-facing controls needed. */
-    var qrModuleStyle = 'square';  // 'square' | 'rounded' | 'dots'
-    const QR_STYLE_NAMES = { square: 'Classic Square', rounded: 'Soft Rounded', dots: 'Dot Matrix' };
-    const QR_QUIET_ZONE = 4;       // standard white border, in modules
-    const QR_ERROR_CORRECTION = 'H';
+    /* ── the design engine ────────────────────────────────────────
+       The choices a person actually makes about a QR code, kept
+       together in one place and remembered on this device. */
+    function loadQRDesign() {
+      let saved = null;
+      try { saved = JSON.parse(localStorage.getItem(QR_DESIGN_KEY) || 'null'); } catch (e) { saved = null; }
+      const d = (saved && typeof saved === 'object') ? saved : {};
+      if (!QR_STYLE_NAMES[d.style]) d.style = 'square';
+      // v7.25 — the redundancy and the quiet zone are no longer choices
+      d.ecc = QR_ERROR_CORRECTION;
+      d.quiet = QR_QUIET_ZONE;
+      d.size = [512, 1024, 2048, 4096].includes(parseInt(d.size, 10)) ? parseInt(d.size, 10) : 1024;
+      d.logoScale = (d.logoScale === undefined || d.logoScale === null) ? 22 : Math.max(10, Math.min(30, parseInt(d.logoScale, 10) || 22));
+      d.gradient = !!d.gradient;
+      d.bg = (typeof d.bg === 'string' && d.bg) ? d.bg : '#ffffff';
+      d.fg = /^#[0-9a-f]{6}$/i.test(d.fg || '') ? d.fg : '#000000';
+      d.fgName = d.fgName || 'Midnight Black';
+      // an uploaded logo is never stored — a file stays on the device only
+      d.logo = (d.logo && d.logo !== 'custom') ? d.logo : 'none';
+      return d;
+    }
 
-    try {
-      const savedQRStyle = JSON.parse(localStorage.getItem('jsQRStylePrefs') || '{}');
-      if (['square', 'rounded', 'dots'].includes(savedQRStyle.style)) qrModuleStyle = savedQRStyle.style;
-    } catch (e) {}
+    function applyQRDesign(d) {
+      qrModuleStyle = d.style;
+      qrErrorLevel = QR_ERROR_CORRECTION;
+      qrQuietZone = QR_QUIET_ZONE;
+      qrExportSize = d.size;
+      qrLogoScale = d.logoScale;
+      qrGradientOn = d.gradient;
+      currentQRBackground = d.bg;
+      currentQRColor = d.fg;
+      currentQRColorName = d.fgName;
+      activeQRLogo = d.logo;
+    }
 
-    function saveQRStylePrefs() {
-      try { localStorage.setItem('jsQRStylePrefs', JSON.stringify({ style: qrModuleStyle })); } catch (e) {}
+    function saveQRDesign() {
+      try {
+        localStorage.setItem(QR_DESIGN_KEY, JSON.stringify({
+          style: qrModuleStyle, size: qrExportSize,
+          logoScale: qrLogoScale, gradient: qrGradientOn, bg: currentQRBackground,
+          fg: currentQRColor, fgName: currentQRColorName, logo: activeQRLogo
+        }));
+      } catch (e) {}
+    }
+
+    function syncQRDesignControls() {
+      document.querySelectorAll('#qrStyleOptions .qr-logo-chip').forEach(c => c.classList.toggle('active', c.dataset.style === qrModuleStyle));
+      document.querySelectorAll('#qrColorOptions .qr-color-swatch').forEach(sw => sw.classList.toggle('active', sw.dataset.color === currentQRColor));
+      document.querySelectorAll('#qrLogoOptions .qr-logo-chip').forEach(chip => chip.classList.toggle('active', chip.dataset.logo === activeQRLogo));
+      const size = $('#qrSizeSelect'); if (size) size.value = String(qrExportSize);
+      const bg = $('#qrBgSelect'); if (bg) bg.value = currentQRBackground;
+      const picker = $('#qrFgPicker'); if (picker) picker.value = /^#[0-9a-f]{6}$/i.test(currentQRColor) ? currentQRColor : '#000000';
+      const hex = $('#qrFgHex'); if (hex) hex.value = currentQRColor;
+      const gradLabel = $('#qrGradientLabel'); if (gradLabel) gradLabel.textContent = qrGradientOn ? 'Gradient on' : 'Gradient off';
+      const pickChip = $('#qrPickChip'); if (pickChip) pickChip.style.background = currentQRColor;
+      const pickLabel = $('#qrPickLabel'); if (pickLabel) pickLabel.textContent = currentQRColorName || 'Any colour';
+      const logoScale = $('#qrLogoScale'); if (logoScale) logoScale.value = qrLogoScale;
+      const logoScaleVal = $('#qrLogoScaleValue'); if (logoScaleVal) logoScaleVal.textContent = qrLogoScale + '%';
+      const colorName = $('#qrColorName'); if (colorName) colorName.textContent = currentQRColorName;
+      const holder = $('#qrCanvasHolder');
+      if (holder) holder.classList.toggle('checker', currentQRBackground === 'transparent');
     }
 
     function setQRModuleStyle(style, name) {
-      if (!['square', 'rounded', 'dots'].includes(style)) return;
+      if (!QR_STYLE_NAMES[style]) return;
       qrModuleStyle = style;
-      document.querySelectorAll('#qrStyleOptions .qr-logo-chip').forEach(c => c.classList.toggle('active', c.dataset.style === style));
-      const label = $('#qrStyleName');
-      if (label) label.textContent = name || QR_STYLE_NAMES[style];
-      saveQRStylePrefs();
+      syncQRDesignControls();
+      saveQRDesign();
       haptic([30]);
       playSynthesizedSound('tap');
       generateQRStudio();
     }
 
-    function syncQRStyleControls() {
-      document.querySelectorAll('#qrStyleOptions .qr-logo-chip').forEach(c => c.classList.toggle('active', c.dataset.style === qrModuleStyle));
-      const sLabel = $('#qrStyleName');
-      if (sLabel) sLabel.textContent = QR_STYLE_NAMES[qrModuleStyle];
+    function setQRExportSize(value) {
+      const n = parseInt(value, 10);
+      qrExportSize = [512, 1024, 2048, 4096].includes(n) ? n : 1024;
+      syncQRDesignControls();
+      saveQRDesign();
+      generateQRStudio();
     }
-    syncQRStyleControls();
+
+    function setQRBackground(value) {
+      currentQRBackground = value || '#ffffff';
+      syncQRDesignControls();
+      saveQRDesign();
+      generateQRStudio();
+    }
+
+    function setQRGradient(on) {
+      qrGradientOn = !!on;
+      syncQRDesignControls();
+      saveQRDesign();
+      generateQRStudio();
+    }
+
+    function setQRLogoScale(value) {
+      qrLogoScale = Math.max(10, Math.min(30, parseInt(value, 10) || 22));
+      syncQRDesignControls();
+      saveQRDesign();
+      generateQRStudio();
+    }
 
     function setQRColor(hex, name) {
-      currentQRColor = hex || '#000000';
-      const label = $('#qrColorName');
-      if (label) label.textContent = name || 'Custom';
-      document.querySelectorAll('#qrColorOptions .qr-color-swatch').forEach(s => {
-        s.classList.toggle('active', s.dataset.color === hex);
-      });
+      const clean = String(hex || '').trim();
+      if (!/^#[0-9a-f]{6}$/i.test(clean)) return;
+      currentQRColor = clean.toLowerCase();
+      currentQRColorName = name || 'Custom';
+      syncQRDesignControls();
+      saveQRDesign();
       generateQRStudio();
       haptic([25]);
+      if (qrColorPicker) { try { qrColorPicker.setColor(currentQRColor); } catch (e) {} }
+    }
+
+    /* ── the design tabs ───────────────────────────────────────────
+       Four long panels became four short tabs. Only one is open at a
+       time, so the studio fits in a screen instead of a scroll. */
+    const QR_DESIGN_TABS = ['style', 'colour', 'logo', 'more'];
+
+    function setQRDesignTab(tab) {
+      const id = QR_DESIGN_TABS.indexOf(tab) > -1 ? tab : 'style';
+      document.querySelectorAll('#qrDesignTabs .qr-design-tab').forEach(btn => {
+        const on = btn.dataset.qrDesign === id;
+        btn.classList.toggle('active', on);
+        btn.setAttribute('aria-selected', on ? 'true' : 'false');
+      });
+      document.querySelectorAll('.qr-design-panel').forEach(panel => {
+        panel.classList.toggle('active', panel.dataset.qrPanel === id);
+      });
+      try { localStorage.setItem('jsQRDesignTab', id); } catch (e) {}
+      if (id === 'colour') ensureQRColorPicker();
+      haptic([20]);
+    }
+
+    function currentQRDesignTab() {
+      let saved = 'style';
+      try { saved = localStorage.getItem('jsQRDesignTab') || 'style'; } catch (e) {}
+      return QR_DESIGN_TABS.indexOf(saved) > -1 ? saved : 'style';
+    }
+
+    /* ── the colour picker ─────────────────────────────────────────
+       Pickr is a small free library (MIT) that brings a real colour
+       wheel instead of a row of swatches. It is fetched the first time
+       the colour tab is opened, and if the network says no, the
+       browser's own colour box takes over. The tool never depends on
+       it. */
+    let qrColorPicker = null;
+    let qrColorPickerState = 'idle';   // idle | loading | ready | failed
+    const QR_PICKER_JS = 'https://cdn.jsdelivr.net/npm/@simonwep/pickr@1.9.1/dist/pickr.min.js';
+    const QR_PICKER_CSS = 'https://cdn.jsdelivr.net/npm/@simonwep/pickr@1.9.1/dist/themes/classic.min.css';
+
+    function qrUseNativeColorPicker() {
+      try { document.body.classList.add('qr-picker-fallback'); } catch (e) {}
+    }
+
+    async function ensureQRColorPicker() {
+      if (qrColorPickerState === 'ready') return qrColorPicker;
+      if (qrColorPickerState === 'loading') return null;
+      // the toolkit is a modal sheet: the picker needs the top layer to sit above it
+      if (!('showPopover' in HTMLElement.prototype)) {
+        qrColorPickerState = 'failed';
+        qrUseNativeColorPicker();
+        return null;
+      }
+      qrColorPickerState = 'loading';
+      try {
+        await lazyLoadStyle(QR_PICKER_CSS);
+        await lazyLoadScript(QR_PICKER_JS);
+        if (!window.Pickr) throw new Error('the picker did not arrive');
+        const anchor = document.getElementById('qrPickBtn');
+        if (!anchor) throw new Error('no button to anchor it to');
+        qrColorPicker = window.Pickr.create({
+          el: anchor,
+          useAsButton: true,
+          theme: 'classic',
+          default: currentQRColor,
+          swatches: QR_PICKER_SWATCHES,
+          components: {
+            palette: true,
+            hue: true,
+            alpha: false,
+            preview: true,
+            interaction: { hex: true, rgb: false, hsl: false, cmyk: false, input: 'hex' }
+          },
+          position: 'bottom-middle',
+          comparison: false
+        });
+        const app = document.querySelector('.pcr-app');
+        if (!app) throw new Error('the picker built no panel');
+        app.popover = 'manual';
+        const rawShow = qrColorPicker.show.bind(qrColorPicker);
+        const rawHide = qrColorPicker.hide.bind(qrColorPicker);
+        qrColorPicker.show = function () {
+          try { if (!app.matches(':popover-open')) app.showPopover(); } catch (e) {}
+          rawShow();
+          // the panel is anchored to the button — keep it on the screen anyway
+          requestAnimationFrame(() => {
+            try {
+              const r = app.getBoundingClientRect();
+              const vw = window.innerWidth, vh = window.innerHeight;
+              if (!r.width) return;
+              let left = parseFloat(app.style.left);
+              let top = parseFloat(app.style.top);
+              if (!isFinite(left)) left = r.left;
+              if (!isFinite(top)) top = r.top;
+              if (left + r.width > vw - 10) left = vw - 10 - r.width;
+              if (left < 10) left = 10;
+              if (top + r.height > vh - 10) top = vh - 10 - r.height;
+              if (top < 10) top = 10;
+              app.style.left = left + 'px';
+              app.style.top = top + 'px';
+            } catch (e) {}
+          });
+        };
+        qrColorPicker.hide = function () {
+          rawHide();
+          try { if (app.matches(':popover-open')) app.hidePopover(); } catch (e) {}
+        };
+        qrColorPicker.on('change', (hsl, hex) => {
+          if (hex && String(hex).toLowerCase() !== String(currentQRColor).toLowerCase()) {
+            setQRColor(hex, 'Custom');
+          }
+        });
+        qrColorPickerState = 'ready';
+        // the library owns the button from here on
+        anchor.removeAttribute('onclick');
+        return qrColorPicker;
+      } catch (e) {
+        qrColorPickerState = 'failed';
+        qrColorPicker = null;
+        qrUseNativeColorPicker();
+        return null;
+      }
+    }
+
+    async function openQRColorPicker() {
+      const picker = await ensureQRColorPicker();
+      if (picker) {
+        try { picker.setColor(currentQRColor); } catch (e) {}
+        try { picker.show(); } catch (e) {}
+        return;
+      }
+      // no library, no network — the browser still has a colour box
+      const native = document.getElementById('qrFgPicker');
+      if (native) { try { native.click(); } catch (e) {} }
+    }
+
+    /* ── the quick-fill presets ─────────────────────────────────── */
+    function applyQRPreset(name) {
+      const preset = QR_PRESETS[name];
+      if (!preset) return;
+      if (preset.type !== activeQRStudioType) {
+        activeQRStudioType = preset.type;
+        document.querySelectorAll('#qrStudioTypeBar .qr-type-chip').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.qrType === activeQRStudioType);
+        });
+        renderQRStudioFields();
+      }
+      Object.keys(preset.fields || {}).forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.value = preset.fields[id];
+      });
+      document.querySelectorAll('#qrPresetRow .qr-preset-chip').forEach(chip => {
+        chip.classList.toggle('active', chip.dataset.qrPreset === name);
+      });
+      generateQRStudio();
+      haptic([30]); playSynthesizedSound('tap');
+    }
+
+    /* ── the recent codes ───────────────────────────────────────── */
+    function getQRHistory() {
+      const h = safeStoreGet('jsQRHistory', []);
+      return Array.isArray(h) ? h : [];
+    }
+    function qrSnapshotFields() {
+      const wrap = $('#qrStudioFields');
+      const out = {};
+      if (!wrap) return out;
+      wrap.querySelectorAll('input, select, textarea').forEach(el => {
+        if (el.id) out[el.id] = el.value;
+      });
+      return out;
+    }
+    function pushQRHistory(entry) {
+      if (!entry || !entry.payload) return;
+      const list = getQRHistory().filter(x => x && x.payload !== entry.payload);
+      const first = list[0];
+      // the same code being typed is one entry, not a dozen
+      if (first && first.type === entry.type) {
+        const a = String(first.payload || ''), b = String(entry.payload || '');
+        if (a && b && (a.indexOf(b) === 0 || b.indexOf(a) === 0)) list.shift();
+      }
+      list.unshift(entry);
+      safeStoreSet('jsQRHistory', list.slice(0, 12));
+      renderQRHistory();
+    }
+    function scheduleQRHistory() {
+      clearTimeout(qrHistoryTimer);
+      qrHistoryTimer = setTimeout(() => {
+        const badge = $('#qrBadgeText');
+        pushQRHistory({
+          type: activeQRStudioType,
+          payload: currentQRPayload,
+          label: badge ? badge.textContent : currentQRPayload,
+          icon: ($('#qrBadgeIcon') && $('#qrBadgeIcon').className.replace('fa-solid ', '')) || 'fa-qrcode',
+          fields: qrSnapshotFields()
+        });
+      }, 1400);
+    }
+    function renderQRHistory() {
+      const row = document.getElementById('qrHistoryRow');
+      if (!row) return;
+      const hist = getQRHistory();
+      if (!hist.length) {
+        row.innerHTML = '<span class="qr-history-empty">Nothing yet \u2014 the codes you make are remembered here, on this device.</span>';
+        return;
+      }
+      row.innerHTML = hist.map((item, i) => {
+        const icon = item.icon || 'fa-qrcode';
+        const label = String(item.label || item.payload || '').replace(/\s+/g, ' ');
+        const shown = label.length > 30 ? label.slice(0, 30) + '\u2026' : label;
+        return '<button class="qr-history-chip ripple-btn" type="button" title="' + escapeHtml(label) + '" onclick="qrRestoreHistory(' + i + ')"><i class="fa-solid ' + escapeHtml(icon) + '" style="color:var(--accent);"></i>' + escapeHtml(shown) + '</button>';
+      }).join('');
+    }
+    function qrRestoreHistory(index) {
+      const item = getQRHistory()[index];
+      if (!item) return;
+      if (item.type && item.type !== activeQRStudioType) {
+        activeQRStudioType = item.type;
+        document.querySelectorAll('#qrStudioTypeBar .qr-type-chip').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.qrType === activeQRStudioType);
+        });
+        renderQRStudioFields();
+      }
+      Object.keys(item.fields || {}).forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.value = item.fields[id];
+      });
+      generateQRStudio();
+      haptic([25]); playSynthesizedSound('tap');
+    }
+    function clearQRHistory() {
+      safeStoreSet('jsQRHistory', []);
+      renderQRHistory();
+      showNotify('Recent codes cleared', 'fa-solid fa-broom');
+    }
+
+    /* ── colour maths, used by the contrast guard ───────────────── */
+    function qrHexToRgb(hex) {
+      const m = /^#?([0-9a-f]{6})$/i.exec(String(hex || '').trim());
+      if (!m) return { r: 0, g: 0, b: 0 };
+      const n = parseInt(m[1], 16);
+      return { r: (n >> 16) & 255, g: (n >> 8) & 255, b: n & 255 };
+    }
+    function qrRgbToHex(r, g, b) {
+      const h = (v) => Math.max(0, Math.min(255, Math.round(v))).toString(16).padStart(2, '0');
+      return '#' + h(r) + h(g) + h(b);
+    }
+    function qrShade(hex, factor) {
+      const c = qrHexToRgb(hex);
+      return qrRgbToHex(c.r * factor, c.g * factor, c.b * factor);
+    }
+    function qrLuminance(hex) {
+      const c = qrHexToRgb(hex);
+      const f = (v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); };
+      return 0.2126 * f(c.r) + 0.7152 * f(c.g) + 0.0722 * f(c.b);
+    }
+    function qrContrastRatio(a, b) {
+      const l1 = qrLuminance(a), l2 = qrLuminance(b);
+      const hi = Math.max(l1, l2), lo = Math.min(l1, l2);
+      return (hi + 0.05) / (lo + 0.05);
+    }
+    function updateQRContrastGuard() {
+      const warn = document.getElementById('qrContrastWarn');
+      const text = document.getElementById('qrContrastText');
+      if (!warn || !text) return;
+      const bg = currentQRBackground === 'transparent' ? '#ffffff' : currentQRBackground;
+      const ratio = qrContrastRatio(currentQRColor, bg);
+      if (ratio < 3) {
+        warn.style.display = 'inline-flex';
+        warn.className = 'qr-verify-badge bad';
+        text.textContent = 'Contrast ' + ratio.toFixed(1) + ':1 \u2014 too low, this code may not scan';
+      } else if (ratio < 4.5) {
+        warn.style.display = 'inline-flex';
+        warn.className = 'qr-verify-badge warn';
+        text.textContent = 'Contrast ' + ratio.toFixed(1) + ':1 \u2014 readable, but plain black is safest';
+      } else {
+        warn.style.display = 'none';
+      }
     }
 
     function renderQRStudioFields() {
@@ -23659,9 +24511,212 @@
     }
 
 async function ensureQRCodeLib() {
-      if (!window.qrcode) {
-        await lazyLoadScript('https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js');
+      // v7.24 — the current release first, the old one as a safety net.
+      if (window.qrcode) return true;
+      const sources = [
+        'https://cdn.jsdelivr.net/npm/qrcode-generator@2.0.4/dist/qrcode.js',
+        'https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js'
+      ];
+      for (const src of sources) {
+        try {
+          await lazyLoadScript(src);
+          if (window.qrcode) return true;
+        } catch (e) { /* try the next one */ }
       }
+      return !!window.qrcode;
+    }
+
+    /* The matrix of dark modules — the code itself, before any styling. */
+    function qrBuildMatrix(text) {
+      const payload = String(text == null ? '' : text);
+      if (window.qrcode && qrcode.stringToBytesFuncs && qrcode.stringToBytesFuncs['UTF-8']) {
+        qrcode.stringToBytes = qrcode.stringToBytesFuncs['UTF-8'];
+      }
+      // a payload that will not fit at the chosen redundancy still gets a code,
+      // just with less of it
+      const levels = [qrErrorLevel, 'Q', 'M', 'L'];
+      let lastError = null;
+      for (const level of levels) {
+        try {
+          const qr = qrcode(0, level);
+          qr.addData(payload, 'Byte');
+          qr.make();
+          const count = qr.getModuleCount();
+          return { count: count, level: level, isDark: (r, c) => qr.isDark(r, c) };
+        } catch (err) { lastError = err; }
+      }
+      throw lastError || new Error('That payload is too long for a QR code');
+    }
+
+    /* The three big squares, the timing lines and the alignment squares are
+       what a scanner locks onto. They are always drawn solid, whatever shape
+       the rest of the code takes — otherwise a decorative code is a code that
+       will not scan. */
+    function qrAlignmentCentres(version) {
+      if (version < 2) return [];
+      const size = version * 4 + 17;
+      const numAlign = Math.floor(version / 7) + 2;
+      const step = (version === 32) ? 26 : Math.ceil((version * 4 + 4) / (numAlign * 2 - 2)) * 2;
+      const centres = [];
+      for (let i = 0; i < numAlign; i++) centres.push(size - 7 - i * step);
+      centres.reverse();
+      // the three that would sit on a finder pattern are not drawn
+      return centres.filter(c => c !== 6 && c !== size - 7);
+    }
+
+    function qrStructuralMap(matrix) {
+      if (matrix.structural) return matrix.structural;
+      const n = matrix.count;
+      const version = Math.round((n - 17) / 4);
+      const map = new Uint8Array(n * n);
+      const mark = (r0, c0, h, w) => {
+        for (let r = r0; r < r0 + h; r++) {
+          for (let c = c0; c < c0 + w; c++) {
+            if (r >= 0 && r < n && c >= 0 && c < n) map[r * n + c] = 1;
+          }
+        }
+      };
+      mark(0, 0, 8, 8);              // top-left finder and its separator
+      mark(0, n - 8, 8, 8);          // top-right finder and its separator
+      mark(n - 8, 0, 8, 8);          // bottom-left finder and its separator
+      for (let i = 8; i < n - 8; i++) { map[6 * n + i] = 1; map[i * n + 6] = 1; }  // timing lines
+      const centres = qrAlignmentCentres(version);
+      centres.forEach(ar => centres.forEach(ac => mark(ar - 2, ac - 2, 5, 5)));
+      matrix.structural = map;
+      return map;
+    }
+
+    /* Where every module sits, and how big each one is. */
+    function qrGeometry(matrix, opts) {
+      const o = opts || {};
+      const count = matrix.count;
+      const quiet = o.quiet != null ? o.quiet : qrQuietZone;
+      const total = count + quiet * 2;
+      const target = o.size || qrExportSize;
+      const scale = Math.max(1, Math.floor(target / total));
+      return { count: count, quiet: quiet, total: total, scale: scale, size: scale * total, margin: scale * quiet };
+    }
+
+    /* Draws the modules. The same routine paints the PNG and the SVG. */
+    function qrPaintModules(ctx, matrix, geo, opts) {
+      const o = opts || {};
+      const style = o.style || qrModuleStyle;
+      const fg = o.fg || currentQRColor;
+      const bg = o.bg != null ? o.bg : currentQRBackground;
+
+      if (bg && bg !== 'transparent') {
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, 0, geo.size, geo.size);
+      }
+
+      if (o.gradient) {
+        const grad = ctx.createLinearGradient(0, 0, geo.size, geo.size);
+        grad.addColorStop(0, fg);
+        grad.addColorStop(1, qrShade(fg, 0.55));
+        ctx.fillStyle = grad;
+      } else {
+        ctx.fillStyle = fg;
+      }
+
+      const s = geo.scale;
+      const solid = qrStructuralMap(matrix);
+      for (let r = 0; r < geo.count; r++) {
+        for (let c = 0; c < geo.count; c++) {
+          if (!matrix.isDark(r, c)) continue;
+          const x = geo.margin + c * s;
+          const y = geo.margin + r * s;
+          if (solid[r * geo.count + c] || style === 'square') {
+            ctx.fillRect(x, y, s, s);
+          } else if (style === 'dots') {
+            ctx.beginPath();
+            ctx.arc(x + s / 2, y + s / 2, s * 0.46, 0, Math.PI * 2);
+            ctx.fill();
+          } else if (style === 'rounded') {
+            ctx.beginPath();
+            const rad = Math.max(1, s * 0.3);
+            if (typeof ctx.roundRect === 'function') ctx.roundRect(x + s * 0.04, y + s * 0.04, s * 0.92, s * 0.92, rad);
+            else ctx.rect(x, y, s, s);
+            ctx.fill();
+          } else if (style === 'diamond') {
+            ctx.beginPath();
+            ctx.moveTo(x + s / 2, y);
+            ctx.lineTo(x + s, y + s / 2);
+            ctx.lineTo(x + s / 2, y + s);
+            ctx.lineTo(x, y + s / 2);
+            ctx.closePath();
+            ctx.fill();
+          }
+        }
+      }
+    }
+
+    function qrLoadImage(src) {
+      return new Promise((resolve, reject) => {
+        const img = new Image();
+        img.onload = () => resolve(img);
+        img.onerror = () => reject(new Error('That image could not be read'));
+        img.src = src;
+      });
+    }
+
+    /* The little marks that can sit in the middle of a code. */
+    function qrLogoPath(logo, fg) {
+      let iconColor = fg || '#000000';
+      if (!fg || fg === '#000000') {
+        if (logo === 'bolt') iconColor = '#f59e0b';
+        else if (logo === 'wifi') iconColor = '#10b981';
+        else if (logo === 'github') iconColor = '#181717';
+        else if (logo === 'link') iconColor = '#2563eb';
+        else if (logo === 'shield') iconColor = '#7c3aed';
+      }
+      if (logo === 'bolt') return '<path fill="' + iconColor + '" d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>';
+      if (logo === 'wifi') return '<path fill="' + iconColor + '" d="M12 18c-.83 0-1.5.67-1.5 1.5s.67 1.5 1.5 1.5 1.5-.67 1.5-1.5-.67-1.5-1.5-1.5zm-4.95-3.54c2.73-2.73 7.17-2.73 9.9 0l1.41-1.41c-3.51-3.52-9.21-3.52-12.73 0l1.42 1.41zm-2.83-2.83c4.29-4.29 11.28-4.29 15.56 0l1.41-1.42C16.33 5.35 7.67 5.35 2.81 10.22l1.41 1.41zm-2.83-2.83C5.9 3.4 18.1 3.4 22.6 7.9l1.4-1.4C19.2 1.7 4.8 1.7 0 6.5l1.39 1.4z"/>';
+      if (logo === 'github') return '<path fill="' + iconColor + '" fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>';
+      if (logo === 'link') return '<path fill="' + iconColor + '" d="M3.9 12c0-1.71 1.39-3.1 3.1-3.1h4V7H7c-2.76 0-5 2.24-5 5s2.24 5 5 5h4v-1.9H7c-1.71 0-3.1-1.39-3.1-3.1zM8 13h8v-2H8v2zm9-6h-4v1.9h4c1.71 0 3.1 1.39 3.1 3.1s-1.39 3.1-3.1 3.1h-4V17h4c2.76 0 5-2.24 5-5s-2.24-5-5-5z"/>';
+      if (logo === 'shield') return '<path fill="' + iconColor + '" d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 10.99h7c-.53 4.12-3.28 7.79-7 8.94V12H5V6.3l7-3.11v8.8z"/>';
+      return '';
+    }
+
+    /* The hole in the middle, with the mark inside it.
+       v7.25 — no frame and no border: the mark sits in a clean hole
+       in the modules, and the code still reads as one shape. */
+    async function qrDrawLogo(ctx, geo, opts) {
+      const o = opts || {};
+      const logo = o.logo || 'none';
+      if (!logo || logo === 'none') return;
+      const size = geo.size;
+      const cx = size / 2, cy = size / 2;
+      const holeSize = Math.max(8, Math.floor(size * (o.logoScale || qrLogoScale) / 100));
+      const fg = o.fg || currentQRColor;
+
+      ctx.save();
+      ctx.fillStyle = (o.bg && o.bg !== 'transparent') ? o.bg : '#ffffff';
+      ctx.beginPath();
+      ctx.arc(cx, cy, holeSize / 2, 0, Math.PI * 2);
+      ctx.fill();
+
+      if (logo === 'custom' && qrCustomLogo) {
+        try {
+          const img = await qrLoadImage(qrCustomLogo);
+          // the picture keeps its own shape — it is fitted, never squashed
+          const box = holeSize * 0.76;
+          const k = Math.min(box / img.width, box / img.height);
+          const w = Math.max(1, Math.round(img.width * k));
+          const h = Math.max(1, Math.round(img.height * k));
+          ctx.drawImage(img, Math.round(cx - w / 2), Math.round(cy - h / 2), w, h);
+        } catch (e) { /* the code is still fine without the mark */ }
+      } else {
+        const pathData = qrLogoPath(logo, fg);
+        if (pathData) {
+          const iconSize = Math.floor(holeSize * 0.64);
+          const svgXml = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="' + iconSize + '" height="' + iconSize + '">' + pathData + '</svg>';
+          try {
+            const img = await qrLoadImage('data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgXml));
+            ctx.drawImage(img, cx - iconSize / 2, cy - iconSize / 2, iconSize, iconSize);
+          } catch (e) { /* the code is still fine without the mark */ }
+        }
+      }
+      ctx.restore();
     }
 
     
@@ -23670,7 +24725,7 @@ async function ensureQRCodeLib() {
       try {
         const built = buildQRStudioPayload();
         currentQRPayload = built.payload;
-        const dataUrl = await renderLocalQR(built.payload, currentQRColor);
+        const dataUrl = await renderLocalQR(built.payload, currentQRColor, {});
         const img = $('#qrImage');
         if (img) {
           img.src = dataUrl;
@@ -23684,6 +24739,25 @@ async function ensureQRCodeLib() {
           bText.title = built.payload || built.label || '';
         }
         if (bIcon) bIcon.className = 'fa-solid ' + (built.icon || 'fa-qrcode');
+
+        // what the code actually is: version, size, redundancy, pixels
+        try {
+          const matrix = qrBuildMatrix(built.payload);
+          const version = Math.round((matrix.count - 17) / 4);
+          const mVersion = $('#qrMetaVersion'); if (mVersion) mVersion.textContent = 'Version ' + version;
+          const mModules = $('#qrMetaModules'); if (mModules) mModules.textContent = matrix.count + ' \u00d7 ' + matrix.count;
+          const geo = qrGeometry(matrix, { size: qrExportSize, quiet: qrQuietZone });
+          const mSize = $('#qrMetaSize'); if (mSize) mSize.textContent = geo.size + ' px';
+        } catch (e) {}
+
+        // exactly what was encoded
+        const pText = $('#qrPayloadText');
+        if (pText) pText.textContent = built.payload || '\u2014';
+        const pLen = $('#qrPayloadLength');
+        if (pLen) pLen.textContent = String(built.payload || '').length + ' characters';
+
+        updateQRContrastGuard();
+
         // Send-to row — the encoded payload can become a clip, a note or a mission.
         const sendHost = document.getElementById('qrSendRow');
         if (sendHost) {
@@ -23692,14 +24766,82 @@ async function ensureQRCodeLib() {
             ['clipboard', 'notes', 'mission']
           );
         }
+
+        scheduleQRHistory();
+        scheduleQRVerify(dataUrl, built.payload);
       } catch (err) {
-        console.warn('QR generation fallback:', err);
+        console.warn('QR generation failed:', err);
+        const badge = document.getElementById('qrVerifyBadge');
+        if (badge) { badge.className = 'qr-verify-badge bad'; badge.innerHTML = '<i class="fa-solid fa-circle-xmark"></i> Could not build that code'; }
+      }
+    }
+
+    /* The code is decoded again, in the browser, to prove it still reads. */
+    function scheduleQRVerify(dataUrl, payload) {
+      clearTimeout(qrVerifyTimer);
+      qrVerifyTimer = setTimeout(() => verifyQRCode(dataUrl, payload), 320);
+    }
+
+    async function verifyQRCode(dataUrl, payload) {
+      const badge = document.getElementById('qrVerifyBadge');
+      if (badge) { badge.className = 'qr-verify-badge'; badge.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> Checking\u2026'; }
+      try {
+        await ensureJsQR();
+        if (!window.jsQR) throw new Error('no decoder');
+        const img = await qrLoadImage(dataUrl);
+        const canvas = document.createElement('canvas');
+        canvas.width = Math.max(1, img.naturalWidth || 512);
+        canvas.height = Math.max(1, img.naturalHeight || 512);
+        const ctx = canvas.getContext('2d', { willReadFrequently: true });
+        // a transparent code is judged the way it would be printed: on white
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.drawImage(img, 0, 0);
+        const data = ctx.getImageData(0, 0, canvas.width, canvas.height);
+        const res = jsQR(data.data, data.width, data.height, { inversionAttempts: 'attemptBoth' });
+        if (!res || !res.data) {
+          // the first reader is strict about styled modules \u2014 the second one is not
+          if (badge) { badge.className = 'qr-verify-badge'; badge.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> Checking again\u2026'; }
+          const second = await decodeWithZXing(canvas);
+          if (second && second.text) {
+            const okSecond = String(second.text) === String(payload);
+            if (badge) {
+              badge.className = 'qr-verify-badge ' + (okSecond ? 'ok' : 'warn');
+              badge.innerHTML = okSecond
+                ? '<i class="fa-solid fa-circle-check"></i> Verified \u2014 it reads back'
+                : '<i class="fa-solid fa-triangle-exclamation"></i> Reads back differently';
+            }
+            return okSecond;
+          }
+          if (badge) { badge.className = 'qr-verify-badge bad'; badge.innerHTML = '<i class="fa-solid fa-circle-xmark"></i> Did not read back'; }
+          return false;
+        }
+        const same = String(res.data) === String(payload);
+        if (badge) {
+          badge.className = 'qr-verify-badge ' + (same ? 'ok' : 'warn');
+          badge.innerHTML = same
+            ? '<i class="fa-solid fa-circle-check"></i> Verified \u2014 it reads back'
+            : '<i class="fa-solid fa-triangle-exclamation"></i> Reads back differently';
+        }
+        return same;
+      } catch (e) {
+        if (badge) { badge.className = 'qr-verify-badge'; badge.innerHTML = '<i class="fa-solid fa-circle-info"></i> Not checked'; }
+        return false;
       }
     }
 
     function downloadQR(format) {
       const img = $('#qrImage');
-      if (!img || !img.src) return;
+      if (!img || !img.src) return showNotify('No QR generated yet', 'fa-solid fa-qrcode');
+      const baseName = (img.dataset.qrFilename || 'qr-code.png').replace(/\.png$/i, '');
+      if (format === 'svg') {
+        renderLocalQRSvg(currentQRPayload, currentQRColor, {}).then((svg) => {
+          downloadBlobFile(baseName + '.svg', new Blob([svg], { type: 'image/svg+xml;charset=utf-8' }));
+          showNotify('Vector SVG saved', 'fa-solid fa-vector-square');
+          haptic([50]); playSynthesizedSound('success-chord');
+        }).catch(() => showNotify('Could not build that SVG', 'fa-solid fa-triangle-exclamation'));
+        return;
+      }
       const a = document.createElement('a');
       a.href = img.src;
       a.download = img.dataset.qrFilename || 'qr-code.png';
@@ -23707,6 +24849,175 @@ async function ensureQRCodeLib() {
       a.click();
       haptic([50]); playSynthesizedSound('success-chord');
       showNotify('QR code downloaded', 'fa-solid fa-download');
+    }
+
+    /* A vector version, for printing and for anything that has to stay sharp. */
+    async function renderLocalQRSvg(text, fgColor, opts) {
+      await ensureQRCodeLib();
+      const o = Object.assign({}, opts || {});
+      if (fgColor) o.fg = fgColor;
+      if (o.style == null) o.style = qrModuleStyle;
+      if (o.quiet == null) o.quiet = qrQuietZone;
+      if (o.size == null) o.size = qrExportSize;
+      if (o.bg == null) o.bg = currentQRBackground;
+      if (o.logo == null) o.logo = activeQRLogo;
+      const matrix = qrBuildMatrix(text);
+      const geo = qrGeometry(matrix, o);
+      const fg = o.fg || currentQRColor;
+      const s = geo.scale, m = geo.margin;
+      const parts = [];
+      parts.push('<svg xmlns="http://www.w3.org/2000/svg" width="' + geo.size + '" height="' + geo.size + '" viewBox="0 0 ' + geo.size + ' ' + geo.size + '" shape-rendering="crispEdges">');
+      if (o.bg && o.bg !== 'transparent') parts.push('<rect width="100%" height="100%" fill="' + o.bg + '"/>');
+      if (o.gradient) {
+        parts.push('<defs><linearGradient id="qrGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="' + fg + '"/><stop offset="1" stop-color="' + qrShade(fg, 0.55) + '"/></linearGradient></defs>');
+      }
+      const fill = o.gradient ? 'url(#qrGrad)' : fg;
+      const style = o.style;
+      const solid = qrStructuralMap(matrix);
+      if (style === 'rounded') {
+        const rad = Math.max(1, s * 0.3);
+        parts.push('<g fill="' + fill + '">');
+        for (let r = 0; r < geo.count; r++) {
+          for (let c = 0; c < geo.count; c++) {
+            if (!matrix.isDark(r, c)) continue;
+            const inset = (solid[r * geo.count + c]) ? 0 : s * 0.04;
+            parts.push('<rect x="' + (m + c * s + inset) + '" y="' + (m + r * s + inset) + '" width="' + (s - inset * 2) + '" height="' + (s - inset * 2) + '" rx="' + (inset ? rad : 0) + '"/>');
+          }
+        }
+        parts.push('</g>');
+      } else {
+        let d = '';
+        for (let r = 0; r < geo.count; r++) {
+          for (let c = 0; c < geo.count; c++) {
+            if (!matrix.isDark(r, c)) continue;
+            const x = m + c * s, y = m + r * s;
+            if (solid[r * geo.count + c]) {
+              d += 'M' + x + ' ' + y + 'h' + s + 'v' + s + 'h-' + s + 'z';
+            } else if (style === 'dots') {
+              d += 'M' + (x + s / 2) + ' ' + (y + s / 2) + 'm' + (-s * 0.46) + ' 0a' + (s * 0.46) + ' ' + (s * 0.46) + ' 0 1 0 ' + (s * 0.92) + ' 0a' + (s * 0.46) + ' ' + (s * 0.46) + ' 0 1 0 ' + (-s * 0.92) + ' 0';
+            } else if (style === 'diamond') {
+              d += 'M' + (x + s / 2) + ' ' + y + 'L' + (x + s) + ' ' + (y + s / 2) + 'L' + (x + s / 2) + ' ' + (y + s) + 'L' + x + ' ' + (y + s / 2) + 'z';
+            } else {
+              d += 'M' + x + ' ' + y + 'h' + s + 'v' + s + 'h-' + s + 'z';
+            }
+          }
+        }
+        parts.push('<path fill="' + fill + '" d="' + d + '"/>');
+      }
+      // the mark sits in the same clean hole as the raster version
+      if (o.logo && o.logo !== 'none') {
+        const holeSize = Math.max(8, Math.floor(geo.size * (o.logoScale || qrLogoScale) / 100));
+        const cx = geo.size / 2, cy = geo.size / 2;
+        parts.push('<circle cx="' + cx + '" cy="' + cy + '" r="' + (holeSize / 2) + '" fill="' + ((o.bg && o.bg !== 'transparent') ? o.bg : '#ffffff') + '"/>');
+        if (o.logo === 'custom' && qrCustomLogo) {
+          // the picture keeps its own shape here too
+          const box = holeSize * 0.76;
+          parts.push('<image href="' + qrCustomLogo.replace(/&/g, '&amp;').replace(/"/g, '&quot;') + '" x="' + (cx - box / 2) + '" y="' + (cy - box / 2) + '" width="' + box + '" height="' + box + '" preserveAspectRatio="xMidYMid meet"/>');
+        } else {
+          const pathData = qrLogoPath(o.logo, fg);
+          if (pathData) {
+            const k = (holeSize * 0.64) / 24;
+            parts.push('<g transform="translate(' + (cx - (24 * k) / 2) + ' ' + (cy - (24 * k) / 2) + ') scale(' + k + ')">' + pathData + '</g>');
+          }
+        }
+      }
+      parts.push('</svg>');
+      return parts.join('');
+    }
+
+    /* Print the code on a card — one page, one code, one line of type. */
+    function printQRCode() {
+      const img = $('#qrImage');
+      if (!img || !img.src) return showNotify('No QR generated yet', 'fa-solid fa-qrcode');
+      const badge = $('#qrBadgeText');
+      const label = (badge && badge.textContent) || 'QR Code';
+      const payload = currentQRPayload;
+      const src = img.src;
+      const doc = '<!doctype html><html><head><meta charset="utf-8"><title>' + escapeHtml(label) + jxCloseTag('title') + '<style>' +
+        'body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;padding:36px;color:#111;background:#fff;}' +
+        'h1{font-size:20px;margin:0 0 6px;letter-spacing:-0.01em;}' +
+        '.card{border:2px solid #111;border-radius:22px;padding:26px;display:inline-block;text-align:center;}' +
+        'img{width:300px;height:300px;image-rendering:pixelated;}' +
+        '.payload{margin-top:16px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;color:#444;word-break:break-all;max-width:320px;}' +
+        '.foot{margin-top:22px;font-size:11px;color:#888;}' +
+        jxCloseTag('style') + jxCloseTag('head') + '<body>' +
+        '<h1>' + escapeHtml(label) + '</h1>' +
+        '<div class="card"><img src="' + src + '" alt="QR code" decoding="async">' +
+        '<div class="payload">' + escapeHtml(payload) + '</div></div>' +
+        '<div class="foot">Printed from the Digital Toolkit \u00b7 nothing was sent anywhere.</div>' +
+        jxCloseTag('body') + jxCloseTag('html');
+      const iframe = document.createElement('iframe');
+      iframe.setAttribute('aria-hidden', 'true');
+      iframe.style.cssText = 'position:fixed;right:0;bottom:0;width:0;height:0;border:0;visibility:hidden;';
+      document.body.appendChild(iframe);
+      const frameDoc = iframe.contentWindow.document;
+      frameDoc.open();
+      frameDoc.write(doc);
+      frameDoc.close();
+      setTimeout(() => {
+        try { iframe.contentWindow.focus(); iframe.contentWindow.print(); } catch (e) {}
+        setTimeout(() => iframe.remove(), 1200);
+      }, 500);
+      showNotify('Opening the print view', 'fa-solid fa-print');
+    }
+
+    /* Many codes on one printable sheet. */
+    async function generateQRBatchGrid() {
+      const preview = document.getElementById('qrBatchPreview');
+      const dlBtn = document.getElementById('qrBatchDownloadBtn');
+      const raw = ($('#qrBatchInput') && $('#qrBatchInput').value) || '';
+      const lines = raw.split('\n').map(l => l.trim()).filter(Boolean);
+      if (!lines.length) {
+        if (preview) preview.innerHTML = '<span class="qr-history-empty">Add at least one line first.</span>';
+        if (dlBtn) dlBtn.style.display = 'none';
+        return showNotify('Add at least one line', 'fa-solid fa-table-cells');
+      }
+      await ensureQRCodeLib();
+      const items = lines.map(l => {
+        const i = l.indexOf('|');
+        return i > 0 ? { label: l.slice(0, i).trim(), value: l.slice(i + 1).trim() } : { label: '', value: l };
+      });
+      const cell = 250, pad = 26, qrBox = 180;
+      const cols = Math.min(4, Math.max(1, Math.ceil(Math.sqrt(items.length))));
+      const rows = Math.ceil(items.length / cols);
+      const canvas = document.createElement('canvas');
+      canvas.width = pad * 2 + cols * cell;
+      canvas.height = pad * 2 + rows * cell;
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      let drawn = 0;
+      for (let i = 0; i < items.length; i++) {
+        const r = Math.floor(i / cols), c = i % cols;
+        const x = pad + c * cell, y = pad + r * cell;
+        let matrix;
+        try { matrix = qrBuildMatrix(items[i].value); } catch (e) { continue; }
+        const geo = qrGeometry(matrix, { size: qrBox, quiet: 4, style: 'square' });
+        const tmp = document.createElement('canvas');
+        tmp.width = tmp.height = geo.size;
+        qrPaintModules(tmp.getContext('2d'), matrix, geo, { bg: '#ffffff', fg: currentQRColor, style: 'square' });
+        ctx.drawImage(tmp, x + (cell - geo.size) / 2, y + 12);
+        ctx.fillStyle = '#111111';
+        ctx.font = '600 15px system-ui, -apple-system, "Segoe UI", Roboto, sans-serif';
+        ctx.textAlign = 'center';
+        const label = String(items[i].label || items[i].value);
+        const shown = label.length > 32 ? label.slice(0, 31) + '\u2026' : label;
+        ctx.fillText(shown, x + cell / 2, y + geo.size + 34);
+        drawn++;
+      }
+      qrBatchCanvas = canvas;
+      if (preview) { preview.innerHTML = ''; preview.appendChild(canvas); }
+      if (dlBtn) dlBtn.style.display = drawn ? 'inline-flex' : 'none';
+      showNotify(drawn + ' code' + (drawn === 1 ? '' : 's') + ' on one sheet', 'fa-solid fa-table-cells');
+    }
+
+    function downloadQRBatchGrid() {
+      if (!qrBatchCanvas) return showNotify('Build a grid first', 'fa-solid fa-table-cells');
+      const a = document.createElement('a');
+      a.href = qrBatchCanvas.toDataURL('image/png');
+      a.download = 'qr-batch-grid.png';
+      a.click();
+      showNotify('Grid downloaded', 'fa-solid fa-download');
     }
 
     async function copyQRImageToClipboard() {
@@ -23741,8 +25052,33 @@ async function ensureQRCodeLib() {
     }
 
     // Initialize QR studio
+    applyQRDesign(loadQRDesign());
+    syncQRDesignControls();
     renderQRStudioFields();
+    renderQRHistory();
     generateQRStudio();
+    setQRDesignTab(currentQRDesignTab());
+
+    // the colour picker must not be left floating when the sheet closes
+    (function bindQRPickerLife() {
+      const sheet = document.getElementById('vibeSheet');
+      if (!sheet || sheet.dataset.qrPickerBound === '1') return;
+      sheet.dataset.qrPickerBound = '1';
+      sheet.addEventListener('close', () => {
+        if (qrColorPicker) { try { qrColorPicker.hide(); } catch (e) {} }
+      });
+    })();
+
+    // The quick-fill row is bound once, so a click always finds the preset.
+    (function bindQRPresets() {
+      const row = document.getElementById('qrPresetRow');
+      if (!row || row.dataset.bound === '1') return;
+      row.dataset.bound = '1';
+      row.addEventListener('click', (e) => {
+        const chip = e.target && e.target.closest ? e.target.closest('.qr-preset-chip') : null;
+        if (chip && chip.dataset.qrPreset) applyQRPreset(chip.dataset.qrPreset);
+      });
+    })();
 
 
     // ── CAMERA SCANNER STUDIO 2.0 ──
@@ -23753,6 +25089,9 @@ async function ensureQRCodeLib() {
     let lastScanText = '';
     let lastScanAt = 0;
     let barcodeDetector = null;
+    let scannerBatchMode = false;
+    let scannerZoom = 1;
+    let scannerFrameTick = 0;
 
     function getScanHistory() {
       return safeStoreGet('jsScanHistory', []);
@@ -23762,21 +25101,62 @@ async function ensureQRCodeLib() {
       const list = $('#scannerHistoryList');
       if (!list) return;
       const hist = getScanHistory();
-      if (hist.length === 0) {
-        list.innerHTML = '<span style="font-size:0.72rem; color:var(--text-muted); font-style:italic;">No scans yet. Scanned items appear here.</span>';
+      const searchEl = $('#scannerHistorySearch');
+      const query = ((searchEl && searchEl.value) || '').trim().toLowerCase();
+      const filtered = query
+        ? hist.filter(h => String(h.text || '').toLowerCase().indexOf(query) >= 0 || String(h.label || '').toLowerCase().indexOf(query) >= 0)
+        : hist;
+      if (!filtered.length) {
+        list.innerHTML = '<span style="font-size:0.72rem; color:var(--text-muted); font-style:italic;">' +
+          (query ? 'No scan matches that word.' : 'No scans yet. Scanned items appear here.') + '</span>';
         return;
       }
-      list.innerHTML = hist.slice(0, 6).map((item, idx) => {
-        return '<div class="data-item" style="padding:8px 12px; justify-content:space-between; align-items:center;">' +
-          '<div style="display:flex; align-items:center; gap:8px; min-width:0; flex:1;">' +
-            '<i class="fa-solid ' + (item.icon || 'fa-qrcode') + '" style="color:var(--accent); font-size:0.8rem;"></i>' +
-            '<span style="font-size:0.78rem; font-weight:700; color:var(--text-main); overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">' + escapeHtml(item.text) + '</span>' +
-          '</div>' +
-          '<div style="display:flex; gap:6px; flex:none;">' +
-            '<button class="mission-mini-btn" type="button" onclick="globalCopyText(\'' + escapeHtml(item.text) + '\', true)" title="Copy text"><i class="fa-solid fa-copy"></i></button>' +
-          '</div>' +
+      list.innerHTML = filtered.slice(0, 8).map((item) => {
+        const index = hist.indexOf(item);
+        return '<div class="scanner-history-item">' +
+          '<i class="fa-solid ' + (item.icon || 'fa-qrcode') + '" style="color:var(--accent); font-size:0.8rem;"></i>' +
+          '<button class="scanner-hi-text" type="button" title="' + escapeHtml(item.text) + '" onclick="useScanHistoryItem(' + index + ')">' + escapeHtml(item.text) + '</button>' +
+          '<button class="mission-mini-btn" type="button" onclick="globalCopyText(decodeURIComponent(\'' + jxEncText(item.text) + '\'), true)" title="Copy text"><i class="fa-solid fa-copy"></i></button>' +
         '</div>';
       }).join('');
+    }
+
+    /* Open a scan again, without scanning it again. */
+    function useScanHistoryItem(index) {
+      const item = getScanHistory()[index];
+      if (!item) return;
+      renderScannerSmartCard(item.text, detectContentType(item.text));
+      setScannerFormat(item.format || item.label || '', true);
+      showNotify('Loaded into the result card', 'fa-solid fa-circle-check');
+    }
+
+    /* Take the history with you \u2014 as a table, or as the raw list. */
+    function exportScanHistory(format) {
+      const hist = getScanHistory();
+      if (!hist.length) return showNotify('Nothing to export yet', 'fa-solid fa-clock-rotate-left');
+      const stamp = new Date().toISOString().slice(0, 10);
+      if (format === 'json') {
+        downloadTextFile('scan-history-' + stamp + '.json', JSON.stringify(hist, null, 2), 'application/json');
+      } else {
+        const rows = [['time', 'type', 'label', 'text']].concat(hist.map(h => [
+          h.time || '', h.type || '', h.label || '', String(h.text || '').replace(/\r?\n/g, ' ')
+        ]));
+        const csv = rows.map(r => r.map(c => '"' + String(c).replace(/"/g, '""') + '"').join(',')).join('\n');
+        downloadTextFile('scan-history-' + stamp + '.csv', csv, 'text/csv;charset=utf-8');
+      }
+      showNotify('Scan history exported', 'fa-solid fa-file-export');
+      haptic([40]); playSynthesizedSound('tap');
+    }
+
+    /* What a scanner would make of a payload, without a camera in the room. */
+    function previewScannerPayload() {
+      const input = document.getElementById('scannerPasteInput');
+      const text = ((input && input.value) || '').trim();
+      if (!text) return showNotify('Paste a code first', 'fa-solid fa-paste');
+      const detected = detectContentType(text);
+      renderScannerSmartCard(text, detected);
+      setScannerFormat('Pasted', false);
+      showNotify('Previewed: ' + detected.label, 'fa-solid fa-eye');
     }
 
     function clearScanHistory() {
@@ -23784,6 +25164,65 @@ async function ensureQRCodeLib() {
       renderScanHistory();
       haptic([40]); playSynthesizedSound('tap');
       showNotify('Scan history cleared', 'fa-solid fa-broom');
+    }
+
+    /* Batch mode collects every code it sees instead of stopping at the
+       first one \u2014 for a table of labels, a pack of cards, a page of codes. */
+    function toggleScannerBatch() {
+      scannerBatchMode = !scannerBatchMode;
+      const btn = document.getElementById('scannerBatchToggle');
+      if (btn) {
+        btn.classList.toggle('active', scannerBatchMode);
+        btn.setAttribute('aria-pressed', scannerBatchMode ? 'true' : 'false');
+      }
+      const status = document.getElementById('scannerStatus');
+      if (status) {
+        status.textContent = scannerBatchMode
+          ? 'Batch mode is on \u2014 every code you see is collected. Stop the scanner to review them.'
+          : 'Batch mode is off \u2014 one code at a time.';
+      }
+      updateScannerCount();
+      showNotify(scannerBatchMode ? 'Batch mode on' : 'Batch mode off', 'fa-solid fa-layer-group');
+      haptic([30]);
+    }
+
+    function updateScannerCount() {
+      const tag = document.getElementById('scannerCountTag');
+      if (tag) {
+        const n = (typeof scannerBatchResults !== 'undefined' && scannerBatchResults) ? scannerBatchResults.length : 0;
+        tag.textContent = n + ' captured';
+      }
+    }
+
+    function setScannerFormat(label, hot) {
+      const tag = document.getElementById('scannerFormatTag');
+      if (tag) {
+        tag.innerHTML = '<i class="fa-solid fa-barcode"></i> ' + escapeHtml(label || 'Waiting');
+        tag.classList.toggle('hot', !!hot);
+      }
+    }
+
+    /* A closer look at a code that is too far away to read. */
+    async function setScannerZoom(value) {
+      const n = parseFloat(value);
+      scannerZoom = isFinite(n) ? Math.max(1, Math.min(4, n)) : 1;
+      const label = document.getElementById('scannerZoomValue');
+      if (label) label.textContent = scannerZoom.toFixed(1) + '\u00d7';
+      const slider = document.getElementById('scannerZoomRange');
+      if (slider && parseFloat(slider.value) !== scannerZoom) slider.value = String(scannerZoom);
+      if (!scannerStream) return;
+      const track = scannerStream.getVideoTracks()[0];
+      if (!track || !track.applyConstraints) return;
+      try {
+        const caps = (typeof track.getCapabilities === 'function') ? track.getCapabilities() : null;
+        if (caps && caps.zoom && caps.zoom.max && scannerZoom > caps.zoom.max) {
+          scannerZoom = caps.zoom.max;
+          if (label) label.textContent = scannerZoom.toFixed(1) + '\u00d7';
+        }
+        await track.applyConstraints({ advanced: [{ zoom: scannerZoom }] });
+      } catch (e) {
+        showNotify('This camera cannot zoom', 'fa-solid fa-magnifying-glass');
+      }
     }
 
     async function toggleScanner() {
@@ -23843,6 +25282,7 @@ async function ensureQRCodeLib() {
       if (scannerStream) scannerStream.getTracks().forEach(t => t.stop());
       scannerStream = null;
       scannerTorchOn = false;
+      scannerFrameTick = 0;
 
       const video = $('#scannerVideo');
       const startBtn = $('#scannerStartBtn');
@@ -23851,7 +25291,10 @@ async function ensureQRCodeLib() {
       const hudBar = $('#scannerHudFloatingBar');
       const ind = $('#cameraActiveIndicator');
 
-      if (video) video.style.display = 'none';
+      if (video) {
+        video.style.display = 'none';
+        try { video.srcObject = null; } catch (e) {}
+      }
       if (reticle) reticle.style.display = 'none';
       if (hudBar) hudBar.style.display = 'none';
       if (placeholder) placeholder.style.display = 'block';
@@ -23892,12 +25335,13 @@ async function ensureQRCodeLib() {
         scannerRaf = requestAnimationFrame(scanCameraFrame);
         return;
       }
+      scannerFrameTick++;
 
       if (barcodeDetector) {
         try {
           const codes = await barcodeDetector.detect(video);
           if (codes && codes.length > 0 && codes[0].rawValue) {
-            handleScannerText(codes[0].rawValue, false, 'qr');
+            handleScannerText(codes[0].rawValue, false, 'qr', codes[0].format || 'Barcode');
             return;
           }
         } catch (e) {}
@@ -23913,12 +25357,12 @@ async function ensureQRCodeLib() {
           canvas.height = Math.min(480, video.videoHeight || 480);
           ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
           const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height);
-          const code = jsQR(imgData.data, imgData.width, imgData.height, { inversionAttempts: 'dontInvert' });
+          const code = jsQR(imgData.data, imgData.width, imgData.height, { inversionAttempts: scannerFrameTick % 4 === 0 ? 'attemptBoth' : 'dontInvert' });
           if (code && code.data) {
             if (code.location) {
               updateTargetBoundingBox(code.location, canvas.width, canvas.height);
             }
-            handleScannerText(code.data, false, 'qr');
+            handleScannerText(code.data, false, 'qr', 'QR Code');
             return;
           } else {
             const box = document.getElementById('scannerTargetBox');
@@ -23927,29 +25371,48 @@ async function ensureQRCodeLib() {
         }
       } catch (e) {}
 
+      // the second engine, for the barcodes the first one does not know
+      if (scannerFrameTick % 12 === 0) {
+        const zx = await decodeWithZXing(video);
+        if (zx && zx.text) {
+          handleScannerText(zx.text, false, 'zx', zx.format);
+          return;
+        }
+      }
+
       scannerRaf = requestAnimationFrame(scanCameraFrame);
     }
 
-    function handleScannerText(text, fromStill, sourceOverride) {
+    function handleScannerText(text, fromStill, sourceOverride, formatLabel) {
       text = (text || '').trim();
       if (!text) {
         if (!fromStill) scannerRaf = requestAnimationFrame(scanCameraFrame);
         return;
       }
       const now = Date.now();
-      if (!fromStill && text === lastScanText && now - lastScanAt < 3000) {
+      if (!fromStill && text === lastScanText && now - lastScanAt < (scannerBatchMode ? 1200 : 3000)) {
         scannerRaf = requestAnimationFrame(scanCameraFrame);
         return;
       }
       lastScanText = text;
       lastScanAt = now;
 
+      const detected = detectContentType(text);
+      const format = formatLabel || detected.label;
+      setScannerFormat(format, true);
+
       // Add to history
       const hist = getScanHistory();
-      const detected = detectContentType(text);
-      hist.unshift({ text: text, type: detected.type, label: detected.label, icon: detected.icon || 'fa-qrcode', time: new Date().toLocaleTimeString() });
-      safeStoreSet('jsScanHistory', hist.slice(0, 20));
+      hist.unshift({ text: text, type: detected.type, label: detected.label, icon: detected.icon || 'fa-qrcode', format: format, time: new Date().toLocaleTimeString() });
+      safeStoreSet('jsScanHistory', hist.slice(0, 40));
       renderScanHistory();
+
+      // Batch mode keeps every code it sees
+      if (scannerBatchMode) {
+        scannerBatchResults = [{ text: text, source: format, type: detected.type }].concat(scannerBatchResults).slice(0, 60);
+        renderScannerBatchResults();
+        updateScannerCount();
+      }
 
       // Wi-Fi Action Sheet Detection
       const wifiParsed = parseWifiQRCode(text);
@@ -23968,7 +25431,7 @@ async function ensureQRCodeLib() {
       if (!fromStill) {
         setTimeout(() => {
           if (scannerStream) scannerRaf = requestAnimationFrame(scanCameraFrame);
-        }, 1500);
+        }, scannerBatchMode ? 350 : 1500);
       }
     }
 
@@ -24009,6 +25472,12 @@ async function ensureQRCodeLib() {
       } else if (/^WIFI:/i.test(raw)) {
         out.push('<button class="mission-act-btn primary ripple-btn" type="button" onclick="globalCopyText(decodeURIComponent(\'' + enc + '\'), true)"><i class="fa-solid fa-copy"></i> Copy WiFi Key</button>');
         out.push('<button class="mission-act-btn ripple-btn" type="button" onclick="openWifiJoinSheetFromText(decodeURIComponent(\'' + enc + '\'))"><i class="fa-solid fa-print"></i> Join Sheet</button>');
+      } else if (/BEGIN:VCARD/i.test(raw)) {
+        out.push('<button class="mission-act-btn primary ripple-btn" type="button" onclick="downloadScannedContact(decodeURIComponent(\'' + enc + '\'))"><i class="fa-solid fa-address-book"></i> Save contact</button>');
+        out.push('<button class="mission-act-btn ripple-btn" type="button" onclick="globalCopyText(decodeURIComponent(\'' + enc + '\'), true)"><i class="fa-solid fa-copy"></i> Copy card</button>');
+      } else if (/^sms:/i.test(raw)) {
+        out.push('<a href="' + escapeHtml(raw) + '" class="mission-act-btn primary ripple-btn" style="text-decoration:none;"><i class="fa-solid fa-comment-sms"></i> Open SMS</a>');
+        out.push(copyBtn);
       } else {
         out.push('<button class="mission-act-btn primary ripple-btn" type="button" onclick="globalCopyText(decodeURIComponent(\'' + enc + '\'), true)"><i class="fa-solid fa-copy"></i> Copy</button>');
       }
@@ -24099,6 +25568,15 @@ async function ensureQRCodeLib() {
       return true;
     }
 
+    /* A scanned contact card becomes a file the phone can open. */
+    function downloadScannedContact(text) {
+      const raw = String(text || '');
+      if (!/BEGIN:VCARD/i.test(raw)) return showNotify('That is not a contact card', 'fa-solid fa-address-card');
+      downloadTextFile('contact-' + new Date().toISOString().slice(0, 10) + '.vcf', raw, 'text/vcard;charset=utf-8');
+      showNotify('Contact file saved', 'fa-solid fa-address-book');
+      haptic([40]); playSynthesizedSound('tap');
+    }
+
     function downloadScannedEvent(text) {
       const body = /^BEGIN:VCALENDAR/i.test(String(text || ''))
         ? String(text)
@@ -24136,7 +25614,7 @@ async function ensureQRCodeLib() {
       if (!data || !data.ssid) return showNotify('No Wi-Fi details to print', 'fa-solid fa-wifi');
       const qrImg = document.getElementById('wifiJoinQr');
       try {
-        const url = await renderLocalQR(buildWifiPayload(data), '#000000');
+        const url = await renderLocalQR(buildWifiPayload(data), '#000000', { style: 'square', quiet: 4, size: 720, bg: '#ffffff', logo: 'none' });
         if (qrImg) qrImg.src = url;
       } catch (e) { if (qrImg) qrImg.removeAttribute('src'); }
       const ssidEl = document.getElementById('wifiJoinSsid');
@@ -24310,12 +25788,21 @@ async function ensureQRCodeLib() {
     /* ═══════════════════════════════════════════════════════════
        BATCH SCANNING — many images and every page of a PDF
     ═══════════════════════════════════════════════════════════ */
+    /* v7.24 — the current PDF renderer first, the older build second. */
+    const PDFJS_ESM = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@6.5.438/build/pdf.min.mjs';
+    const PDFJS_ESM_WORKER = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@6.5.438/build/pdf.worker.min.mjs';
     const PDFJS_BASE = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/';
     let scannerBatchResults = [];
 
     async function ensurePdfRenderer() {
       if (!window.pdfjsLib) {
-        await lazyLoadScript(PDFJS_BASE + 'pdf.min.js');
+        try {
+          const lib = await import(PDFJS_ESM);
+          if (lib && lib.GlobalWorkerOptions) lib.GlobalWorkerOptions.workerSrc = PDFJS_ESM_WORKER;
+          window.pdfjsLib = lib;
+        } catch (e) {
+          try { await lazyLoadScript(PDFJS_BASE + 'pdf.min.js'); } catch (e2) { /* no renderer */ }
+        }
       }
       if (window.pdfjsLib && window.pdfjsLib.GlobalWorkerOptions && !window.pdfjsLib.GlobalWorkerOptions.workerSrc) {
         window.pdfjsLib.GlobalWorkerOptions.workerSrc = PDFJS_BASE + 'pdf.worker.min.js';
@@ -24340,15 +25827,18 @@ async function ensureQRCodeLib() {
           try {
             if (!barcodeDetector) barcodeDetector = new BarcodeDetector({ formats: ['qr_code','code_128','code_39','code_93','ean_13','ean_8','upc_a','upc_e','itf','codabar','data_matrix','pdf417','aztec'] });
             const codes = await barcodeDetector.detect(canvas);
-            if (codes && codes.length) return codes[0].rawValue || codes[0].rawData;
+            if (codes && codes.length) return { text: codes[0].rawValue || codes[0].rawData, format: codes[0].format || 'Barcode' };
           } catch (e) {}
         }
         if (window.jsQR) {
           const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
           const code = jsQR(imageData.data, imageData.width, imageData.height, { inversionAttempts: 'attemptBoth' });
-          if (code && code.data) return code.data;
+          if (code && code.data) return { text: code.data, format: 'QR Code' };
         }
       }
+      // the second engine has the rest of the family
+      const zx = await decodeWithZXing(source);
+      if (zx && zx.text) return zx;
       return null;
     }
 
@@ -24378,8 +25868,8 @@ async function ensureQRCodeLib() {
         ctx.fillStyle = '#ffffff';
         ctx.fillRect(0, 0, canvas.width, canvas.height);
         await page.render({ canvasContext: ctx, viewport: viewport }).promise;
-        const text = await detectCodeInSource(canvas);
-        if (text) found.push({ page: p, text: text });
+        const hit = await detectCodeInSource(canvas);
+        if (hit && hit.text) found.push({ page: p, text: hit.text, format: hit.format || '' });
       }
       return { found: found, pages: doc.numPages };
     }
@@ -24392,9 +25882,10 @@ async function ensureQRCodeLib() {
       panel.style.display = 'block';
       list.innerHTML = scannerBatchResults.map((r, i) => {
         const det = detectContentType(r.text);
+        const origin = r.format || r.source || det.label;
         return '<div class="data-item" style="padding:8px 12px; gap:8px; flex-wrap:wrap;">' +
           '<div style="display:flex; flex-direction:column; gap:2px; min-width:0; flex:1;">' +
-            '<span style="font-size:0.78rem; font-weight:800; color:var(--text-main);">' + escapeHtml(det.label) + ' <span style="font-weight:600; color:var(--text-muted);">· ' + escapeHtml(r.source) + '</span></span>' +
+            '<span style="font-size:0.78rem; font-weight:800; color:var(--text-main);">' + escapeHtml(det.label) + ' <span style="font-weight:600; color:var(--text-muted);">· ' + escapeHtml(origin) + '</span></span>' +
             '<span style="font-size:0.7rem; color:var(--text-muted); font-family:var(--font-mono); overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">' + escapeHtml(r.text) + '</span>' +
           '</div>' +
           '<div style="display:flex; gap:6px; flex:none;">' +
@@ -24514,12 +26005,12 @@ async function ensureQRCodeLib() {
           try {
             if (isPdf) {
               const res = await scanPdfForCodes(file);
-              res.found.forEach(r => results.push({ text: r.text, source: file.name + ' · p' + r.page }));
+              res.found.forEach(r => results.push({ text: r.text, source: file.name + ' · p' + r.page, format: r.format || '' }));
               if (!res.found.length) failures.push(file.name + ' — no code in ' + res.pages + ' page(s)');
             } else {
               const img = await loadImageFromFile(file);
               const found = await detectCodeInSource(img);
-              if (found) results.push({ text: found, source: file.name });
+              if (found && found.text) results.push({ text: found.text, source: file.name, format: found.format || '' });
               else failures.push(file.name + ' — no code found');
             }
           } catch (err) {
@@ -24543,6 +26034,7 @@ async function ensureQRCodeLib() {
           // Show the first hit in the main result card.
           const first = results[0];
           renderScannerSmartCard(first.text, detectContentType(first.text));
+          setScannerFormat(first.format || detectContentType(first.text).label, true);
           unlockAchievement('usedScanner');
         }
 
@@ -24588,9 +26080,8 @@ async function ensureQRCodeLib() {
       }
       try {
         status.textContent = 'Running OCR on current frame...';
-        const result = await Tesseract.recognize(canvas, 'eng');
-        const text = (result && result.data && result.data.text ? result.data.text : '').trim();
-        if (text) handleScannerText(text, true, 'ocr');
+        const text = (await tesseractReadText(canvas)).trim();
+        if (text) handleScannerText(text, true, 'ocr', 'Printed text');
         else status.textContent = 'No readable text found. Move closer and try OCR again.';
       } catch(err) {
         status.textContent = 'OCR failed: ' + (err && err.message ? err.message : 'unknown error');
@@ -28302,130 +29793,66 @@ async function ensureQRCodeLib() {
 
     /* ═══════════════════════════════════════════════════════════
        QR STUDIO: CENTER LOGO WATERMARK ENGINE
+       The state itself lives with the rest of the studio design,
+       further up, so that it is ready before the first frame.
     ═══════════════════════════════════════════════════════════ */
-    let activeQRLogo = 'none';
-
     function setQRLogo(logoKey, logoName) {
       activeQRLogo = logoKey || 'none';
+      if (activeQRLogo === 'none') qrCustomLogo = null;
       const nameEl = document.getElementById('qrLogoName');
       if (nameEl) nameEl.textContent = logoName || 'None';
       document.querySelectorAll('#qrLogoOptions .qr-logo-chip').forEach(chip => {
-        chip.classList.toggle('active', chip.dataset.logo === logoKey);
+        chip.classList.toggle('active', chip.dataset.logo === activeQRLogo);
       });
+      syncQRDesignControls();
+      saveQRDesign();
       haptic([30]);
       playSynthesizedSound('tap');
       generateQRStudio();
     }
 
-    async function renderLocalQR(text, fgColor) {
+    /* An image of your own, drawn into the middle of the code. It is read
+       in the browser and never leaves the device. */
+    function qrHandleLogoUpload(event) {
+      const input = event.target;
+      const file = input && input.files && input.files[0];
+      if (!file) return;
+      if (!/^image\//.test(file.type || '')) {
+        showNotify('That is not an image file', 'fa-solid fa-triangle-exclamation');
+        input.value = '';
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = () => {
+        qrCustomLogo = String(reader.result || '');
+        activeQRLogo = 'custom';
+        syncQRDesignControls();
+        saveQRDesign();
+        generateQRStudio();
+        showNotify('Logo added \u2014 it never leaves your device', 'fa-solid fa-image');
+      };
+      reader.onerror = () => showNotify('Could not read that image', 'fa-solid fa-triangle-exclamation');
+      reader.readAsDataURL(file);
+      input.value = '';
+    }
+
+    async function renderLocalQR(text, fgColor, opts) {
       await ensureQRCodeLib();
-      if (qrcode.stringToBytesFuncs && qrcode.stringToBytesFuncs['UTF-8']) {
-        qrcode.stringToBytes = qrcode.stringToBytesFuncs['UTF-8'];
-      }
-      // Error correction is always H and the quiet zone the standard 4 modules.
-      const ec = QR_ERROR_CORRECTION;
-      const qr = qrcode(0, ec);
-      qr.addData(text, 'Byte');
-      qr.make();
-      const count = qr.getModuleCount();
-      const quiet = QR_QUIET_ZONE;
-      const scale = Math.max(8, Math.floor(640 / (count + quiet * 2)));
-      const margin = scale * quiet;
-      const size = count * scale + margin * 2;
+      const o = Object.assign({}, opts || {});
+      if (fgColor) o.fg = fgColor;
+      if (o.style == null) o.style = qrModuleStyle;
+      if (o.quiet == null) o.quiet = qrQuietZone;
+      if (o.size == null) o.size = qrExportSize;
+      if (o.bg == null) o.bg = currentQRBackground;
+      if (o.logo == null) o.logo = activeQRLogo;
+      const matrix = qrBuildMatrix(text);
+      const geo = qrGeometry(matrix, o);
       const canvas = document.createElement('canvas');
-      canvas.width = canvas.height = size;
+      canvas.width = geo.size;
+      canvas.height = geo.size;
       const ctx = canvas.getContext('2d');
-
-      // Draw pure white background & QR matrix modules
-      ctx.fillStyle = '#ffffff';
-      ctx.fillRect(0, 0, size, size);
-      ctx.fillStyle = fgColor || '#000000';
-      const moduleStyle = (typeof qrModuleStyle === 'string') ? qrModuleStyle : 'square';
-      for (let r = 0; r < count; r++) {
-        for (let col = 0; col < count; col++) {
-          if (!qr.isDark(r, col)) continue;
-          const x = margin + col * scale;
-          const y = margin + r * scale;
-          if (moduleStyle === 'dots') {
-            ctx.beginPath();
-            ctx.arc(x + scale / 2, y + scale / 2, scale * 0.46, 0, Math.PI * 2);
-            ctx.fill();
-          } else if (moduleStyle === 'rounded') {
-            ctx.beginPath();
-            if (typeof ctx.roundRect === 'function') ctx.roundRect(x + scale * 0.05, y + scale * 0.05, scale * 0.9, scale * 0.9, Math.max(1, scale * 0.3));
-            else ctx.rect(x, y, scale, scale);
-            ctx.fill();
-          } else {
-            ctx.fillRect(x, y, scale, scale);
-          }
-        }
-      }
-
-      // Draw Center Logo Watermark if selected
-      if (activeQRLogo && activeQRLogo !== 'none') {
-        const cx = size / 2;
-        const cy = size / 2;
-        const badgeSize = Math.floor(size * 0.22);
-        const cornerRadius = Math.floor(badgeSize * 0.26);
-
-        ctx.save();
-        
-        // Pure white clean cutout badge (no dark disc, always crystal clear)
-        ctx.fillStyle = '#ffffff';
-        ctx.beginPath();
-        if (typeof ctx.roundRect === 'function') {
-          ctx.roundRect(cx - badgeSize / 2, cy - badgeSize / 2, badgeSize, badgeSize, cornerRadius);
-        } else {
-          ctx.arc(cx, cy, badgeSize / 2, 0, Math.PI * 2);
-        }
-        ctx.fill();
-
-        // Delicate crisp border around badge
-        ctx.lineWidth = Math.max(2, Math.floor(scale * 0.45));
-        ctx.strokeStyle = (fgColor && fgColor !== '#000000') ? fgColor : 'rgba(0, 0, 0, 0.15)';
-        ctx.stroke();
-
-        // High-contrast vibrant icon colors
-        let iconColor = fgColor || '#000000';
-        if (fgColor === '#000000' || !fgColor) {
-          if (activeQRLogo === 'bolt') iconColor = '#f59e0b';
-          else if (activeQRLogo === 'wifi') iconColor = '#10b981';
-          else if (activeQRLogo === 'github') iconColor = '#181717';
-          else if (activeQRLogo === 'link') iconColor = '#2563eb';
-          else if (activeQRLogo === 'shield') iconColor = '#7c3aed';
-        }
-
-        let pathData = '';
-        if (activeQRLogo === 'bolt') {
-          pathData = '<path fill="' + iconColor + '" d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>';
-        } else if (activeQRLogo === 'wifi') {
-          pathData = '<path fill="' + iconColor + '" d="M12 18c-.83 0-1.5.67-1.5 1.5s.67 1.5 1.5 1.5 1.5-.67 1.5-1.5-.67-1.5-1.5-1.5zm-4.95-3.54c2.73-2.73 7.17-2.73 9.9 0l1.41-1.41c-3.51-3.52-9.21-3.52-12.73 0l1.42 1.41zm-2.83-2.83c4.29-4.29 11.28-4.29 15.56 0l1.41-1.42C16.33 5.35 7.67 5.35 2.81 10.22l1.41 1.41zm-2.83-2.83C5.9 3.4 18.1 3.4 22.6 7.9l1.4-1.4C19.2 1.7 4.8 1.7 0 6.5l1.39 1.4z"/>';
-        } else if (activeQRLogo === 'github') {
-          pathData = '<path fill="' + iconColor + '" fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>';
-        } else if (activeQRLogo === 'link') {
-          pathData = '<path fill="' + iconColor + '" d="M3.9 12c0-1.71 1.39-3.1 3.1-3.1h4V7H7c-2.76 0-5 2.24-5 5s2.24 5 5 5h4v-1.9H7c-1.71 0-3.1-1.39-3.1-3.1zM8 13h8v-2H8v2zm9-6h-4v1.9h4c1.71 0 3.1 1.39 3.1 3.1s-1.39 3.1-3.1 3.1h-4V17h4c2.76 0 5-2.24 5-5s-2.24-5-5-5z"/>';
-        } else if (activeQRLogo === 'shield') {
-          pathData = '<path fill="' + iconColor + '" d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 10.99h7c-.53 4.12-3.28 7.79-7 8.94V12H5V6.3l7-3.11v8.8z"/>';
-        }
-
-        if (pathData) {
-          const iconSize = Math.floor(badgeSize * 0.62);
-          const iconX = cx - iconSize / 2;
-          const iconY = cy - iconSize / 2;
-          const svgXml = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="' + iconSize + '" height="' + iconSize + '">' + pathData + '</svg>';
-          const img = new Image();
-          const loaded = new Promise((resolve) => {
-            img.onload = () => resolve(true);
-            img.onerror = () => resolve(false);
-          });
-          img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgXml);
-          await loaded;
-          ctx.drawImage(img, iconX, iconY, iconSize, iconSize);
-        }
-
-        ctx.restore();
-      }
-
+      qrPaintModules(ctx, matrix, geo, o);
+      await qrDrawLogo(ctx, geo, o);
       return canvas.toDataURL('image/png');
     }
 
