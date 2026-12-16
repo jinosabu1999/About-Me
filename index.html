@@ -2755,6 +2755,100 @@
     .qr-template-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .qr-template-fields .search-input { margin-bottom: 0; }
     .qr-helper-text { color: var(--text-muted); font-size: 0.75rem; line-height: 1.45; margin: -2px 0 4px; }
+
+    /* ── v7.26 — paste and it works itself out ───────────────────
+       One box at the top of the studio: drop anything into it and
+       the studio works out what it is and fills itself in.         */
+    .qr-smart-paste {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 9px;
+      border-radius: 14px;
+      border: 1.4px dashed var(--accent-border-soft);
+      background: var(--surface-hover);
+      min-width: 0;
+      width: 100%;
+      box-sizing: border-box;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+    .qr-smart-paste:focus-within { border-style: solid; border-color: var(--accent); }
+    .qr-smart-paste.detected { border-style: solid; border-color: var(--accent); background: var(--accent-glow); }
+    .qr-smart-paste-icon { color: var(--accent); font-size: 0.86rem; flex: 0 0 auto; }
+    .qr-smart-paste-input {
+      flex: 1 1 auto;
+      min-width: 0;
+      border: none;
+      background: transparent;
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.83rem;
+      font-weight: 600;
+      line-height: 1.4;
+      outline: none;
+      padding: 4px 0;
+      resize: none;
+      overflow-y: auto;
+      max-height: 92px;
+      overflow-wrap: anywhere;
+    }
+    .qr-smart-paste-input::placeholder { color: var(--text-muted); font-weight: 500; }
+    .qr-smart-paste-btn {
+      flex: 0 0 auto;
+      border: 1.2px solid var(--border);
+      background: rgba(0, 0, 0, 0.08);
+      color: var(--text-muted);
+      border-radius: 999px;
+      padding: 6px 11px;
+      font-family: inherit;
+      font-size: 0.71rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.18s ease;
+    }
+    [data-theme="light"] .qr-smart-paste-btn { background: rgba(0, 0, 0, 0.05); }
+    .qr-smart-paste-btn:hover { color: var(--accent); border-color: var(--accent); }
+    .qr-smart-paste-btn:active { transform: scale(0.96); }
+    @media (max-width: 520px) {
+      .qr-smart-paste-btn-label { display: none; }
+      .qr-smart-paste-btn { padding: 7px 11px; }
+    }
+    .qr-smart-paste-status {
+      display: none;
+      align-items: flex-start;
+      gap: 7px;
+      font-size: 0.73rem;
+      font-weight: 600;
+      line-height: 1.4;
+      color: var(--text-muted);
+      padding: 2px 2px 0 2px;
+    }
+    .qr-smart-paste-status.show { display: flex; }
+    .qr-smart-paste-status i { color: var(--accent); margin-top: 2px; flex: 0 0 auto; }
+    .qr-smart-paste-status > span { flex: 1 1 auto; min-width: 0; }
+    .qr-smart-paste-status strong { color: var(--text-main); font-weight: 800; }
+    .qr-smart-paste-status .qr-paste-clear {
+      margin-left: auto;
+      flex: 0 0 auto;
+      align-self: flex-start;
+      display: inline-flex;
+      align-items: flex-start;
+      justify-content: flex-end;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.68rem;
+      font-weight: 800;
+      text-decoration: underline;
+      padding: 0;
+      white-space: nowrap;
+    }
+    .qr-smart-paste-status .qr-paste-clear:hover { color: var(--accent); }
     @media (max-width: 430px) { .qr-template-grid { grid-template-columns: 1fr; }}
 
     /* ══════════════════════════════════════════════════════════════
@@ -3847,6 +3941,13 @@
       border-color: var(--accent);
       box-shadow: 0 2px 8px var(--accent-glow);
     }
+    .clip-action-btn.copy-btn.done {
+      background: rgba(16, 185, 129, 0.16);
+      color: #10b981;
+      border-color: rgba(16, 185, 129, 0.55);
+      box-shadow: none;
+    }
+    .clip-action-btn.copy-btn.done i { color: inherit; }
 
     .clip-action-btn.context-btn {
       background: rgba(6, 182, 212, 0.15);
@@ -4902,10 +5003,457 @@
       background: rgba(0,0,0,0.06); padding: 10px 12px; border-radius: 10px;
       border: 1px solid var(--border); font-family: var(--font-mono);
       max-height: 120px; overflow-y: auto;
+      white-space: pre-wrap;
     }
+    /* ── v7.28 — the four motions ──────────────────────────────────
+       Small, quick and quiet. Nothing bounces longer than it needs
+       to, and all of it stops when the device asks for less motion. */
+
+    /* 1 · the badge ticks from spinner to green check (300ms) */
+    .qr-verify-badge { transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease; }
+    .qr-verify-badge.tick { animation: qrBadgeTick 0.3s cubic-bezier(0.34, 1.56, 0.64, 1); }
+    @keyframes qrBadgeTick {
+      0%   { transform: scale(1); }
+      45%  { transform: scale(1.07); }
+      100% { transform: scale(1); }
+    }
+    .qr-verify-badge i.qr-tick { display: inline-block; animation: qrTickIn 0.3s cubic-bezier(0.34, 1.56, 0.64, 1); }
+    @keyframes qrTickIn {
+      0%   { transform: scale(0.3) rotate(-30deg); opacity: 0; }
+      100% { transform: scale(1) rotate(0); opacity: 1; }
+    }
+
+    /* 2 · the QR card cross-fades when the payload changes */
+    .qr-canvas-holder img { transition: opacity 0.18s ease; }
+    .qr-canvas-holder img.qr-dip { opacity: 0.22; }
+
+    /* 3 · the design tab underline slides */
+    .qr-design-tabs { position: relative; }
+    .qr-tab-underline {
+      position: absolute;
+      left: 0; bottom: 0;
+      height: 2.5px;
+      border-radius: 2px;
+      background: var(--accent);
+      opacity: 0;
+      width: 0;
+      transform: translateX(0);
+      transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), width 0.3s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.22s ease;
+      pointer-events: none;
+    }
+    .qr-tab-underline.on { opacity: 1; }
+
+    /* 4 · the scanner result card slides up from the viewport edge */
+    .scanner-smart-result-card { animation: scannerCardIn 0.34s cubic-bezier(0.22, 1, 0.36, 1); }
+    @keyframes scannerCardIn {
+      0%   { opacity: 0; transform: translateY(34px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .qr-verify-badge.tick, .qr-verify-badge i.qr-tick { animation: none; }
+      .qr-canvas-holder img { transition: none; }
+      .qr-tab-underline { transition: none; }
+      .scanner-smart-result-card { animation: fadeIn 0.01s ease-out; }
+    }
+
+    /* ── v7.29 — the type tag in the preview ───────────────────────
+       A small coloured tag that says what kind of code this is, so
+       you know at a glance without reading the label. It has its own
+       class: .qr-type-chip belongs to the studio type bar.        */
+    .qr-kind-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      flex: 0 0 auto;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.64rem;
+      font-weight: 850;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      border: 1.2px solid currentColor;
+      background: rgba(255, 255, 255, 0.04);
+      line-height: 1.6;
+      white-space: nowrap;
+    }
+    .qr-kind-tag i { font-size: 0.66rem; }
+    .qr-kind-tag.url    { color: #3b82f6; background: rgba(59, 130, 246, 0.12); }
+    .qr-kind-tag.text   { color: #94a3b8; background: rgba(148, 163, 184, 0.12); }
+    .qr-kind-tag.wifi   { color: #8b5cf6; background: rgba(139, 92, 246, 0.14); }
+    .qr-kind-tag.vcard  { color: #f59e0b; background: rgba(245, 158, 11, 0.14); }
+    .qr-kind-tag.upi    { color: #10b981; background: rgba(16, 185, 129, 0.14); }
+    .qr-kind-tag.email  { color: #f43f5e; background: rgba(244, 63, 94, 0.13); }
+    .qr-kind-tag.sms    { color: #14b8a6; background: rgba(20, 184, 166, 0.14); }
+    .qr-kind-tag.event  { color: #fb923c; background: rgba(251, 146, 60, 0.14); }
+    .qr-kind-tag.social { color: #ec4899; background: rgba(236, 72, 153, 0.13); }
+    [data-theme="light"] .qr-kind-tag { background: rgba(255, 255, 255, 0.62); }
+
+    /* ── v7.29 — copy on every result ───────────────────────────────
+       One small button in the same place on every result, so you
+       never have to hunt for the one that copies.                 */
+    .jx-copy-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      flex: 0 0 auto;
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      border: 1.2px solid var(--border);
+      background: rgba(0, 0, 0, 0.05);
+      color: var(--text-muted);
+      font-size: 0.72rem;
+      cursor: pointer;
+      transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease, transform 0.15s ease;
+    }
+    .jx-copy-btn i { font-size: 0.72rem; }
+    .jx-copy-btn:hover { color: var(--text-main); border-color: var(--accent); background: var(--surface-hover); }
+    .jx-copy-btn:active { transform: scale(0.92); }
+    .jx-copy-btn.done { color: #10b981; border-color: rgba(16, 185, 129, 0.55); background: rgba(16, 185, 129, 0.12); }
+    .mission-act-btn.done { color: #10b981; border-color: rgba(16, 185, 129, 0.55); background: rgba(16, 185, 129, 0.12); }
+    .mission-act-btn.done i { color: inherit; }
+    [data-theme="light"] .jx-copy-btn { background: rgba(0, 0, 0, 0.03); }
+    .jx-copy-btn.with-label { width: auto; height: auto; padding: 4px 10px; font-size: 0.7rem; font-weight: 800; }
+    .jx-nc-foot .jx-copy-btn.with-label { padding: 3px 8px; font-size: 0.64rem; }
+    /* The same "done" tell on the preview's big Copy payload button. */
+    .qr-action-btn.done { color: #10b981; border-color: rgba(16, 185, 129, 0.55); background: rgba(16, 185, 129, 0.12); }
+    .qr-action-btn.done i { color: inherit; }
+
+    /* The type chip in the scanner's result card. */
+    .scanner-result-header .scanner-type-tag {
+      display: inline-flex; align-items: center; gap: 6px;
+      flex: 0 1 auto; min-width: 0;
+    }
+
+    /* ── v7.28 — the QR payload's one line ─────────────────────────
+       One line: add the payload to the clipboard, then the three
+       places it can go. It scrolls sideways; it never wraps.        */
+    .qr-payload-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+      margin-top: 0;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+      animation: fadeIn 0.22s ease-out;
+    }
+    .qr-payload-row::-webkit-scrollbar { display: none; }
+    .qr-payload-row > * { flex: 0 0 auto; }
+    .qr-payload-row .jx-send-row {
+      margin: 0; padding: 0; border: 0; animation: none;
+      display: flex; gap: 6px; flex-wrap: nowrap;
+    }
+    .qr-payload-add {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 6px 12px;
+      min-height: 32px;
+      border-radius: 999px;
+      border: 1.2px solid var(--accent);
+      background: var(--accent-soft, rgba(0,229,255,0.1));
+      color: var(--text-main);
+      font-size: 0.72rem;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: transform 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+    }
+    .qr-payload-add i { font-size: 0.74rem; color: var(--accent); }
+    .qr-payload-add:hover { transform: translateY(-1px); box-shadow: 0 3px 10px var(--accent-glow); }
+    .qr-payload-add:active { transform: scale(0.97); }
+    .qr-payload-add.done { border-color: #10b981; background: rgba(16,185,129,0.14); }
+    .qr-payload-add.done i { color: #10b981; }
+
+    /* ── v7.28 — skeletons for anything that loads ────────────────
+       A shape that breathes while the work happens. It says "this is
+       coming" without pretending to know how long it will take.   */
+    .jx-skeleton { display: flex; flex-direction: column; gap: 10px; }
+    .jx-skel {
+      border-radius: 10px;
+      background-color: rgba(0, 0, 0, 0.07);
+      background-image: linear-gradient(90deg,
+        rgba(0, 0, 0, 0.07) 0%,
+        rgba(0, 0, 0, 0.14) 22%,
+        rgba(0, 0, 0, 0.07) 44%);
+      background-size: 280% 100%;
+      background-repeat: no-repeat;
+      animation: jxShimmer 1.35s ease-in-out infinite;
+    }
+    [data-theme="light"] .jx-skel {
+      background-color: rgba(0, 0, 0, 0.05);
+      background-image: linear-gradient(90deg,
+        rgba(0, 0, 0, 0.05) 0%,
+        rgba(0, 0, 0, 0.11) 22%,
+        rgba(0, 0, 0, 0.05) 44%);
+    }
+    @keyframes jxShimmer {
+      0%   { background-position: 130% 0; }
+      100% { background-position: -30% 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .jx-skel { animation: none; background-position: 50% 0; }
+    }
+    .jx-skel-line { height: 12px; }
+    .jx-skel-line.short { width: 42%; }
+    .jx-skel-line.medium { width: 72%; }
+    .jx-skel-title { height: 17px; width: 48%; }
+    .jx-skel-block { height: 84px; border-radius: 14px; }
+    .jx-skel-page { height: 108px; width: 78px; border-radius: 10px; flex: 0 0 auto; }
+    .jx-skel-pages { display: flex; gap: 8px; overflow: hidden; }
+
+    /* The panel that holds a skeleton. */
+    .jx-loading-panel {
+      border: 1.4px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      background: rgba(0, 0, 0, 0.04);
+      display: flex; flex-direction: column; gap: 12px;
+    }
+    .jx-loading-head {
+      display: flex; align-items: center; gap: 9px;
+      font-size: 0.78rem; font-weight: 800; color: var(--text-main);
+    }
+    .jx-loading-head i { color: var(--accent); font-size: 0.86rem; }
+    .jx-loading-step {
+      font-size: 0.72rem; color: var(--text-muted);
+      display: flex; align-items: center; gap: 7px;
+    }
+    .jx-loading-step .dot {
+      width: 7px; height: 7px; border-radius: 50%;
+      background: var(--accent);
+      animation: jxPulse 1.1s ease-in-out infinite;
+    }
+    @keyframes jxPulse {
+      0%, 100% { opacity: 0.25; transform: scale(0.8); }
+      50%      { opacity: 1;    transform: scale(1.15); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .jx-loading-step .dot { animation: none; opacity: 0.8; }
+    }
+
+    /* ── v7.28 — the join sheet you can type into ───────────────── */
+    .wifi-join-fields {
+      display: flex; flex-direction: column; gap: 10px;
+      margin-bottom: 14px;
+    }
+    .wifi-join-field { display: flex; flex-direction: column; gap: 5px; }
+    .wifi-join-field > span {
+      font-size: 0.68rem; font-weight: 800; color: var(--text-muted);
+      text-transform: uppercase; letter-spacing: 0.05em;
+    }
+    .wifi-join-field input.search-input { width: 100%; margin: 0; font-size: 0.84rem; }
+    .wifi-join-note {
+      font-size: 0.72rem; color: #b45309; margin: -4px 0 12px; min-height: 1em;
+    }
+    .wifi-join-note:empty { display: none; }
+    #wifiJoinQr.stale { opacity: 0.4; filter: grayscale(0.6); }
+
+    /* ── v7.27 — the pages of a scanned PDF ───────────────────────
+       Small pictures of the pages, with a mark on the ones that
+       carried a code. You see the document, not just the answer.  */
+    .pdf-thumb {
+      position: relative;
+      flex: 0 0 auto;
+      width: 78px;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1.4px solid var(--border);
+      background: #ffffff;
+      cursor: pointer;
+      padding: 0;
+      line-height: 0;
+      transition: transform 0.16s ease, border-color 0.16s ease;
+    }
+    /* The toolkit stylesheet makes every button a pill. A page is not a
+       pill, so these two get their shape back. */
+    #vibeSheet .pdf-thumb,
+    #pdfPreviewSheet .pdf-thumb {
+      border-radius: 10px;
+      min-height: 0;
+      height: auto;
+      white-space: normal;
+      line-height: 0;
+      background: #ffffff;
+      padding: 0;
+    }
+    .pdf-thumb:hover { transform: translateY(-2px); border-color: var(--accent); }
+    .pdf-thumb img { display: block; width: 100%; height: auto; }
+    .pdf-thumb .pdf-thumb-no {
+      position: absolute; left: 3px; bottom: 3px;
+      background: rgba(0, 0, 0, 0.68);
+      color: #fff;
+      font-size: 0.56rem;
+      font-weight: 800;
+      padding: 1px 5px;
+      border-radius: 5px;
+      line-height: 1.5;
+      font-family: var(--font-mono);
+    }
+    /* The accent in this app is plain white or plain black, so the mark
+       on a coded page gets a colour of its own. */
+    .pdf-thumb.hit { border-color: #10b981; box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.35); }
+    .pdf-thumb .pdf-thumb-dot {
+      position: absolute; right: 3px; top: 3px;
+      width: 11px; height: 11px; border-radius: 50%;
+      background: #10b981;
+      box-shadow: 0 0 0 2px #ffffff, 0 0 8px rgba(16, 185, 129, 0.7);
+    }
+    .pdf-thumb .pdf-thumb-no { z-index: 2; }
+    .pdf-thumb-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(92px, 1fr));
+      gap: 10px;
+    }
+    .pdf-thumb-grid .pdf-thumb { width: 100%; }
+    .pdf-thumb-strip {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+      padding: 2px 2px 6px;
+    }
+    .pdf-thumb-strip::-webkit-scrollbar { display: none; }
+
+    /* ── v7.27 — the export preview ──────────────────────────────
+       Look at the file before it is written. Nothing is saved until
+       you press the button that says so.                         */
+    .export-preview-sheet-card {
+      border: 1.4px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      background: rgba(0, 0, 0, 0.05);
+    }
+    .export-preview-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px;
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+    .export-preview-icon {
+      width: 40px; height: 40px; flex: 0 0 auto;
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      background: var(--accent-glow);
+      color: var(--accent);
+      font-size: 1rem;
+    }
+    .export-preview-name {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--text-main);
+      overflow-wrap: anywhere;
+    }
+    .export-preview-meta {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+    .export-preview-body {
+      max-height: 34vh;
+      overflow: auto;
+      padding: 12px 14px;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      line-height: 1.55;
+      white-space: pre;
+      color: var(--text-muted);
+      background: rgba(0, 0, 0, 0.12);
+      -webkit-overflow-scrolling: touch;
+    }
+    .export-preview-counts {
+      display: flex; flex-wrap: wrap; gap: 6px;
+      padding: 12px 14px 0;
+    }
+    .export-count-chip {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.05);
+      font-size: 0.68rem;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+    .export-count-chip b { color: var(--text-main); font-family: var(--font-mono); }
+
+    /* One row of verbs. It scrolls sideways; it never wraps into a pile. */
     .scanner-result-actions {
-      display: flex; gap: 8px; align-items: center; flex-wrap: wrap;
+      display: flex; gap: 8px; align-items: center;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+      padding-bottom: 2px;
+      margin-top: 2px;
     }
+    .scanner-result-actions::-webkit-scrollbar { display: none; }
+    .scanner-result-actions > * { flex: 0 0 auto; }
+    .scanner-result-actions .jx-send-host { flex: 0 0 auto; }
+
+    /* ── v7.27 — the link preview, read on the device ───────────────
+       A scanned link is opened on a phone with one tap, often before
+       you know where it goes. This shows what the link says without
+       asking the internet about it.                               */
+    .preview-card {
+      border: 1.4px solid var(--border);
+      border-radius: 16px;
+      background: rgba(0, 0, 0, 0.05);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .preview-row {
+      display: flex; align-items: baseline; gap: 10px;
+      font-size: 0.78rem; line-height: 1.45;
+    }
+    .preview-key {
+      flex: 0 0 76px;
+      color: var(--text-muted);
+      font-size: 0.66rem;
+      font-weight: 850;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+    }
+    .preview-val {
+      flex: 1 1 auto; min-width: 0;
+      color: var(--text-main);
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      overflow-wrap: anywhere;
+    }
+    .preview-note {
+      display: flex; align-items: flex-start; gap: 8px;
+      font-size: 0.73rem; line-height: 1.45;
+      color: var(--text-muted);
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(var(--surface-rgb), 0.5);
+      border: 1px solid var(--border);
+    }
+    .preview-note i { margin-top: 2px; flex: 0 0 auto; }
+    .preview-note.warn { border-color: rgba(245, 158, 11, 0.45); background: rgba(245, 158, 11, 0.1); color: var(--text-main); }
+    .preview-note.warn i { color: #f59e0b; }
+    .preview-note.good i { color: #10b981; }
+    .preview-badge {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 3px 9px; border-radius: 999px;
+      font-size: 0.64rem; font-weight: 850;
+      text-transform: uppercase; letter-spacing: 0.06em;
+      border: 1px solid var(--border-strong);
+      color: var(--text-muted);
+    }
+    .preview-badge.ok { border-color: rgba(16, 185, 129, 0.5); color: #10b981; background: rgba(16, 185, 129, 0.1); }
+    .preview-badge.warn { border-color: rgba(245, 158, 11, 0.5); color: #f59e0b; background: rgba(245, 158, 11, 0.1); }
 
     /* ── v7.24 · QR Studio 3.0 — presets, design groups, verify, batch ── */
     .qr-preset-row {
@@ -7618,6 +8166,101 @@
       padding: 0 3px;
       font-weight: 800;
     }
+
+    /* ── v7.26 — one palette for everything ──────────────────────
+       The search box stopped being a command list and became the
+       only place you type. A row of verbs sits under the field,
+       and the results can be walked with the arrow keys.          */
+    /* One quiet line under the field — the keyboard, said once. */
+    /* The palette is a field, not a poster. Small title, no shouting. */
+    #searchSheet .cmd-item {
+      padding: 10px 12px;
+      font-size: 0.86rem;
+      gap: 10px;
+    }
+    #searchSheet .cmd-item i { width: 18px; font-size: 0.86rem; }
+    #searchSheet .cmd-item .cmd-sub { font-size: 0.68rem; }
+    #searchSheet .cmd-group-head { font-size: 0.66rem; }
+    #searchSheet .cmd-list, #searchSheet #cmdList { gap: 5px; }
+    #searchSheet .sheet-title { font-size: 1.02rem; font-weight: 800; }
+    #searchSheet .sheet-header { padding-bottom: 4px; }
+    #searchSheet #searchSheetSub { font-size: 0.68rem; margin-top: 1px; opacity: 0.8; }
+    /* The app's focus ring hangs 7px outside the element it belongs to
+       (3px thick, 4px offset). The palette's field used to sit only 10px
+       above the keyboard hints, so on a phone the ring was painted across
+       the top of the keycaps. The field's own ring is now drawn inside the
+       field, and the field keeps 16px of air beneath it. */
+    #searchSheet .search-input { margin-bottom: 16px !important; }
+    #searchSheet .search-input:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: -2px;
+    }
+
+    .palette-hint {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 0 4px 12px;
+      /* its own layer, so a focus ring that overhangs can never paint
+         across the keycaps */
+      position: relative;
+      z-index: 1;
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      opacity: 0.85;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+    }
+    .palette-hint::-webkit-scrollbar { display: none; }
+    .palette-hint > span { white-space: nowrap; flex: 0 0 auto; display: inline-flex; align-items: center; gap: 4px; }
+    .palette-hint kbd {
+      background: rgba(0, 0, 0, 0.12);
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-family: var(--font-mono);
+      border: 1px solid var(--border);
+      font-size: 0.66rem;
+      line-height: 1.5;
+    }
+
+    /* the row the arrow keys are standing on */
+    .cmd-item.is-active {
+      background: var(--surface-hover);
+      border-color: var(--accent);
+      transform: translateX(4px);
+    }
+    .cmd-item .cmd-badge {
+      margin-left: auto;
+      flex: 0 0 auto;
+      font-family: var(--font-mono);
+      font-size: 0.58rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 3px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--accent-border-soft);
+      background: var(--accent-glow);
+      color: var(--accent);
+      white-space: nowrap;
+    }
+    .cmd-item .cmd-kind {
+      margin-left: auto;
+      flex: 0 0 auto;
+      font-size: 0.6rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      opacity: 0.75;
+      white-space: nowrap;
+    }
+    .cmd-item .cmd-sub .cmd-hit {
+      color: var(--accent);
+      font-weight: 700;
+    }
     .jx-flash { animation: jxFlashRing 1.6s ease; }
     @keyframes jxFlashRing {
       0%, 100% { box-shadow: none; }
@@ -8104,6 +8747,10 @@
       transition: color 0.2s ease, background 0.2s ease, opacity 0.2s ease;
     }
     .jx-nc-del:hover, .jx-nc-del:focus-visible { color: #ff453a; background: rgba(255, 69, 58, 0.1); opacity: 1; }
+    /* The copy button and the delete button sit together on the right. */
+    .jx-nc-foot .jx-copy-btn { margin-left: auto; }
+    .jx-nc-foot .jx-nc-del { margin-left: 0; }
+    .jx-nc-foot .jx-copy-btn + .jx-nc-del { margin-left: 2px; }
     .jx-nc-progress { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: transparent; }
     .jx-nc-progress > span { display: block; height: 100%; background: var(--note-color, var(--accent)); opacity: 0.75; border-radius: 0 3px 3px 0; transition: width 0.3s ease; }
 
@@ -13137,6 +13784,13 @@
        whatever was underneath. */
     .dock-btn.dock-fab { transform: translateY(-9px); }
     .dock-btn.dock-fab:active { transform: translateY(-9px) scale(0.9); }
+    @media (max-width: 560px) {
+      #searchSheet #searchSheetSub { display: none; }
+      #searchSheet .sheet-title { font-size: 0.94rem; }
+      #searchSheet .palette-hint { font-size: 0.66rem; gap: 10px; padding-bottom: 10px; }
+      #searchSheet .palette-hint .hint-desktop { display: none; }
+    }
+
     @media (max-width: 480px) {
       .dock-btn.dock-fab { transform: translateY(-9px); }
       .dock-btn.dock-fab:active { transform: translateY(-9px) scale(0.9); }}
@@ -13823,8 +14477,56 @@
   // Changelog bootstrap: renders latest updates immediately, even before the main app script finishes loading.
   // ▼ EDIT HERE: bump SITE_VERSION + add an entry at the TOP when you ship an update.
   //   Visitors see the new version automatically (live sync also pulls it from GitHub).
-  window.SITE_VERSION = 'v7.25';
+  window.SITE_VERSION = 'v7.31';
   window.SITE_CHANGELOG_FALLBACK = [
+    { version: 'v7.31', date: '7th Dec 2026', summary: 'The command palette stops putting its focus ring through the keyboard hints.',
+      points: [
+        'The keyboard hints are whole again. The field draws a white ring around itself when you tap it, and that ring was hanging over the row of keycaps below \u2014 clipping \u201Cmove\u201D, \u201Crun\u201D and \u201Cclose\u201D in half on a phone. The ring is now drawn inside the field, so it has nothing to fall on.',
+        'The field has room to breathe. The palette was tightened in v7.27 and the gap under the search box was squeezed to 10px \u2014 just enough for the ring to sit on the next row. It is 16px now.',
+        'The hints get their own layer, so no focus ring can paint across them, now or later.',
+        'Nothing was taken away. The same three hints on a phone and six on a desktop, the same arrow keys, the same Enter, the same Escape.',
+      ] },
+
+    { version: 'v7.30', date: '7th Dec 2026', summary: 'The home page loads quietly again, and the studio tells you the truth when something is wrong.',
+      points: [
+        'The page no longer greets you with an error. A QR code was being built before the studio was ready, and the failure was reported over the top of the home page \u2014 for a code you had not asked for yet. It is fixed: the home page now loads clean, and the studio is already warm when you open it.',
+        'Your recent codes are yours again. The warm-up was quietly adding a blank placeholder to the list and pushing your real codes down. It no longer does.',
+        'A wrong message is now a right one. If the code is too long, it says so. If the QR engine could not be downloaded, it says that instead \u2014 and it says it inside the studio, where you can do something about it, instead of over the home page.',
+        'Nothing was taken away. All nine kinds of code, the copy buttons, the type tag, the verification badge and the exports are exactly as they were.',
+      ] },
+    { version: 'v7.29', date: '7th Dec 2026', summary: 'Every result now has a Copy button you can find, and the code tells you what kind of code it is.',
+      points: [
+        'The code says what it is. A small coloured tag sits under the QR code \u2014 blue for a link, violet for a network, amber for a contact, and its own colour for text, UPI, email, SMS, event and social. It changes the moment you change the kind of code you are making.',
+        'Every result has a Copy button in the same place. The encoded payload, a scanned result, a saved note and a clipboard snippet each get one, and each one says \u201CCopied\u201D for a moment so you know it landed.',
+        'The QR row now says \u201CCopy image\u201D and \u201CCopy payload\u201D, because those two buttons copy two different things.',
+        'Nothing was taken away. The scanner still copies a result from its row of verbs, the clipboard card still keeps its Copy button, and the note overflow menu still offers \u201CCopy note\u201D.',
+      ] },
+    { version: 'v7.28', date: '7th Dec 2026', summary: 'Waiting now looks like waiting, mistakes tell you what to do, and the small things move the way they should.',
+      points: [
+        'Anything that has to be fetched shows its shape while it comes. The PDF reader, the barcode reader and the OCR engine each get a panel that says what it is doing and how far it has got \u2014 \u201CReading page 3 of 12\u2026\u201D \u2014 instead of a screen that looks broken.',
+        'A mistake now says what to do about it. \u201CThat picture is 9.4 MB, which is over 5 MB. Try a smaller photo, or crop the code first.\u201D \u201CThat file is locked. Unlock it, or scan a picture of the page.\u201D The file that failed is always named.',
+        'The QR code has an \u201CAdd to clipboard\u201D line under it, on one line, next to the places the payload can go. The button says \u201CAdded\u201D for a moment afterwards.',
+        'The Wi-Fi Join Sheet stands on its own now. It used to need a code scanned first and otherwise gave up; now you can type the network in and print it. The shortener that used to sit in the scanner \u2014 the one that sent your link to a third-party website \u2014 is gone.',
+        'Four small movements, and they stop when the device asks for less motion. The verification badge ticks from a spinner to a green check in 300ms. The code cross-fades when the payload changes instead of jumping. The underline under the studio\u2019s design tabs slides to the tab you pressed. The scanner result card slides up from the edge.',
+      ] },
+    { version: 'v7.27', date: '7th Dec 2026', summary: 'A quieter search, a scanner that acts, pages you can see, and an export you can read before it leaves.',
+      points: [
+        'The search sheet is quieter. The row of buttons that used to sit under the field is gone \u2014 QR, Scan, Note, Focus, Clip, Counter, Theme and Data are still there, but you reach them by typing, and the keyboard hints are one quiet line instead of a row of chips.',
+        'Nothing was taken away. One box still finds every note, mission, snippet, counter, code, scan and project; \u201Cqr wifi\u201D, \u201Cscan pdf\u201D, \u201Cfocus 25\u201D and \u201Ctheme dark\u201D still run.',
+        'A scanned result now does something. A link can be opened, copied or read safely first. A contact card can be saved, called or copied. A Wi-Fi network can be joined, saved or copied. A UPI payment can be paid or copied. A message can be sent, edited or copied \u2014 one short row of verbs that changes with what you scanned.',
+        'The safe preview reads a link without opening it. It shows the address, the path, the port and the scheme, and it tells you when a link is not encrypted, points straight at a number, wears a punycode name or carries a password inside it. Nothing is fetched and nothing is sent.',
+        'A scanned PDF now shows its pages. Every page the reader looked at appears as a small picture under the scanner, with a green mark on the pages that carried a code, and a full grid you can open. Tap a marked page and that code comes up.',
+        'Nothing is downloaded before you have seen it. Every export \u2014 the master vault, the counters, the clipboard, the scan history \u2014 opens a preview first: the file name, its type, its size, what is inside it and the first lines of it. Then you press the button that says so.',
+      ] },
+    { version: 'v7.26', date: '6th Dec 2026', summary: 'One search box for the whole app, and a QR studio that reads what you paste.',
+      points: [
+        'The search box is the whole app now. One field finds a note, a mission, a clipboard snippet, a counter, a code you made, something you scanned, a project or a product \u2014 all in one ranked list, all read from this device and nothing sent anywhere.',
+        'A phrase does something, not only finds it. Type \u201Cqr wifi\u201D and the studio opens on a network code. Type \u201Cscan pdf\u201D, \u201Cfocus 25\u201D, \u201Ctheme dark\u201D, \u201Cnote\u201D or \u201Cclip\u201D and it runs. The words the box already understood now mean something.',
+        'The arrow keys walk the list and Enter runs it \u2014 the way a command palette should have worked from the start. A row of quick verbs sits under the field for the things you do most.',
+        'The QR studio reads what you paste. A Wi-Fi code, a contact card, a calendar event, a UPI payment, an email, an SMS, a link, a social profile or a plain sentence \u2014 drop it in the box at the top of the studio and it works out what it is, changes to the right kind of code and fills every field in.',
+        'The studio says what it did: \u201Ca Wi-Fi network \u2014 name, password and security filled in.\u201D No guessing, and nothing leaves the device.',
+        'Nothing was taken away. The same nine kinds of code, the same quick fills, the same presets, the same exports, the same history \u2014 the paste box is an extra door, not a replacement.',
+      ] },
     { version: 'v7.25', date: '6th Dec 2026', summary: 'The QR studio got shorter, the colour picker got real, and the logo stopped wearing a frame.',
       points: [
         'Two questions are gone. The error correction and the quiet zone are no longer yours to answer \u2014 the code always uses the safest redundancy and the standard border, so the code that comes out is one that scans.',
@@ -14246,18 +14948,25 @@
   <dialog class="bottom-sheet" id="searchSheet" tabindex="-1" aria-label="Commands">
     <div class="drag-handle"></div>
     <div class="sheet-header">
-      <h2 class="sheet-title">Commands</h2>
+      <div>
+        <h2 class="sheet-title">Search</h2>
+        <p class="jx-tools-sub" id="searchSheetSub">One box for every tool, note, code and scan</p>
+      </div>
       <button class="sheet-close-btn ripple-btn" onclick="closeAllSheets()" aria-label="Close and return home"><i class="fa-solid fa-xmark"></i><span class="sheet-close-label">Close</span></button>
     </div>
-    <input type="text" id="searchInput" class="search-input" style="margin-bottom:8px;" placeholder="Search commands, notes, missions, clips (Cmd+K)..." autocomplete="off">
+    <input type="text" id="searchInput" class="search-input" style="margin-bottom:14px;" placeholder="Search everything, or type a command — qr wifi, focus 25, scan pdf..." autocomplete="off" spellcheck="false" aria-label="Search everything, or type a command">
+
     
-    <div style="padding: 0 4px 16px; font-size: 0.78rem; color: var(--text-muted); display:flex; justify-content:flex-start; flex-wrap:wrap; gap:12px;">
-       <span><kbd style="background:rgba(0,0,0,0.15); padding:2px 6px; border-radius:4px; font-family:var(--font-mono); border:1px solid var(--border); font-size:0.7rem;">N</kbd> New Note</span>
-       <span><kbd style="background:rgba(0,0,0,0.15); padding:2px 6px; border-radius:4px; font-family:var(--font-mono); border:1px solid var(--border); font-size:0.7rem;">T</kbd> New Task</span>
-       <span><kbd style="background:rgba(0,0,0,0.15); padding:2px 6px; border-radius:4px; font-family:var(--font-mono); border:1px solid var(--border); font-size:0.7rem;">C</kbd> New Counter</span>
+    <div class="palette-hint">
+       <span><kbd>&uarr;</kbd><kbd>&darr;</kbd> move</span>
+       <span><kbd>&#9166;</kbd> run</span>
+       <span><kbd>Esc</kbd> close</span>
+       <span class="hint-desktop"><kbd>N</kbd> note</span>
+       <span class="hint-desktop"><kbd>T</kbd> task</span>
+       <span class="hint-desktop"><kbd>C</kbd> counter</span>
     </div>
 
-    <div class="cmd-list" id="cmdList"></div>
+    <div class="cmd-list" id="cmdList" role="listbox" aria-label="Search results"></div>
   </dialog>
 
     <!-- Smart Scratchpad -->
@@ -14317,6 +15026,7 @@
           <span class="jx-ne-status" id="scratchpadStatus">Ready</span>
           <span class="jx-ne-len" id="scratchpadLength">0 chars / 0 words (Est: 0m read)</span>
         </div>
+        <button class="jx-copy-btn" type="button" id="noteCopyBtn" onclick="copyActiveNoteText()" aria-label="Copy this note" title="Copy this note"><i class="fa-solid fa-copy"></i></button>
         <button class="jx-ne-fav ripple-btn" id="noteFavoriteBtn" type="button" onclick="toggleCurrentNoteFavorite()" aria-pressed="false" aria-label="Pin or favorite this note" title="Pin / favorite"><i class="fa-regular fa-star"></i></button>
         <button class="jx-ne-more ripple-btn" id="jxNotesMore" type="button" aria-label="More note actions" aria-expanded="false" onclick="jxToggleNoteOverflow()"><i class="fa-solid fa-ellipsis" aria-hidden="true"></i></button>
         <button class="sheet-close-btn ripple-btn jx-ne-close" onclick="closeAllSheets()" aria-label="Close scratchpad and return home"><i class="fa-solid fa-xmark"></i><span class="sheet-close-label">Close</span></button>
@@ -15265,6 +15975,13 @@
         <!-- Scanner Status -->
         <p class="scanner-status" id="scannerStatus" style="font-size:0.8rem; text-align:center; margin:-2px 0 0;">Ready to scan. Tap Start Scanner, upload images or a PDF, or tap to sample colors.</p>
 
+        <!-- v7.28 — the shape of what is loading -->
+        <div class="jx-loading-panel" id="scannerLoadingPanel" style="display:none;" aria-live="polite">
+          <div class="jx-loading-head"><i class="fa-solid fa-circle-notch fa-spin" id="scannerLoadingIcon"></i><span id="scannerLoadingTitle">Getting things ready</span></div>
+          <div class="jx-loading-step"><span class="dot"></span><span id="scannerLoadingStep">Fetching the PDF reader…</span></div>
+          <div id="scannerLoadingSkeleton" class="jx-skeleton"></div>
+        </div>
+
         <!-- What the last hit actually was -->
         <div class="scanner-readout" id="scannerReadout">
           <span id="scannerFormatTag"><i class="fa-solid fa-barcode"></i> Waiting</span>
@@ -15278,6 +15995,14 @@
         </div>
 
         <!-- Batch scan results (multi-file / multi-page) -->
+        <div id="scannerPdfPanel" style="display:none; margin-top:12px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px; flex-wrap:wrap;">
+            <span style="font-size:0.76rem; font-weight:850; color:var(--text-muted); text-transform:uppercase; letter-spacing:0.04em;"><i class="fa-solid fa-file-pdf"></i> PDF Pages</span>
+            <button class="mission-mini-btn" type="button" onclick="openPdfPreviewSheet()" title="See every page" style="width:auto; padding:3px 9px; font-size:0.66rem;"><i class="fa-solid fa-table-cells-large"></i> All pages</button>
+          </div>
+          <div id="scannerPdfThumbs" class="pdf-thumb-strip"></div>
+        </div>
+
         <div id="scannerBatchPanel" style="display:none; margin-top:12px;">
           <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px; flex-wrap:wrap;">
             <span style="font-size:0.76rem; font-weight:850; color:var(--text-muted); text-transform:uppercase; letter-spacing:0.04em;"><i class="fa-solid fa-layer-group"></i> Batch Results</span>
@@ -15391,6 +16116,12 @@
 
           <!-- 1 · what goes into the code -->
           <div class="qr-area-fields">
+            <div class="qr-smart-paste" id="qrSmartPaste">
+              <i class="fa-solid fa-paste qr-smart-paste-icon" aria-hidden="true"></i>
+              <textarea id="qrPasteInput" class="qr-smart-paste-input" rows="1" placeholder="Paste anything — it works out what it is" aria-label="Paste a link, Wi-Fi code, contact or amount and the studio works out what it is" autocomplete="off" spellcheck="false"></textarea>
+              <button class="qr-smart-paste-btn ripple-btn" type="button" id="qrPasteBtn" aria-label="Paste from the clipboard"><i class="fa-solid fa-clipboard" aria-hidden="true"></i><span class="qr-smart-paste-btn-label">Paste</span></button>
+            </div>
+            <div class="qr-smart-paste-status" id="qrPasteStatus" role="status" aria-live="polite"></div>
             <div id="qrStudioFields"></div>
           </div>
 
@@ -15398,6 +16129,7 @@
           <!-- 3 · how it looks -->
           <div class="qr-area-design">
             <div class="qr-design-tabs" id="qrDesignTabs" role="tablist" aria-label="Design the code">
+              <span class="qr-tab-underline" id="qrTabUnderline" aria-hidden="true"></span>
               <button type="button" class="qr-design-tab active" role="tab" aria-selected="true" data-qr-design="style" onclick="setQRDesignTab('style')"><i class="fa-solid fa-shapes"></i> Style</button>
               <button type="button" class="qr-design-tab" role="tab" aria-selected="false" data-qr-design="colour" onclick="setQRDesignTab('colour')"><i class="fa-solid fa-palette"></i> Colour</button>
               <button type="button" class="qr-design-tab" role="tab" aria-selected="false" data-qr-design="logo" onclick="setQRDesignTab('logo')"><i class="fa-solid fa-image"></i> Logo</button>
@@ -15512,7 +16244,10 @@
                 <div class="qr-inspector">
                   <div class="qr-field-row">
                     <span class="qr-field-label">Encoded payload</span>
-                    <span class="qr-range-value" id="qrPayloadLength">0 characters</span>
+                    <span style="display:flex; align-items:center; gap:8px;">
+                      <span class="qr-range-value" id="qrPayloadLength">0 characters</span>
+                      <button class="jx-copy-btn qr-payload-copy" type="button" id="qrPayloadCopyBtn" onclick="copyQRPayloadText()" title="Copy the encoded payload" aria-label="Copy the encoded payload"><i class="fa-solid fa-copy"></i></button>
+                    </span>
                   </div>
                   <code id="qrPayloadText">—</code>
                 </div>
@@ -15537,8 +16272,8 @@
             </div>
 
             <div class="qr-preview-side">
-              <div id="qrBadgeInfo" style="font-size:0.78rem; font-weight:800; color:var(--text-main); display:flex; align-items:center; gap:6px;">
-                <i id="qrBadgeIcon" class="fa-solid fa-link" style="color:var(--accent);"></i>
+              <div id="qrBadgeInfo" style="font-size:0.78rem; font-weight:800; color:var(--text-main); display:flex; align-items:center; gap:8px;">
+                <span class="qr-kind-tag url" id="qrTypeChip"><i id="qrBadgeIcon" class="fa-solid fa-link"></i><span id="qrTypeChipText">URL</span></span>
                 <span id="qrBadgeText">URL QR Code</span>
               </div>
 
@@ -15553,10 +16288,10 @@
               <div class="qr-action-buttons-row grid3">
                 <button class="qr-action-btn primary ripple-btn" type="button" onclick="downloadQR('png')"><i class="fa-solid fa-download"></i> PNG</button>
                 <button class="qr-action-btn ripple-btn" type="button" onclick="downloadQR('svg')"><i class="fa-solid fa-vector-square"></i> SVG</button>
-                <button class="qr-action-btn ripple-btn" type="button" onclick="copyQRImageToClipboard()"><i class="fa-solid fa-copy"></i> Copy</button>
+                <button class="qr-action-btn ripple-btn" type="button" onclick="copyQRImageToClipboard()" title="Copy the code as a picture"><i class="fa-solid fa-image"></i> Copy image</button>
                 <button class="qr-action-btn ripple-btn" type="button" onclick="shareQRCode()"><i class="fa-solid fa-share-nodes"></i> Share</button>
                 <button class="qr-action-btn ripple-btn" type="button" onclick="printQRCode()"><i class="fa-solid fa-print"></i> Print</button>
-                <button class="qr-action-btn ripple-btn" type="button" onclick="globalCopyText(currentQRPayload, true)"><i class="fa-solid fa-link"></i> Payload</button>
+                <button class="qr-action-btn ripple-btn qr-payload-copy" type="button" id="qrPayloadCopyMainBtn" onclick="copyQRPayloadText()" title="Copy the encoded payload"><i class="fa-solid fa-copy"></i> Copy payload</button>
               </div>
 
               <div id="qrSendRow" class="jx-send-host"></div>
@@ -15634,8 +16369,8 @@
 
           <div class="data-master-actions">
             <button class="primary-btn ripple-btn" type="button" onclick="exportMasterVaultJSON()">
-              <i class="fa-solid fa-download"></i>
-              <span>Download Master Vault (.JSON)</span>
+              <i class="fa-solid fa-file-export"></i>
+              <span>Export Master Vault (.JSON)</span>
             </button>
             <button class="btn-secondary ripple-btn" type="button" onclick="copyMasterVaultJSON()">
               <i class="fa-solid fa-copy"></i>
@@ -15880,13 +16615,64 @@
   </dialog>
 
   <!-- Wi-Fi Join Sheet — printable guest network card -->
+  <dialog class="bottom-sheet" id="exportPreviewSheet" tabindex="-1" aria-label="Export preview">
+    <div class="drag-handle"></div>
+    <div class="sheet-header">
+      <div>
+        <h2 class="sheet-title">Export preview</h2>
+        <p class="jx-tools-sub" id="exportPreviewSub">Check the file before it is written</p>
+      </div>
+      <button class="sheet-close-btn ripple-btn" onclick="closeAllSheets()" aria-label="Close the preview"><i class="fa-solid fa-xmark"></i><span class="sheet-close-label">Close</span></button>
+    </div>
+    <div id="exportPreviewBody"></div>
+  </dialog>
+
+  <dialog class="bottom-sheet" id="pdfPreviewSheet" tabindex="-1" aria-label="PDF pages">
+    <div class="drag-handle"></div>
+    <div class="sheet-header">
+      <div>
+        <h2 class="sheet-title">PDF pages</h2>
+        <p class="jx-tools-sub" id="pdfPreviewSub">Every page of the file, with the coded ones marked</p>
+      </div>
+      <button class="sheet-close-btn ripple-btn" onclick="closeAllSheets()" aria-label="Close the pages"><i class="fa-solid fa-xmark"></i><span class="sheet-close-label">Close</span></button>
+    </div>
+    <div id="pdfPreviewBody"></div>
+  </dialog>
+
+  <dialog class="bottom-sheet" id="safePreviewSheet" tabindex="-1" aria-label="Link preview">
+    <div class="drag-handle"></div>
+    <div class="sheet-header">
+      <div>
+        <h2 class="sheet-title">Link preview</h2>
+        <p class="jx-tools-sub" id="safePreviewSub">Read on your device — nothing was sent</p>
+      </div>
+      <button class="sheet-close-btn ripple-btn" onclick="closeAllSheets()" aria-label="Close the preview"><i class="fa-solid fa-xmark"></i><span class="sheet-close-label">Close</span></button>
+    </div>
+    <div id="safePreviewBody"></div>
+  </dialog>
+
   <dialog class="bottom-sheet" id="wifiJoinSheet" tabindex="-1" aria-label="Wi-Fi join sheet">
     <div class="drag-handle"></div>
     <div class="sheet-header">
       <h2 class="sheet-title">Wi-Fi Join Sheet</h2>
       <button class="sheet-close-btn ripple-btn" onclick="closeWifiJoinSheet()" aria-label="Close the join sheet"><i class="fa-solid fa-xmark"></i><span class="sheet-close-label">Close</span></button>
     </div>
-    <p class="jx-card-hint">Print this sheet and leave it where guests can scan it — no app needed.</p>
+    <p class="jx-card-hint">Print this sheet and leave it where guests can scan it — no app needed. Type the network in, or scan one to fill it for you.</p>
+    <div class="wifi-join-fields">
+      <label class="wifi-join-field">
+        <span>Network name</span>
+        <input class="search-input" type="text" id="wifiJoinInputSsid" placeholder="Guest_WiFi" autocomplete="off" spellcheck="false" oninput="markWifiJoinDirty()">
+      </label>
+      <label class="wifi-join-field">
+        <span>Password</span>
+        <input class="search-input" type="text" id="wifiJoinInputPass" placeholder="Leave empty for an open network" autocomplete="off" spellcheck="false" oninput="markWifiJoinDirty()">
+      </label>
+      <label class="wifi-join-field">
+        <span>Security</span>
+        <input class="search-input" type="text" id="wifiJoinInputType" placeholder="WPA" autocomplete="off" spellcheck="false" oninput="markWifiJoinDirty()">
+      </label>
+    </div>
+    <p class="wifi-join-note" id="wifiJoinNote"></p>
     <div class="wifi-join-preview">
       <img id="wifiJoinQr" alt="Wi-Fi join QR code" loading="lazy" decoding="async" style="width:100%;max-width:250px;margin:0 auto 14px;display:block;border-radius:16px;background:#ffffff;padding:10px;image-rendering:pixelated;">
       <div class="wifi-join-rows">
@@ -15896,7 +16682,8 @@
       </div>
     </div>
     <div class="jx-card-actions">
-      <button class="primary-btn ripple-btn" type="button" onclick="printWifiJoinSheet()"><i class="fa-solid fa-print"></i> Print</button>
+      <button class="primary-btn ripple-btn" type="button" onclick="updateWifiJoinCode()"><i class="fa-solid fa-arrows-rotate"></i> Update the code</button>
+      <button class="btn-secondary ripple-btn" type="button" onclick="printWifiJoinSheet()"><i class="fa-solid fa-print"></i> Print</button>
       <button class="btn-secondary ripple-btn" type="button" onclick="downloadWifiJoinQr()"><i class="fa-solid fa-download"></i> Save QR</button>
       <button class="btn-secondary ripple-btn" type="button" onclick="copyWifiJoinPayload()"><i class="fa-solid fa-copy"></i> Copy payload</button>
     </div>
@@ -16050,6 +16837,17 @@
       if (!window.jsQR) {
         await lazyLoadScript('https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js');
       }
+      return !!window.jsQR;
+    }
+
+    /* Fetch the decoder, showing a shape while it comes down. */
+    async function ensureJsQRWithSkeleton() {
+      if (window.jsQR) return true;
+      showScannerLoading('Getting the reader', 'Fetching the barcode reader…', 'lines', 3);
+      try {
+        await ensureJsQR();
+      } catch (e) { /* handled by the caller */ }
+      hideScannerLoading();
       return !!window.jsQR;
     }
 
@@ -17950,16 +18748,29 @@
       if (!myCounters.length) return showNotify('No counters to export', 'fa-solid fa-calculator');
       const stamp = new Date().toISOString().slice(0, 10);
       if (format === 'json') {
-        downloadTextFile('counters-backup-' + stamp + '.json', JSON.stringify(myCounters, null, 2), 'application/json;charset=utf-8');
+        openExportPreview({
+          filename: 'counters-backup-' + stamp + '.json',
+          mime: 'application/json;charset=utf-8',
+          content: JSON.stringify(myCounters, null, 2),
+          icon: 'fa-calculator',
+          label: 'Download counters',
+          counts: [{ label: 'Counters', count: (myCounters || []).length }]
+        });
       } else {
         const rows = ['ID,Name,Category,Value,Goal,Step,Important,Created,Updated'];
         myCounters.forEach(c => {
           rows.push([c.id, c.name, c.group, c.value, c.goal || 0, c.step || 1, c.important ? 'Yes' : 'No', c.createdAt || '', c.updatedAt || ''].map(csvCell).join(','));
         });
-        downloadTextFile('counters-export-' + stamp + '.csv', rows.join('\n') + '\n', 'text/csv;charset=utf-8');
+        openExportPreview({
+          filename: 'counters-export-' + stamp + '.csv',
+          mime: 'text/csv;charset=utf-8',
+          content: rows.join('\n') + '\n',
+          icon: 'fa-calculator',
+          label: 'Download counters',
+          counts: [{ label: 'Counters', count: (myCounters || []).length }]
+        });
       }
       haptic([40]);
-      showNotify('Counters exported as .' + format, 'fa-solid fa-file-export');
     }
 
     function setCounterGroupFilter(group) {
@@ -18162,7 +18973,7 @@
       const resetHourOptions = [0, 4, 6, 8, 12, 16, 18, 20, 22].map(h =>
         '<option value="' + h + '"' + (h === resetHour ? ' selected' : '') + '>' + String(h).padStart(2, '0') + ':00</option>').join('');
 
-      return '<div class="counter-card-v2 ' + (isCompleted ? 'goal-completed ' : '') + (c.important ? 'important-star ' : '') + '" style="--c-accent:' + theme.main + '; --c-accent-glow:' + theme.glow + '; --c-accent-border:' + theme.border + '; --cnt-offset:' + offset + ';">' +
+      return '<div class="counter-card-v2 ' + (isCompleted ? 'goal-completed ' : '') + (c.important ? 'important-star ' : '') + '" data-counter-id="' + c.id + '" style="--c-accent:' + theme.main + '; --c-accent-glow:' + theme.glow + '; --c-accent-border:' + theme.border + '; --cnt-offset:' + offset + ';">' +
         '<!-- Card Header -->' +
         '<div class="counter-card-top">' +
           '<div class="counter-header-meta">' +
@@ -18354,7 +19165,9 @@
       if (!raw) return { type: 'text', label: 'Plain Text', icon: 'fa-align-left' };
       if (/^wifi:/i.test(raw)) return { type: 'wifi', label: 'WiFi Network', icon: 'fa-wifi' };
       if (/BEGIN:VEVENT/i.test(raw) || /BEGIN:VCALENDAR/i.test(raw)) return { type: 'calendar', label: 'Calendar Event', icon: 'fa-calendar-day' };
+      if (/BEGIN:VCARD/i.test(raw)) return { type: 'vcard', label: 'Contact Card', icon: 'fa-address-card' };
       if (/^geo:/i.test(raw)) return { type: 'geo', label: 'Location', icon: 'fa-location-dot' };
+      if (/^sms:/i.test(raw)) return { type: 'sms', label: 'SMS Message', icon: 'fa-comment-sms' };
       if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(raw) || /^mailto:/i.test(raw)) return { type: 'email', label: 'Email', icon: 'fa-envelope' };
       if (/^(\+?\d[\d\s().-]{6,}\d)$/.test(raw) || /^tel:/i.test(raw)) return { type: 'phone', label: 'Phone', icon: 'fa-phone' };
       if (/^upi:\/\//i.test(raw) || /^[a-zA-Z0-9.\-_]{2,256}@[a-zA-Z]{2,64}$/.test(raw)) return { type: 'payment', label: 'Payment UPI', icon: 'fa-credit-card' };
@@ -18539,10 +19352,21 @@
       showNotify('Saved snippet to Clipboard Studio', 'fa-solid fa-check');
     }
 
-    function copyClip(id) {
+    function copyClip(id, btn) {
       const item = sessionClipboard.find(c => c.id === id);
       if (!item) return;
       globalCopyText(item.text, true);
+      if (btn) {
+        const icon = btn.querySelector('i');
+        btn.classList.add('done');
+        if (icon) icon.className = 'fa-solid fa-circle-check';
+        clearTimeout(btn._jxCopyTimer);
+        btn._jxCopyTimer = setTimeout(() => {
+          btn.classList.remove('done');
+          const i2 = btn.querySelector('i');
+          if (i2) i2.className = 'fa-solid fa-copy';
+        }, 1600);
+      }
       haptic([40, 30]);
       playSynthesizedSound('success-chord');
       showNotify('Copied snippet to clipboard!', 'fa-solid fa-copy');
@@ -18980,7 +19804,7 @@
         '<!-- Primary Action Strip -->' +
         '<div class="clip-actions-strip">' +
           '<div class="clip-primary-actions">' +
-            '<button class="clip-action-btn copy-btn" type="button" onclick="copyClip(\'' + item.id + '\')"><i class="fa-solid fa-copy"></i> Copy</button>' +
+            '<button class="clip-action-btn copy-btn" type="button" onclick="copyClip(\'' + item.id + '\', this)"><i class="fa-solid fa-copy"></i> Copy</button>' +
             contextualBtn +
             '<button class="clip-action-btn" type="button" onclick="sendClipToScratchpad(\'' + item.id + '\')" title="Send to Scratchpad Note"><i class="fa-solid fa-note-sticky"></i> Note</button>' +
             '<button class="clip-action-btn" type="button" onclick="sendClipToQR(\'' + item.id + '\')" title="Create QR Code"><i class="fa-solid fa-qrcode"></i> QR</button>' +
@@ -19004,25 +19828,52 @@
       const stamp = new Date().toISOString().slice(0, 10);
 
       if (format === 'json') {
-        downloadTextFile('smart-clipboard-' + stamp + '.json', JSON.stringify(items, null, 2), 'application/json;charset=utf-8');
+        openExportPreview({
+          filename: 'smart-clipboard-' + stamp + '.json',
+          mime: 'application/json;charset=utf-8',
+          content: JSON.stringify(items, null, 2),
+          icon: 'fa-clipboard-list',
+          label: 'Download clipboard',
+          counts: [{ label: 'Items', count: (items || []).length }]
+        });
       } else if (format === 'csv') {
         const csv = ['Label,Type,Source,Text,Created At,Expires At,Pinned,Duplicates'].concat(
           items.map(i => [i.label, i.type, i.source, i.text, i.createdAt, i.expiresAt || 'forever', i.pinned ? 'Yes' : 'No', i.duplicateCount || 0].map(csvCell).join(','))
         ).join('\n') + '\n';
-        downloadTextFile('smart-clipboard-' + stamp + '.csv', csv, 'text/csv;charset=utf-8');
+        openExportPreview({
+          filename: 'smart-clipboard-' + stamp + '.csv',
+          mime: 'text/csv;charset=utf-8',
+          content: csv,
+          icon: 'fa-clipboard-list',
+          label: 'Download clipboard',
+          counts: [{ label: 'Items', count: (items || []).length }]
+        });
       } else if (format === 'md') {
         const md = '# Smart Clipboard Vault — ' + stamp + '\n\n' +
           items.map(i => '### ' + (i.label || (i.type.toUpperCase() + ' Snippet')) + '\n' +
             '* **Type:** ' + i.type + ' | **Source:** ' + i.source + ' | **Date:** ' + new Date(i.createdAt).toLocaleString() + '*\n\n' +
             '```\n' + i.text + '\n```\n'
           ).join('\n---\n\n');
-        downloadTextFile('smart-clipboard-' + stamp + '.md', md, 'text/markdown;charset=utf-8');
+        openExportPreview({
+          filename: 'smart-clipboard-' + stamp + '.md',
+          mime: 'text/markdown;charset=utf-8',
+          content: md,
+          icon: 'fa-clipboard-list',
+          label: 'Download clipboard',
+          counts: [{ label: 'Items', count: (items || []).length }]
+        });
       } else {
         const txt = items.map(i => '[' + (i.label || i.type) + ' · ' + i.source + ' · ' + clipExpiryLabel(i) + ']\n' + i.text).join('\n\n---\n\n') + '\n';
-        downloadTextFile('smart-clipboard-' + stamp + '.txt', txt, 'text/plain;charset=utf-8');
+        openExportPreview({
+          filename: 'smart-clipboard-' + stamp + '.txt',
+          mime: 'text/plain;charset=utf-8',
+          content: txt,
+          icon: 'fa-clipboard-list',
+          label: 'Download clipboard',
+          counts: [{ label: 'Items', count: (items || []).length }]
+        });
       }
       haptic([40]);
-      showNotify('Clipboard exported as .' + format, 'fa-solid fa-file-export');
     }
 
     function globalCopyText(text, skipHistory, source) {
@@ -20321,11 +21172,15 @@
         const kindBadge = (detected && detected.kind !== 'password')
           ? '<span class="vault-secret-badge" title="Detected secret type"><i class="fa-solid ' + detected.icon + '"></i> ' + escapeHtml(detected.kind) + '</span>'
           : '';
+        const nameBadge = p.label
+          ? '<span class="vault-secret-badge" title="Saved name"><i class="fa-solid fa-wifi"></i> ' + escapeHtml(p.label) + '</span>'
+          : '';
         return '<div class="data-item" style="padding:8px 12px; justify-content:space-between; align-items:center; gap:8px;">' +
           '<div style="display:flex; align-items:center; gap:8px; min-width:0; flex:1; flex-wrap:wrap;">' +
             '<i class="fa-solid fa-key" style="color:var(--accent); font-size:0.8rem;"></i>' +
             '<span style="font-size:0.82rem; font-family:var(--font-mono); color:var(--text-main); overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">' + escapeHtml(display) + '</span>' +
             kindBadge +
+            nameBadge +
           '</div>' +
           '<div style="display:flex; gap:6px; flex:none;">' +
             '<button class="mission-mini-btn" type="button" onclick="togglePassView(' + idx + ')" title="' + (p.visible ? 'Hide key' : 'Reveal key') + '" aria-pressed="' + (p.visible ? 'true' : 'false') + '"><i class="fa-solid ' + (p.visible ? 'fa-eye-slash' : 'fa-eye') + '"></i></button>' +
@@ -20403,6 +21258,8 @@
       handleTabScroll($('#toolkitTabs'));
       jxShowToolView(tabId);
       jxSetUrlState({ tool: tabId, sheet: 'vibeSheet' });
+      // the studio's tab underline only knows where it is once it is on screen
+      if (tabId === 'tabQR') setTimeout(() => { try { moveQRTabUnderline(); } catch (e) {} }, 120);
     }
     
     function handleTabScroll(el) {
@@ -21565,6 +22422,7 @@
               '<span class="jx-nc-time"><i class="fa-regular fa-clock" aria-hidden="true"></i> ' + escapeHtml(rel || 'saved') + '</span>' +
               (checksTotal ? '<span class="jx-nc-todo"><i class="fa-solid fa-check-square" aria-hidden="true"></i> ' + checksDone + '/' + checksTotal + '</span>' : '') +
               (tags.length ? '<span class="jx-nc-tags">' + tags.map(t => '#' + escapeHtml(t)).join(' ') + '</span>' : '') +
+              '<button class="jx-copy-btn with-label" type="button" data-note-id="' + escapeHtml(n.id) + '" onclick="copyNoteById(this.dataset.noteId, event, this)" aria-label="Copy note ' + escapeHtml(rawTitle) + '" title="Copy this note"><i class="fa-solid fa-copy"></i> Copy</button>' +
               '<i class="fa-solid fa-trash jx-nc-del" role="button" tabindex="0" onclick="deleteSpecificNote(' + n.id + ', event)" onkeydown="jxNoteCardKey(event,' + n.id + ')" aria-label="Delete note ' + escapeHtml(rawTitle) + '" title="Delete"></i>' +
             '</div>' + progressHtml +
           '</article>';
@@ -21975,6 +22833,43 @@
       };
       reader.onerror = () => { showNotify('Import failed', 'fa-solid fa-xmark'); input.value = ''; };
       reader.readAsText(file);
+    }
+
+    /* Copy a saved note straight from the library card. */
+    function copyNoteById(id, ev, btn) {
+      if (ev) { ev.stopPropagation(); ev.preventDefault(); }
+      const notes = (typeof myNotes !== 'undefined' && Array.isArray(myNotes)) ? myNotes : [];
+      const note = notes.find(n => String(n.id) === String(id));
+      if (!note) return showNotify('That note is no longer here', 'fa-solid fa-triangle-exclamation');
+      const body = stripNoteHtml(note.content || '');
+      const text = [note.title || '', body].filter(Boolean).join('\n\n').trim();
+      if (!text) return showNotify('That note is empty', 'fa-solid fa-triangle-exclamation');
+      globalCopyText(text, true);
+      if (btn) jxFlashCopyBtn(btn);
+      haptic([45]);
+      showNotify('Note copied', 'fa-solid fa-copy');
+      return true;
+    }
+
+    /* Copy the note you are looking at, title and all. */
+    function copyActiveNoteText() {
+      const titleEl = $('#noteTitleInput');
+      const editor = $('#scratchpadEditor');
+      let body = '';
+      if (editor) {
+        editor.querySelectorAll('.block').forEach(b => {
+          const c = b.querySelector('.b-content');
+          if (c) body += (c.innerText || c.textContent || '') + '\n';
+        });
+      }
+      const title = titleEl ? String(titleEl.value || '').trim() : '';
+      const text = [title, body.trim()].filter(Boolean).join('\n\n').trim();
+      if (!text) return showNotify('This note is empty', 'fa-solid fa-triangle-exclamation');
+      globalCopyText(text, true);
+      jxFlashCopyBtn('noteCopyBtn');
+      haptic([45]);
+      showNotify('Note copied', 'fa-solid fa-copy');
+      return true;
     }
 
     function copyNoteContent() {
@@ -22964,16 +23859,237 @@
 
 
     const commandSuggestions = [
-      { id:'openToolkit', t:'Open Toolkit', i:'fa-toolbox', a: () => { closeAllSheets(); setTimeout(()=>openSheet('vibeSheet'), 250); } },
-      { id:'startFocus', t:'Start Focus Timer', i:'fa-bolt', a: () => { closeAllSheets(); setTimeout(()=>{ openSheet('vibeSheet'); switchTab(null, 'tabFocus'); if(!timerInt) toggleTimer(); }, 250); } },
-      { id:'generateQR', t:'Generate QR', i:'fa-qrcode', a: () => { closeAllSheets(); setTimeout(()=>{ openSheet('vibeSheet'); switchTab(null, 'tabQR'); setTimeout(()=>$('#qrInput').focus(), 300); }, 250); } },
-      { id:'openProjects', t:'Open Projects', i:'fa-diagram-project', a: () => { closeAllSheets(); document.querySelector('#projectFilter').scrollIntoView({ behavior:'smooth', block:'center' }); } },
-      { id:'changeTheme', t:'Change Theme', i:'fa-palette', a: () => { closeAllSheets(); setTimeout(()=>openSheet('themeSheet'), 250); } }
+      { id:'openToolkit', t:'Open Toolkit', sub:'All the tools', i:'fa-toolbox', a: () => { closeAllSheets(); setTimeout(()=>openSheet('vibeSheet'), 250); } },
+      { id:'startFocus', t:'Start Focus Timer', sub:'Begin a session', i:'fa-bolt', a: () => { closeAllSheets(); setTimeout(()=>{ openSheet('vibeSheet'); switchTab(null, 'tabFocus'); if(!timerInt) toggleTimer(); }, 250); } },
+      { id:'generateQR', t:'Generate QR', sub:'Make a code', i:'fa-qrcode', a: () => { closeAllSheets(); setTimeout(()=>{ openSheet('vibeSheet'); switchTab(null, 'tabQR'); setTimeout(()=>{ try { const el = $('#qrf_url'); if (el) el.focus(); } catch(e) {} }, 300); }, 250); } },
+      { id:'openProjects', t:'Open Projects', sub:'See the work', i:'fa-diagram-project', a: () => { closeAllSheets(); document.querySelector('#projectFilter').scrollIntoView({ behavior:'smooth', block:'center' }); } },
+      { id:'changeTheme', t:'Change Theme', sub:'Light or dark', i:'fa-palette', a: () => { closeAllSheets(); setTimeout(()=>openSheet('themeSheet'), 250); } }
     ];
-    function renderSuggestionHTML() {
-      return '<div style="font-size:0.78rem; color:var(--text-muted); font-weight:800; text-transform:uppercase; letter-spacing:0.08em; padding:4px 4px 8px;">Suggested commands</div>' +
-        commandSuggestions.map(s => '<div class="cmd-item" onclick="executeSuggestion(\'' + s.id + '\')"><i class="fa-solid ' + s.i + '"></i> ' + s.t + '</div>').join('');
+    /* ═══════════════════════════════════════════════════════════
+       v7.26 — ONE PALETTE FOR EVERYTHING
+       The search box is not a list of commands any more. It is the
+       one place you type: a word finds a note, a code, a scan, a
+       project or a counter; a phrase runs an action. Everything is
+       still read on this device and nothing is sent anywhere.
+       ═══════════════════════════════════════════════════════════ */
+
+    let paletteSelected = -1;
+
+    // The nine kinds of code, and the words people actually type.
+    const PALETTE_QR_TYPES = [
+      { key: 'url',    label: 'URL',     article: 'a',    icon: 'fa-link',              kw: ['url', 'link', 'web', 'site', 'website', 'http'] },
+      { key: 'text',   label: 'Text',    article: 'a',    icon: 'fa-font',              kw: ['text', 'plain', 'message', 'memo'] },
+      { key: 'wifi',   label: 'WiFi',    article: 'a',    icon: 'fa-wifi',              kw: ['wifi', 'wi-fi', 'network', 'password', 'ssid', 'hotspot'] },
+      { key: 'vcard',  label: 'Contact', article: 'a',    icon: 'fa-address-card',      kw: ['contact', 'vcard', 'card', 'business'] },
+      { key: 'upi',    label: 'UPI',     article: 'a',    icon: 'fa-indian-rupee-sign', kw: ['upi', 'payment', 'pay', 'gpay', 'phonepe', 'paytm'] },
+      { key: 'email',  label: 'Email',   article: 'an',   icon: 'fa-envelope',          kw: ['email', 'mail', 'mailto'] },
+      { key: 'sms',    label: 'SMS',     article: 'an',   icon: 'fa-comment-sms',       kw: ['sms', 'text message'] },
+      { key: 'event',  label: 'Event',   article: 'an',   icon: 'fa-calendar-days',     kw: ['event', 'calendar', 'ical', 'ics', 'invite'] },
+      { key: 'social', label: 'Social',  article: 'a',    icon: 'fa-at',                kw: ['social', 'instagram', 'twitter', 'github', 'youtube', 'linkedin'] }
+    ];
+
+    // The named colours the studio already offers.
+    const PALETTE_QR_COLOURS = [
+      { hex: '#000000', name: 'Midnight Black' },
+      { hex: '#6366f1', name: 'Royal Indigo' },
+      { hex: '#0284c7', name: 'Ocean Cyan' },
+      { hex: '#10b981', name: 'Emerald Green' },
+      { hex: '#f59e0b', name: 'Warm Amber' },
+      { hex: '#ec4899', name: 'Rose Pink' },
+      { hex: '#e11d48', name: 'Crimson Red' }
+    ];
+
+    // ── the doors the palette opens ─────────────────────────────────
+    // Only one palette action is ever in flight. A second one cancels the
+    // first, so a quick second command can never land out of order.
+    let paletteTimers = [];
+    function paletteLater(ms, fn) {
+      const id = setTimeout(() => {
+        paletteTimers = paletteTimers.filter(t => t !== id);
+        fn();
+      }, ms);
+      paletteTimers.push(id);
+      return id;
     }
+    function paletteCancelAll() {
+      paletteTimers.forEach(t => clearTimeout(t));
+      paletteTimers = [];
+    }
+
+    function paletteOpenToolkit(tabId) {
+      paletteCancelAll();
+      closeAllSheets();
+      paletteLater(260, () => {
+        openSheet('vibeSheet');
+        if (tabId) paletteLater(90, () => { try { switchTab(null, tabId); } catch (e) {} });
+      }, 260);
+    }
+
+    function paletteOpenQR(type, colour) {
+      paletteCancelAll();
+      closeAllSheets();
+      paletteLater(260, () => {
+        openSheet('vibeSheet');
+        try { switchTab(null, 'tabQR'); } catch (e) {}
+        paletteLater(200, () => {
+          if (type && typeof setQRStudioType === 'function') setQRStudioType(type);
+          if (colour && typeof setQRColor === 'function') setQRColor(colour.hex, colour.name);
+        });
+      }, 260);
+    }
+
+    function paletteOpenScanner() {
+      paletteCancelAll();
+      closeAllSheets();
+      paletteLater(260, () => { openSheet('vibeSheet'); try { switchTab(null, 'tabScanner'); } catch (e) {} });
+    }
+
+    // Pick a file to scan — PDFs on their own, or any picture.
+    function paletteScanFile(kind) {
+      const isPdf = kind === 'pdf';
+      let input = document.getElementById(isPdf ? 'scannerPdfInput' : 'scannerImageInput');
+      if (!input) {
+        input = document.createElement('input');
+        input.type = 'file';
+        input.id = isPdf ? 'scannerPdfInput' : 'scannerImageInput';
+        input.accept = isPdf ? 'application/pdf,.pdf' : 'image/*';
+        input.style.display = 'none';
+        input.setAttribute('aria-hidden', 'true');
+        document.body.appendChild(input);
+      }
+      input.multiple = !isPdf;
+      input.onchange = (e) => { try { scanFromGallery(e); } catch (err) {} e.target.value = ''; };
+      paletteOpenScanner();
+      paletteLater(420, () => { try { input.click(); } catch (e) {} });
+    }
+
+    function paletteOpenFocus() {
+      paletteCancelAll();
+      closeAllSheets();
+      paletteLater(260, () => { openSheet('vibeSheet'); try { switchTab(null, 'tabFocus'); } catch (e) {} });
+    }
+
+    function paletteStartFocus(mins) {
+      const m = Math.max(1, Math.min(180, parseInt(mins, 10) || 25));
+      paletteCancelAll();
+      closeAllSheets();
+      paletteLater(260, () => {
+        openSheet('vibeSheet');
+        try { switchTab(null, 'tabFocus'); } catch (e) {}
+        paletteLater(240, () => {
+          try {
+            const custom = document.getElementById('customTimeInput');
+            if (custom) custom.value = String(m);
+            setFocusMode('custom', document.querySelector('.focus-mode-btn[data-mode="custom"]'));
+          } catch (e) {}
+          try { if (typeof timerInt !== 'undefined' && !timerInt) toggleTimer(); } catch (e) {}
+          showNotify(m + '-minute focus started', 'fa-solid fa-bolt');
+        }, 240);
+      }, 260);
+    }
+
+    function paletteNewNote() {
+      paletteCancelAll();
+      closeAllSheets();
+      paletteLater(260, () => { openSheet('notesSheet'); try { createNewNote(); } catch (e) {} });
+    }
+
+    function paletteNewTask() {
+      paletteCancelAll();
+      closeAllSheets();
+      paletteLater(260, () => {
+        openSheet('vibeSheet');
+        try { switchTab(null, 'tabPlan'); } catch (e) {}
+        paletteLater(320, () => { try { const el = $('#taskInput'); if (el) el.focus(); } catch (e) {} });
+      }, 260);
+    }
+
+    function paletteNewCounter() {
+      paletteCancelAll();
+      closeAllSheets();
+      paletteLater(260, () => { openSheet('vibeSheet'); try { switchTab(null, 'tabCounters'); } catch (e) {} });
+    }
+
+    function paletteScrollTo(selector) {
+      paletteCancelAll();
+      closeAllSheets();
+      paletteLater(280, () => {
+        const el = document.querySelector(selector);
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }, 280);
+    }
+
+    /* Turns a typed phrase into the thing it means. */
+    function paletteResolveActions(q) {
+      const out = [];
+      const raw = String(q || '').toLowerCase().trim();
+      if (!raw) return out;
+      const act = (id, t, sub, i, a) => out.push({ id: id, t: t, sub: sub, i: i, kind: 'action', badge: 'Action', a: a });
+
+      // qr <kind> or qr <colour>
+      let m = raw.match(/^qr(?:code)?\s+(.+)$/);
+      if (m) {
+        const arg = m[1].trim();
+        const type = PALETTE_QR_TYPES.filter(t => t.kw.indexOf(arg) >= 0 || arg.indexOf(t.key) >= 0)[0];
+        if (type) {
+          act('qr-' + type.key, 'QR Studio · ' + type.label, 'Make ' + type.article + ' ' + type.label + ' code', type.icon, () => paletteOpenQR(type.key));
+        } else {
+          const colour = PALETTE_QR_COLOURS.filter(c => {
+            const n = c.name.toLowerCase();
+            return n.indexOf(arg) >= 0 || arg.indexOf(n.split(' ')[0]) >= 0;
+          })[0];
+          if (colour) act('qr-colour-' + colour.hex, 'QR Studio · ' + colour.name, 'Make a code in this colour', 'fa-palette', () => paletteOpenQR(null, colour));
+          else act('qr', 'QR Studio', 'Make a code', 'fa-qrcode', () => paletteOpenQR());
+        }
+      } else if (raw === 'qr' || raw === 'qrcode' || raw === 'code') {
+        act('qr', 'QR Studio', 'Make a code', 'fa-qrcode', () => paletteOpenQR());
+      }
+
+      // scan [pdf | image]
+      m = raw.match(/^scan(?:ner)?\s+(.+)$/);
+      if (m) {
+        const arg = m[1].trim();
+        if (/^pdf/.test(arg)) act('scan-pdf', 'Scan a PDF', 'Read every code in a PDF file', 'fa-file-pdf', () => paletteScanFile('pdf'));
+        else if (/^(image|img|picture|photo|gallery)/.test(arg)) act('scan-image', 'Scan an image', 'Pick a picture with a code in it', 'fa-image', () => paletteScanFile('image'));
+        else act('scan', 'Camera Scanner', 'Open the scanner', 'fa-camera', () => paletteOpenScanner());
+      } else if (raw === 'scan' || raw === 'scanner' || raw === 'camera' || raw === 'barcode' || raw === 'read') {
+        act('scan', 'Camera Scanner', 'Open the scanner', 'fa-camera', () => paletteOpenScanner());
+      }
+
+      // focus [minutes]
+      m = raw.match(/^(?:focus|timer)(?:\s+(?:timer|session))?\s*(\d{1,3})\s*(?:m|min|mins|minute|minutes)?$/);
+      if (m) {
+        const mins = Math.max(1, Math.min(180, parseInt(m[1], 10)));
+        act('focus-' + mins, 'Focus for ' + mins + ' minutes', 'Start the timer now', 'fa-bolt', () => paletteStartFocus(mins));
+      } else if (raw === 'focus' || raw === 'timer' || raw === 'pomodoro' || raw === 'focus timer') {
+        act('focus', 'Focus Timer', 'Open the timer', 'fa-bolt', () => paletteOpenFocus());
+      }
+
+      // theme dark | light | system
+      m = raw.match(/^(?:theme|mode)\s+(dark|light|system|auto)$/);
+      if (m) {
+        const mode = m[1] === 'auto' ? 'system' : m[1];
+        const label = mode === 'dark' ? 'Dark' : (mode === 'light' ? 'Light' : 'System');
+        const icon = mode === 'dark' ? 'fa-moon' : (mode === 'light' ? 'fa-sun' : 'fa-desktop');
+        act('theme-' + mode, 'Theme · ' + label, 'Switch the whole app now', icon, () => { paletteCancelAll(); setTheme(mode); closeAllSheets(); });
+      } else if (raw === 'theme' || raw === 'appearance' || raw === 'dark mode') {
+        act('theme', 'Change Theme', 'Open the theme sheet', 'fa-palette', () => { paletteCancelAll(); closeAllSheets(); paletteLater(260, () => openSheet('themeSheet')); });
+      }
+
+      if (raw === 'note' || raw === 'notes' || raw === 'new note' || raw === 'write') act('note', 'New Note', 'Write something down', 'fa-pen-nib', () => paletteNewNote());
+      if (raw === 'task' || raw === 'mission' || raw === 'todo' || raw === 'new task') act('task', 'New Task', 'Add a mission', 'fa-list-check', () => paletteNewTask());
+      if (raw === 'counter' || raw === 'counters' || raw === 'count') act('counter', 'Counters', 'Open the counters', 'fa-calculator', () => paletteNewCounter());
+      if (raw === 'clip' || raw === 'clipboard' || raw === 'snippets') act('clip', 'Clipboard', 'Open the clipboard', 'fa-clipboard-list', () => paletteOpenToolkit('tabClip'));
+      if (raw === 'data' || raw === 'vault' || raw === 'privacy') act('data', 'Data Vault', 'See what this app keeps', 'fa-shield-halved', () => paletteOpenToolkit('tabData'));
+      if (raw === 'password' || raw === 'pass' || raw === 'vault password') act('pass', 'Password Vault', 'Open the password keeper', 'fa-key', () => paletteOpenToolkit('tabPass'));
+      if (raw === 'projects' || raw === 'project' || raw === 'work') act('projects', 'Projects', 'See the work', 'fa-diagram-project', () => paletteScrollTo('#projectFilter'));
+      if (raw === 'store' || raw === 'shop' || raw === 'products') act('store', 'Store', 'Open the shop', 'fa-bag-shopping', () => paletteScrollTo('#storeSection'));
+      if (raw === 'share' || raw === 'share site') act('share', 'Share This Site', 'Send the link', 'fa-share-nodes', () => { paletteCancelAll(); closeAllSheets(); paletteLater(260, () => sharePortfolio()); });
+      if (raw === 'install' || raw === 'pwa') act('install', 'Install App', 'Add it to the home screen', 'fa-download', () => { paletteCancelAll(); closeAllSheets(); paletteLater(260, () => promptPWAInstall()); });
+
+      return out;
+    }
+
     function executeSuggestion(id) {
       const item = commandSuggestions.find(s => s.id === id);
       if(item) { playSynthesizedSound('click'); haptic([50]); item.a(); }
@@ -22987,7 +24103,7 @@
       { t: 'Camera Scanner', i: 'fa-camera', kw:['qr', 'barcode', 'ocr', 'scan', 'camera'], a: () => { closeAllSheets(); setTimeout(()=>{ openSheet('vibeSheet'); switchTab(null, 'tabScanner'); },300); } },
       { t: 'Inspire Me', i: 'fa-lightbulb', kw:['quote', 'motivation', 'idea'], a: () => { const q =["Talk is cheap. Show me the code.", "Simplicity is the ultimate sophistication."][Math.floor(Math.random()*2)]; showNotify(q, 'fa-solid fa-quote-left'); }},
       { t: 'Share This Site', i: 'fa-share-nodes', kw:['share', 'send', 'link', 'social'], a: () => sharePortfolio() },
-      { t: 'WiFi QR Generator', i: 'fa-wifi', kw:['wifi', 'network', 'qr', 'password', 'hotspot'], a: () => { closeAllSheets(); setTimeout(()=>{ openSheet('vibeSheet'); switchTab(null, 'tabQR'); setQRMode('wifi'); setTimeout(()=>$('#wifiSsidInput').focus(), 300); },300); } },
+      { t: 'WiFi QR Generator', i: 'fa-wifi', kw:['wifi', 'network', 'qr', 'password', 'hotspot'], a: () => { closeAllSheets(); setTimeout(()=>{ openSheet('vibeSheet'); switchTab(null, 'tabQR'); setQRMode('wifi'); setTimeout(()=>{ try { const el = $('#qrf_wifi_ssid'); if (el) el.focus(); } catch(e) {} }, 300); },300); } },
       { t: 'Install App', i: 'fa-download', kw:['install', 'pwa', 'app', 'home screen', 'offline'], a: () => promptPWAInstall() }
     ];
     let allDynamicCommands = [];
@@ -22995,10 +24111,10 @@
       if (allDynamicCommands.length === 0) {
         allDynamicCommands = [...commands];
         projects.forEach((p, idx) => {
-          allDynamicCommands.push({ t: `Project: ${p.title}`, i: 'fa-diagram-project', kw: [p.title.toLowerCase()], a: () => { closeAllSheets(); setTimeout(() => openProjectCase(idx), 300); } });
+          allDynamicCommands.push({ t: `Project: ${p.title}`, label: p.title, i: 'fa-diagram-project', kind: 'project', kw: [p.title.toLowerCase()], a: () => { closeAllSheets(); setTimeout(() => openProjectCase(idx), 300); } });
         });
         storeProducts.forEach((p, idx) => {
-          allDynamicCommands.push({ t: `Store: ${p.title}`, i: 'fa-bag-shopping', kw: [p.title.toLowerCase()], a: () => { closeAllSheets(); setTimeout(() => openStoreProduct(idx), 300); } });
+          allDynamicCommands.push({ t: `Store: ${p.title}`, label: p.title, i: 'fa-bag-shopping', kind: 'store', kw: [p.title.toLowerCase()], a: () => { closeAllSheets(); setTimeout(() => openStoreProduct(idx), 300); } });
         });
       }
       return allDynamicCommands;
@@ -23017,11 +24133,10 @@
       return out.length < clean.length ? out + '…' : out;
     }
     function renderCmds(query) {
-      const q = query.toLowerCase().trim();
-      if (!q) { $('#cmdList').innerHTML = renderSuggestionHTML(); return; }
-      
-      let resultsHtml = '';
+      const q = String(query || '').toLowerCase().trim();
       unifiedResults = [];
+      paletteSelected = -1;
+      let resultsHtml = '';
       const addGroup = (label, icon, items) => {
         if (!items.length) return;
         resultsHtml += '<div class="cmd-group-head"><i class="fa-solid ' + icon + '" aria-hidden="true"></i> ' + label + '<span class="cmd-group-count">' + items.length + '</span></div>';
@@ -23030,55 +24145,101 @@
           unifiedResults.push(r);
           const cmdTitleHtml = r.tHtml != null ? r.tHtml : escapeHtml(r.t);
           const cmdSubHtml = r.subHtml != null ? r.subHtml : (r.sub ? '<span class="cmd-sub">' + escapeHtml(r.sub) + '</span>' : '');
-          resultsHtml += '<div class="cmd-item" role="button" tabindex="0" onclick="runUnified(' + idx + ')"' +
-            ' onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();runUnified(' + idx + ');}"' +
-            '><i class="fa-solid ' + r.i + '"></i><span class="cmd-stack"><span class="cmd-text">' + cmdTitleHtml + '</span>' + cmdSubHtml + '</span></div>';
+          const tail = r.badge ? '<span class="cmd-badge">' + escapeHtml(r.badge) + '</span>' : '';
+          resultsHtml += '<div class="cmd-item" role="button" tabindex="0" data-uni-idx="' + idx + '" onclick="runUnified(' + idx + ')"' +
+            ' onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();runUnified(' + idx + ');}">' +
+            '<i class="fa-solid ' + r.i + '" aria-hidden="true"></i><span class="cmd-stack"><span class="cmd-text">' + cmdTitleHtml + '</span>' + cmdSubHtml + '</span>' + tail + '</div>';
         });
       };
 
-      // Feature: Quick calculations
+      // ── the landing: what you did last, and what you might want ──
+      if (!q) {
+        addGroup('Suggested', 'fa-wand-magic-sparkles', commandSuggestions.map(s => ({
+          i: s.i, t: s.t, sub: s.sub || '', kind: 'suggest', ref: s
+        })));
+
+        // Two of each, not three. The list is a doorway, not an inventory.
+        const recentNotes = (typeof myNotes !== 'undefined' ? myNotes : []).slice(0, 2);
+        addGroup('Recent notes', 'fa-note-sticky', recentNotes.map(n => ({
+          i: 'fa-note-sticky', t: n.title || 'Untitled note',
+          sub: jxSnippet(stripNoteHtml(n.content || ''), '', 52), kind: 'note', id: n.id
+        })));
+
+        const recentCodes = getQRHistory().slice(0, 2);
+        addGroup('Recent codes', 'fa-qrcode', recentCodes.map(x => ({
+          i: x.icon || 'fa-qrcode', t: x.label || 'QR code',
+          sub: jxSnippet(x.payload || '', '', 60), kind: 'qrcode', payload: x.payload
+        })));
+
+        const recentScans = getScanHistory().slice(0, 2);
+        addGroup('Recent scans', 'fa-camera', recentScans.map(x => ({
+          i: x.icon || 'fa-qrcode', t: x.label || jxSnippet(x.text || '', '', 30),
+          sub: jxSnippet(x.text || '', '', 60), kind: 'scan', text: x.text
+        })));
+
+        const recentClips = (typeof sessionClipboard !== 'undefined' ? sessionClipboard : []).slice(0, 2);
+        addGroup('Clipboard', 'fa-clipboard', recentClips.map(c => ({
+          i: 'fa-clipboard', t: c.label || jxSnippet(c.text, '', 34) || 'Clipboard item',
+          sub: jxSnippet(c.text, '', 60), kind: 'clip', id: c.id
+        })));
+
+        $('#cmdList').innerHTML = resultsHtml;
+        return;
+      }
+
+      // ── actions first: a phrase runs something ──
+      const actions = paletteResolveActions(q);
+
+      // Quick maths — "12*8" is a command too.
       if (/^[\d+\-*/().\s]+$/.test(q) && /[+\-*/]/.test(q)) {
         try {
           const result = Function('"use strict";return (' + q + ')')();
           if (result !== undefined && !isNaN(result) && result !== Infinity) {
-            resultsHtml += `<div class="cmd-item" onclick="globalCopyText('${result}', true); closeAllSheets();"><i class="fa-solid fa-calculator"></i> = ${result} (Click to copy)</div>`;
+            actions.push({ id: 'calc', t: '= ' + result, sub: 'Copy the answer', i: 'fa-calculator', kind: 'copy', text: String(result) });
           }
-        } catch(e) {}
+        } catch (e) {}
       }
 
-      // Feature: Unit conversion
-      const convMatch = q.match(/^([\d.]+)\s*(km|mi|kg|lbs|c|f)\s*(to|in)\s*(km|mi|kg|lbs|c|f)$/i);
+      // Unit conversion — "5 km to mi" is a command too.
+      const convMatch = q.match(/^([\d.]+)\s*(km|mi|kg|lbs|c|f)\s*(to|in)\s*(km|mi|kg|lbs|c|f)$/);
       if (convMatch) {
-         const val = parseFloat(convMatch[1]);
-         const from = convMatch[2].toLowerCase();
-         const to = convMatch[4].toLowerCase();
-         let res = null;
-         if(from === 'km' && to === 'mi') res = (val * 0.621371).toFixed(2) + ' mi';
-         else if(from === 'mi' && to === 'km') res = (val * 1.60934).toFixed(2) + ' km';
-         else if(from === 'kg' && to === 'lbs') res = (val * 2.20462).toFixed(2) + ' lbs';
-         else if(from === 'lbs' && to === 'kg') res = (val * 0.453592).toFixed(2) + ' kg';
-         else if(from === 'c' && to === 'f') res = ((val * 9/5) + 32).toFixed(2) + ' °F';
-         else if(from === 'f' && to === 'c') res = ((val - 32) * 5/9).toFixed(2) + ' °C';
-         
-         if (res) {
-             resultsHtml += `<div class="cmd-item" onclick="globalCopyText('${res}', true); closeAllSheets();"><i class="fa-solid fa-arrow-right-arrow-left"></i> ${res} (Click to copy)</div>`;
-         }
+        const val = parseFloat(convMatch[1]);
+        const from = convMatch[2].toLowerCase();
+        const to = convMatch[4].toLowerCase();
+        let res = null;
+        if (from === 'km' && to === 'mi') res = (val * 0.621371).toFixed(2) + ' mi';
+        else if (from === 'mi' && to === 'km') res = (val * 1.60934).toFixed(2) + ' km';
+        else if (from === 'kg' && to === 'lbs') res = (val * 2.20462).toFixed(2) + ' lbs';
+        else if (from === 'lbs' && to === 'kg') res = (val * 0.453592).toFixed(2) + ' kg';
+        else if (from === 'c' && to === 'f') res = ((val * 9 / 5) + 32).toFixed(2) + ' °F';
+        else if (from === 'f' && to === 'c') res = ((val - 32) * 5 / 9).toFixed(2) + ' °C';
+        if (res) actions.push({ id: 'conv', t: res, sub: 'Copy the answer', i: 'fa-arrow-right-arrow-left', kind: 'copy', text: res });
       }
+      addGroup('Actions', 'fa-bolt', actions);
 
-      // Commands & tools (existing behaviour)
+      // ── commands & tools ──
       const currentCommands = getAllCommands();
-      const filtered = currentCommands.filter(c => {
-        if (c.t.toLowerCase().includes(q)) return true;
+      const plainCommands = [];
+      const projectCommands = [];
+      const storeCommands = [];
+      currentCommands.forEach(c => {
+        if (c.kind === 'project') projectCommands.push(c);
+        else if (c.kind === 'store') storeCommands.push(c);
+        else plainCommands.push(c);
+      });
+      const matches = (c) => {
+        if (String(c.t || '').toLowerCase().indexOf(q) >= 0) return true;
         if (c.kw && c.kw.some(keyword => keyword.includes(q) || q.includes(keyword))) return true;
-        const fuzzy = q.split('').reduce((a,b) => a + '.*' + b, '');
-        return (new RegExp(fuzzy, 'i')).test(c.t.toLowerCase());
-      }).slice(0, 8);
-      addGroup('Commands', 'fa-terminal', filtered.map(c => ({ i: c.i, t: c.t, kind: 'cmd', cmd: c })));
+        try {
+          const fuzzy = q.split('').reduce((a, b) => a + '.*' + b, '');
+          return (new RegExp(fuzzy, 'i')).test(String(c.t || '').toLowerCase());
+        } catch (e) { return false; }
+      };
+      addGroup('Commands', 'fa-terminal', plainCommands.filter(matches).slice(0, 8).map(c => ({ i: c.i, t: c.t, kind: 'cmd', cmd: c })));
 
-      // Notes, missions & clipboard history — one search across everything
+      // ── everything this device already holds ──
       try {
-        // Full-text across title, body, folder and tags \u2014 every word of
-        // the query has to appear, exactly like the Scratchpad's own search.
+        // Notes — every word of the query has to appear, like the Scratchpad's own search.
         const noteTokens = noteSearchTokens(q);
         const scoredNotes = (typeof myNotes !== 'undefined' ? myNotes : []).map(n => {
           const title = String(n.title || '');
@@ -23119,10 +24280,47 @@
           String(c.text || '').toLowerCase().includes(q) || String(c.label || '').toLowerCase().includes(q)
         ).slice(0, 4);
         addGroup('Clipboard', 'fa-clipboard', clipHits.map(c => ({ i: 'fa-clipboard', t: c.label || jxSnippet(c.text, q, 46) || 'Clipboard item', sub: jxSnippet(c.text, q, 64), kind: 'clip', id: c.id })));
-      } catch (e) { /* search stays command-only if a source is unavailable */ }
 
-      if (unifiedResults.length === 0 && !resultsHtml) { 
-        $('#cmdList').innerHTML = getEmptyState('No matches in commands, notes, missions, or clips. Try math or units too.', 'fa-magnifying-glass'); return; 
+        // Counters
+        const counterHits = (typeof myCounters !== 'undefined' ? myCounters : []).filter(c => {
+          const hay = ((c.name || '') + ' ' + (c.group || '')).toLowerCase();
+          return hay.indexOf(q) >= 0;
+        }).slice(0, 4);
+        addGroup('Counters', 'fa-calculator', counterHits.map(c => ({
+          i: 'fa-calculator', t: c.name || 'Counter',
+          sub: String(c.value) + (c.goal ? ' of ' + c.goal : '') + ' · ' + (c.group || 'General'),
+          kind: 'counter', id: c.id
+        })));
+
+        // The codes you made
+        const qrHits = getQRHistory().filter(x =>
+          String(x.label || '').toLowerCase().indexOf(q) >= 0 || String(x.payload || '').toLowerCase().indexOf(q) >= 0
+        ).slice(0, 4);
+        addGroup('QR codes', 'fa-qrcode', qrHits.map(x => ({
+          i: x.icon || 'fa-qrcode', t: x.label || 'QR code',
+          sub: jxSnippet(x.payload || '', q, 60), kind: 'qrcode', payload: x.payload
+        })));
+
+        // The things you scanned
+        const scanHits = getScanHistory().filter(x =>
+          String(x.text || '').toLowerCase().indexOf(q) >= 0 || String(x.label || '').toLowerCase().indexOf(q) >= 0
+        ).slice(0, 4);
+        addGroup('Scans', 'fa-camera', scanHits.map(x => ({
+          i: x.icon || 'fa-qrcode', t: x.label || jxSnippet(x.text || '', q, 30),
+          sub: jxSnippet(x.text || '', q, 60), kind: 'scan', text: x.text
+        })));
+      } catch (e) { /* the palette stays usable if one source is unavailable */ }
+
+      // Projects and the store get their own groups — they are not commands.
+      addGroup('Projects', 'fa-diagram-project', projectCommands.filter(matches).slice(0, 4).map(c => ({
+        i: c.i, t: c.label || c.t, sub: 'Open the case study', kind: 'cmd', cmd: c
+      })));
+      addGroup('Store', 'fa-bag-shopping', storeCommands.filter(matches).slice(0, 4).map(c => ({
+        i: c.i, t: c.label || c.t, sub: 'Open the product', kind: 'cmd', cmd: c
+      })));
+
+      if (unifiedResults.length === 0 && !resultsHtml) {
+        $('#cmdList').innerHTML = getEmptyState('No matches in commands, notes, missions, clips, codes, scans or counters. Try math or units too.', 'fa-magnifying-glass'); return;
       }
 
       $('#cmdList').innerHTML = resultsHtml;
@@ -23136,6 +24334,20 @@
       if (r.kind === 'cmd') {
         const c = r.cmd;
         if (c && typeof c.a === 'function') { c.a(); if (r.t !== 'Smart Scratchpad' && r.t !== 'Digital Toolkit') closeAllSheets(); }
+        return;
+      }
+      if (r.kind === 'action') {
+        if (typeof r.a === 'function') r.a();
+        return;
+      }
+      if (r.kind === 'suggest') {
+        const item = r.ref;
+        if (item && typeof item.a === 'function') item.a();
+        return;
+      }
+      if (r.kind === 'copy') {
+        globalCopyText(r.text, true);
+        closeAllSheets();
         return;
       }
       if (r.kind === 'note') {
@@ -23159,9 +24371,52 @@
         const clip = (typeof sessionClipboard !== 'undefined' ? sessionClipboard : []).find(c => c.id === r.id);
         if (clip) { globalCopyText(clip.text, true); showNotify('Copied from clipboard history', 'fa-solid fa-clipboard'); }
         closeAllSheets();
+        return;
+      }
+      if (r.kind === 'counter') {
+        closeAllSheets();
+        setTimeout(() => {
+          openSheet('vibeSheet');
+          try { switchTab(null, 'tabCounters'); } catch (e) {}
+          setTimeout(() => {
+            const el = document.querySelector('[data-counter-id="' + r.id + '"]');
+            if (el) { el.scrollIntoView({ behavior: 'smooth', block: 'center' }); el.classList.add('jx-flash'); setTimeout(() => el.classList.remove('jx-flash'), 1800); }
+          }, 380);
+        }, 250);
+        return;
+      }
+      if (r.kind === 'qrcode') {
+        closeAllSheets();
+        setTimeout(() => {
+          openSheet('vibeSheet');
+          try { switchTab(null, 'tabQR'); } catch (e) {}
+          setTimeout(() => {
+            try {
+              const hist = getQRHistory();
+              const i = hist.findIndex(x => x.payload === r.payload);
+              if (i >= 0) qrRestoreHistory(i);
+            } catch (e) {}
+          }, 340);
+        }, 250);
+        return;
+      }
+      if (r.kind === 'scan') {
+        closeAllSheets();
+        setTimeout(() => {
+          openSheet('vibeSheet');
+          try { switchTab(null, 'tabScanner'); } catch (e) {}
+          setTimeout(() => {
+            try {
+              const hist = getScanHistory();
+              const i = hist.findIndex(x => x.text === r.text);
+              if (i >= 0) useScanHistoryItem(i);
+            } catch (e) {}
+          }, 340);
+        }, 250);
+        return;
       }
     }
-    
+
     function executeCmd(title) { 
       const currentCommands = getAllCommands();
       const cmd = currentCommands.find(c => c.t === title); 
@@ -23171,6 +24426,39 @@
       } 
     }
     let searchTimeout; $('#searchInput').addEventListener('input', e => { clearTimeout(searchTimeout); searchTimeout = setTimeout(() => renderCmds(e.target.value), 200); });
+
+    // The arrow keys walk the results, the way every command palette does.
+    function paletteMoveSelection(delta) {
+      const list = $('#cmdList');
+      if (!list) return;
+      const items = Array.prototype.slice.call(list.querySelectorAll('.cmd-item[data-uni-idx]'));
+      if (!items.length) return;
+      let current = -1;
+      items.forEach((el, i) => { if (el.classList.contains('is-active')) current = i; });
+      items.forEach(el => el.classList.remove('is-active'));
+      let next = current + delta;
+      if (next < 0) next = items.length - 1;
+      if (next >= items.length) next = 0;
+      paletteSelected = parseInt(items[next].getAttribute('data-uni-idx'), 10);
+      items[next].classList.add('is-active');
+      try { items[next].scrollIntoView({ block: 'nearest' }); } catch (e) {}
+    }
+
+    $('#searchInput').addEventListener('keydown', e => {
+      if (e.key === 'ArrowDown') { e.preventDefault(); paletteMoveSelection(1); return; }
+      if (e.key === 'ArrowUp') { e.preventDefault(); paletteMoveSelection(-1); return; }
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        const list = $('#cmdList');
+        if (!list) return;
+        const el = list.querySelector('.cmd-item.is-active') || list.querySelector('.cmd-item[data-uni-idx]');
+        if (!el) return;
+        runUnified(parseInt(el.getAttribute('data-uni-idx'), 10));
+      }
+    });
+
+    // The verbs live behind the field now: "qr wifi", "scan pdf", "focus 25".
+    // Nothing on screen to press, and everything still runs.
 
     document.addEventListener('keydown', e => { 
         const isInput = e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA' || e.target.isContentEditable; 
@@ -23895,6 +25183,8 @@
     let currentQRPayload = 'https://example.com';
     let qrDebounceTimer = null;
     let qrVerifyTimer = null;
+    let qrPayloadAddTimer = null;
+    let qrStudioRun = 0;
     let qrHistoryTimer = null;
     let qrBatchCanvas = null;
     let qrCustomLogo = null;
@@ -23927,6 +25217,7 @@
       event:     { type: 'event',  fields: { qrf_event_title: 'New Event', qrf_event_date: '', qrf_event_time: '', qrf_event_loc: '' } }
     };
 
+    let qrPasteApplying = false;   // true while the studio is filling itself in
     function setQRStudioType(type) {
       activeQRStudioType = QR_STUDIO_META[type] ? type : 'url';
       document.querySelectorAll('#qrStudioTypeBar .qr-type-chip').forEach(btn => {
@@ -23935,6 +25226,8 @@
       renderQRStudioFields();
       syncQRDesignControls();
       generateQRStudio();
+      // Choosing a kind by hand clears what the paste box said.
+      if (!qrPasteApplying && typeof qrPasteClear === 'function') qrPasteClear();
       haptic([30]); playSynthesizedSound('click');
     }
 
@@ -24069,8 +25362,31 @@
       });
       try { localStorage.setItem('jsQRDesignTab', id); } catch (e) {}
       if (id === 'colour') ensureQRColorPicker();
+      moveQRTabUnderline();
       haptic([20]);
     }
+
+    /* The underline slides to the tab that was just pressed. It is a
+       line that travels, not a light that blinks. */
+    function moveQRTabUnderline() {
+      const line = document.getElementById('qrTabUnderline');
+      const tabs = document.getElementById('qrDesignTabs');
+      if (!line || !tabs) return;
+      const active = tabs.querySelector('.qr-design-tab.active');
+      if (!active) { line.classList.remove('on'); return; }
+      // wait for the tab strip to be laid out before measuring it
+      requestAnimationFrame(() => {
+        const w = active.offsetWidth;
+        const x = active.offsetLeft;
+        if (!w) return;
+        line.style.width = w + 'px';
+        line.style.transform = 'translateX(' + x + 'px)';
+        line.classList.add('on');
+      });
+    }
+
+    // Keep the underline honest when the strip is resized or scrolled.
+    window.addEventListener('resize', () => { moveQRTabUnderline(); });
 
     function currentQRDesignTab() {
       let saved = 'style';
@@ -24401,6 +25717,346 @@
       qrDebounceTimer = setTimeout(generateQRStudio, 120);
     }
 
+    /* ═══════════════════════════════════════════════════════════
+       v7.26 — PASTE AND IT FIGURES ITSELF OUT
+       One box at the top of the studio. Drop anything into it and
+       the studio works out what it is — a Wi-Fi network, a contact,
+       an event, a payment, a link, a sentence — and fills itself in.
+       Nothing is uploaded and nothing is guessed twice.
+       ═══════════════════════════════════════════════════════════ */
+
+    function qrSafeDecode(v) {
+      try { return decodeURIComponent(String(v == null ? '' : v).replace(/\+/g, ' ')); }
+      catch (e) { return String(v == null ? '' : v); }
+    }
+
+    // A social profile hiding inside a link.
+    function qrDetectSocial(url) {
+      const m = /^(?:https?:\/\/)?(?:www\.)?([a-z0-9.-]+)\/(.+)$/i.exec(String(url || '').trim());
+      if (!m) return null;
+      const host = m[1].toLowerCase().replace(/^www\./, '');
+      const rest = m[2].replace(/^@/, '');
+      if (host === 'instagram.com') return { plat: 'instagram', user: rest.split('/')[0] };
+      if (host === 'x.com' || host === 'twitter.com') return { plat: 'x', user: rest.split('/')[0] };
+      if (host === 'github.com') return { plat: 'github', user: rest.split('/')[0] };
+      if (host === 'youtube.com') return { plat: 'youtube', user: rest.split('/')[0] };
+      if (host === 'linkedin.com') return { plat: 'linkedin', user: rest.split('/').slice(1).join('/') };
+      return null;
+    }
+
+    // The whole detection in one place. Nothing here talks to a network.
+    function qrDetectPayload(raw) {
+      const text = String(raw == null ? '' : raw).trim();
+      if (!text) return null;
+
+      // ── Wi-Fi ──
+      if (/^wifi:/i.test(text)) {
+        const parts = {};
+        text.slice(5).split(';').forEach(seg => {
+          const i = seg.indexOf(':');
+          if (i < 0) return;
+          parts[seg.slice(0, i).trim().toUpperCase()] = seg.slice(i + 1);
+        });
+        const ssid = unescapeWifiValue(parts.S || '').trim();
+        if (!ssid) return null;
+        const encRaw = String(parts.T || 'WPA').trim().toUpperCase();
+        const enc = encRaw === 'WEP' ? 'WEP' : (encRaw === 'NOPASS' ? 'nopass' : 'WPA');
+        return {
+          type: 'wifi', structured: true, icon: 'fa-wifi',
+          what: 'a Wi-Fi network', value: ssid,
+          note: 'name, password and security filled in',
+          fields: { qrf_wifi_ssid: ssid, qrf_wifi_pass: unescapeWifiValue(parts.P || ''), qrf_wifi_enc: enc }
+        };
+      }
+
+      // ── contact card ──
+      if (/^BEGIN:VCARD/i.test(text)) {
+        let name = '', phone = '', email = '', org = '';
+        text.split(/\r?\n/).forEach(line => {
+          const m = /^([A-Za-z-]+)(?:;[^:]*)?:(.*)$/.exec(line.trim());
+          if (!m) return;
+          const key = m[1].toUpperCase();
+          const val = m[2].trim();
+          if (key === 'FN' && !name) name = val;
+          if (key === 'N' && !name) name = val.split(';').filter(Boolean).reverse().join(' ');
+          if (key === 'TEL' && !phone) phone = val;
+          if (key === 'EMAIL' && !email) email = val;
+          if (key === 'ORG' && !org) org = val;
+        });
+        if (!name && !phone && !email) return null;
+        return {
+          type: 'vcard', structured: true, icon: 'fa-address-card',
+          what: 'a contact card', value: name || phone || email,
+          note: 'name, phone, email and company filled in',
+          fields: { qrf_vcard_name: name, qrf_vcard_phone: phone, qrf_vcard_email: email, qrf_vcard_org: org }
+        };
+      }
+
+      // ── calendar event ──
+      if (/BEGIN:VCALENDAR/i.test(text) || /BEGIN:VEVENT/i.test(text)) {
+        let title = '', date = '', time = '', loc = '';
+        text.split(/\r?\n/).forEach(line => {
+          const m = /^([A-Za-z-]+)(?:;[^:]*)?:(.*)$/.exec(line.trim());
+          if (!m) return;
+          const key = m[1].toUpperCase();
+          const val = m[2].trim();
+          if (key === 'SUMMARY' && !title) title = val;
+          if (key === 'LOCATION' && !loc) loc = val;
+          if (key === 'DTSTART' || key === 'DTSTART;VALUE=DATE' || key === 'DTSTART;VALUE=DATE-TIME') {
+            const raw = val.replace(/Z$/, '');
+            const compact = raw.replace(/[-:]/g, '');
+            if (/^\d{8}T\d{6}$/.test(compact)) {
+              date = compact.slice(0, 4) + '-' + compact.slice(4, 6) + '-' + compact.slice(6, 8);
+              time = compact.slice(9, 11) + ':' + compact.slice(11, 13);
+            } else if (/^\d{8}$/.test(compact)) {
+              date = compact.slice(0, 4) + '-' + compact.slice(4, 6) + '-' + compact.slice(6, 8);
+            }
+          }
+        });
+        if (!title && !date) return null;
+        return {
+          type: 'event', structured: true, icon: 'fa-calendar-days',
+          what: 'a calendar event', value: title || date,
+          note: 'title, date, time and place filled in',
+          fields: { qrf_event_title: title, qrf_event_date: date, qrf_event_time: time, qrf_event_loc: loc }
+        };
+      }
+
+      // ── UPI payment ──
+      if (/^upi:\/\/pay/i.test(text)) {
+        const params = {};
+        (text.split('?')[1] || '').split('&').forEach(kv => {
+          const i = kv.indexOf('=');
+          if (i > 0) params[kv.slice(0, i).toLowerCase()] = qrSafeDecode(kv.slice(i + 1));
+        });
+        const pa = String(params.pa || '').trim();
+        if (!pa) return null;
+        return {
+          type: 'upi', structured: true, icon: 'fa-indian-rupee-sign',
+          what: 'a UPI payment', value: pa,
+          note: 'payment id, name and amount filled in',
+          fields: { qrf_upi_id: pa, qrf_upi_name: params.pn || '', qrf_upi_amt: params.am || '' }
+        };
+      }
+
+      // ── email ──
+      if (/^mailto:/i.test(text)) {
+        const rest = text.slice(7);
+        const qIdx = rest.indexOf('?');
+        const to = qrSafeDecode(qIdx >= 0 ? rest.slice(0, qIdx) : rest).trim();
+        const params = {};
+        if (qIdx >= 0) rest.slice(qIdx + 1).split('&').forEach(kv => {
+          const i = kv.indexOf('=');
+          if (i > 0) params[kv.slice(0, i).toLowerCase()] = qrSafeDecode(kv.slice(i + 1));
+        });
+        if (!to) return null;
+        return {
+          type: 'email', structured: true, icon: 'fa-envelope',
+          what: 'an email', value: to,
+          note: 'recipient, subject and message filled in',
+          fields: { qrf_email_to: to, qrf_email_sub: params.subject || '', qrf_email_body: params.body || '' }
+        };
+      }
+
+      // ── SMS ──
+      if (/^sms:/i.test(text)) {
+        const rest = text.slice(4);
+        const qIdx = rest.indexOf('?');
+        const num = qrSafeDecode(qIdx >= 0 ? rest.slice(0, qIdx) : rest).trim();
+        const params = {};
+        if (qIdx >= 0) rest.slice(qIdx + 1).split('&').forEach(kv => {
+          const i = kv.indexOf('=');
+          if (i > 0) params[kv.slice(0, i).toLowerCase()] = qrSafeDecode(kv.slice(i + 1));
+        });
+        if (!num) return null;
+        return {
+          type: 'sms', structured: true, icon: 'fa-comment-sms',
+          what: 'an SMS', value: num,
+          note: 'number and message filled in',
+          fields: { qrf_sms_phone: num, qrf_sms_msg: params.body || '' }
+        };
+      }
+
+      // ── a link, and a social profile hiding inside one ──
+      const looksLikeLink = /^(?:https?:\/\/|www\.)\S+$/i.test(text) ||
+        /^[a-z0-9][a-z0-9-]*\.(?:com|net|org|io|dev|app|co|me|in|uk|us|xyz|tech|site|online|blog|shop|page|link|gg|tv)\b(?:\/\S*)?$/i.test(text);
+      if (looksLikeLink) {
+        const url = /^https?:\/\//i.test(text) ? text : 'https://' + text.replace(/^www\./i, 'www.');
+        const social = qrDetectSocial(url);
+        if (social) {
+          return {
+            type: 'social', structured: false, icon: 'fa-at',
+            what: 'a social profile', value: social.user,
+            note: 'the profile link turned into a shortcut code',
+            fields: { qrf_soc_plat: social.plat, qrf_soc_user: social.user }
+          };
+        }
+        return {
+          type: 'url', structured: false, icon: 'fa-link',
+          what: 'a web link', value: url,
+          note: 'the address filled in',
+          fields: { qrf_url: url }
+        };
+      }
+
+      // ── plain words ──
+      return {
+        type: 'text', structured: false, icon: 'fa-font',
+        what: 'plain text', value: text.length > 40 ? text.slice(0, 40) + '…' : text,
+        note: 'kept exactly as it is',
+        fields: { qrf_text: text }
+      };
+    }
+
+    // Fill the studio in for whatever was recognised.
+    function qrApplyDetected(det) {
+      if (!det || !det.type) return false;
+      qrPasteApplying = true;
+      try { setQRStudioType(det.type); } catch (e) {}
+      qrPasteApplying = false;
+      Object.keys(det.fields || {}).forEach(id => {
+        const el = document.getElementById(id);
+        if (el) { try { el.value = det.fields[id]; } catch (e) {} }
+      });
+      try { generateQRStudio(); } catch (e) {}
+
+      const box = document.getElementById('qrSmartPaste');
+      if (box) box.classList.add('detected');
+      const status = document.getElementById('qrPasteStatus');
+      if (status) {
+        status.className = 'qr-smart-paste-status show';
+        status.innerHTML = '<i class="fa-solid ' + det.icon + '" aria-hidden="true"></i>' +
+          '<span><strong>' + escapeHtml(det.what) + '</strong>' +
+          (det.value ? ' (' + escapeHtml(String(det.value)) + ')' : '') +
+          ' — ' + escapeHtml(det.note) + '.</span>' +
+          '<button class="qr-paste-clear" type="button" onclick="qrPasteClear()">Clear</button>';
+      }
+      showNotify('Worked it out: ' + det.what, det.icon);
+      haptic([40]);
+      return true;
+    }
+
+    // Say what was recognised before anything is changed.
+    function qrPasteDetect(text, apply) {
+      const det = qrDetectPayload(text);
+      const status = document.getElementById('qrPasteStatus');
+      if (!det) {
+        if (status) {
+          status.className = 'qr-smart-paste-status show';
+          status.innerHTML = '<i class="fa-solid fa-circle-info" aria-hidden="true"></i><span>Nothing recognised — it will still work as plain text.</span>';
+        }
+        return null;
+      }
+      if (apply) { qrApplyDetected(det); return det; }
+      if (status) {
+        status.className = 'qr-smart-paste-status show';
+        status.innerHTML = '<i class="fa-solid ' + det.icon + '" aria-hidden="true"></i>' +
+          '<span>Looks like <strong>' + escapeHtml(det.what) + '</strong> — press Enter to use it.</span>';
+      }
+      return det;
+    }
+
+    function qrPasteHint(msg) {
+      const status = document.getElementById('qrPasteStatus');
+      if (!status) return;
+      status.className = 'qr-smart-paste-status show';
+      status.innerHTML = '<i class="fa-solid fa-circle-info" aria-hidden="true"></i><span>' + escapeHtml(msg) + '</span>';
+    }
+
+    function qrPasteClear() {
+      const input = document.getElementById('qrPasteInput');
+      if (input) input.value = '';
+      const box = document.getElementById('qrSmartPaste');
+      if (box) box.classList.remove('detected');
+      const status = document.getElementById('qrPasteStatus');
+      if (status) { status.className = 'qr-smart-paste-status'; status.innerHTML = ''; }
+    }
+
+    // The button on the box: ask the browser for the clipboard.
+    function qrPasteFromClipboard() {
+      const input = document.getElementById('qrPasteInput');
+      if (navigator.clipboard && navigator.clipboard.readText && window.isSecureContext) {
+        navigator.clipboard.readText().then(text => {
+          if (!text || !text.trim()) { qrPasteHint('There is nothing on the clipboard to paste.'); return; }
+          if (input) {
+            input.value = text;
+            try {
+              input.style.height = 'auto';
+              input.style.height = Math.min(92, Math.max(26, input.scrollHeight)) + 'px';
+            } catch (err) {}
+          }
+          qrPasteDetect(text, true);
+        }).catch(() => {
+          qrPasteHint('Your browser will not hand over the clipboard — press Ctrl+V (⌘V) in the box instead.');
+          if (input) input.focus();
+        });
+      } else {
+        qrPasteHint('Press Ctrl+V (⌘V) in the box to paste.');
+        if (input) input.focus();
+      }
+    }
+
+    // ── the wiring ─────────────────────────────────────────────────
+    (function wireQrSmartPaste() {
+      const input = document.getElementById('qrPasteInput');
+      const btn = document.getElementById('qrPasteBtn');
+      if (!input) return;
+      let timer = null;
+
+      input.addEventListener('paste', e => {
+        const text = (e.clipboardData && e.clipboardData.getData('text')) || '';
+        if (!text) return;
+        e.preventDefault();
+        input.value = text;
+        try {
+          input.style.height = 'auto';
+          input.style.height = Math.min(92, Math.max(26, input.scrollHeight)) + 'px';
+        } catch (err) {}
+        qrPasteDetect(text, true);
+      });
+
+      const grow = () => {
+        try {
+          input.style.height = 'auto';
+          input.style.height = Math.min(92, Math.max(26, input.scrollHeight)) + 'px';
+        } catch (e) {}
+      };
+
+      input.addEventListener('input', () => {
+        grow();
+        clearTimeout(timer);
+        timer = setTimeout(() => {
+          const v = input.value.trim();
+          if (!v) { qrPasteClear(); return; }
+          qrPasteDetect(v, false);
+        }, 420);
+      });
+
+      // Enter uses it; Shift+Enter is a line break, for the long ones.
+      input.addEventListener('keydown', e => {
+        if (e.key === 'Enter' && !e.shiftKey) {
+          e.preventDefault();
+          const v = input.value.trim();
+          if (v) qrPasteDetect(v, true);
+        }
+      });
+
+      if (btn) btn.addEventListener('click', () => qrPasteFromClipboard());
+
+      // Pasting a whole Wi-Fi code straight into the form also works.
+      const fields = document.getElementById('qrStudioFields');
+      if (fields) {
+        fields.addEventListener('paste', e => {
+          const text = (e.clipboardData && e.clipboardData.getData('text')) || '';
+          if (!text) return;
+          const det = qrDetectPayload(text);
+          if (!det || !det.structured) return;
+          e.preventDefault();
+          qrApplyDetected(det);
+        });
+      }
+    })();
+
     function buildQRStudioPayload() {
       if (activeQRStudioType === 'url') {
         const val = ($('#qrf_url') && $('#qrf_url').value.trim()) || '';
@@ -24721,24 +26377,42 @@ async function ensureQRCodeLib() {
 
     
 
-    async function generateQRStudio() {
+    async function generateQRStudio(opts) {
+      // A quiet run is the warm-up the page does before anyone has opened
+      // the studio. It must not record history and must not put a toast
+      // over a panel nobody is looking at.
+      const quiet = !!(opts && opts.quiet);
       try {
         const built = buildQRStudioPayload();
         currentQRPayload = built.payload;
         const dataUrl = await renderLocalQR(built.payload, currentQRColor, {});
+        // Only the newest run may touch the card, or a slow run would
+        // land an old code on top of a new one.
+        const run = ++qrStudioRun;
         const img = $('#qrImage');
-        if (img) {
-          img.src = dataUrl;
+        if (img && run === qrStudioRun) {
           img.dataset.qrText = built.payload;
           img.dataset.qrFilename = (QR_STUDIO_META[activeQRStudioType] ? QR_STUDIO_META[activeQRStudioType].filename : 'qr-code.png');
+          // The card never jumps. It dips, the new code arrives, and it
+          // comes back — so the eye follows one image into the next.
+          if (img.getAttribute('src') === dataUrl) {
+            img.classList.remove('qr-dip');
+          } else {
+            img.classList.add('qr-dip');
+            await new Promise(resolve => setTimeout(resolve, 130));
+            if (run !== qrStudioRun) return;
+            img.src = dataUrl;
+            const lift = () => img.classList.remove('qr-dip');
+            if (img.complete) requestAnimationFrame(lift);
+            else img.addEventListener('load', lift, { once: true });
+          }
         }
         const bText = $('#qrBadgeText');
-        const bIcon = $('#qrBadgeIcon');
         if (bText) {
           bText.textContent = built.label;
           bText.title = built.payload || built.label || '';
         }
-        if (bIcon) bIcon.className = 'fa-solid ' + (built.icon || 'fa-qrcode');
+        setQRTypeChip(activeQRStudioType);
 
         // what the code actually is: version, size, redundancy, pixels
         try {
@@ -24758,21 +26432,124 @@ async function ensureQRCodeLib() {
 
         updateQRContrastGuard();
 
-        // Send-to row — the encoded payload can become a clip, a note or a mission.
+        // One line under the code: add the payload to the clipboard, or
+        // send it on to a clip, a note or a mission.
         const sendHost = document.getElementById('qrSendRow');
         if (sendHost) {
-          sendHost.innerHTML = jxSendRow(
-            { text: built.payload, label: built.label || 'QR payload', source: 'qr' },
-            ['clipboard', 'notes', 'mission']
-          );
+          sendHost.innerHTML =
+            '<div class="qr-payload-row">' +
+              '<button class="qr-payload-add ripple-btn" type="button" onclick="addQRPayloadToClipboard()" id="qrPayloadAddBtn"><i class="fa-solid fa-clipboard"></i><span>Add to clipboard</span></button>' +
+              jxSendRow(
+                { text: built.payload, label: built.label || 'QR payload', source: 'qr' },
+                ['clipboard', 'notes', 'mission']
+              ) +
+            '</div>';
         }
 
-        scheduleQRHistory();
-        scheduleQRVerify(dataUrl, built.payload);
+        if (!quiet) {
+          scheduleQRHistory();
+          scheduleQRVerify(dataUrl, built.payload);
+        }
       } catch (err) {
         console.warn('QR generation failed:', err);
+        if (quiet) return;
+        // A missing engine and an oversized payload are different problems.
+        const noEngine = !!(err && err.qrEngineMissing);
         const badge = document.getElementById('qrVerifyBadge');
-        if (badge) { badge.className = 'qr-verify-badge bad'; badge.innerHTML = '<i class="fa-solid fa-circle-xmark"></i> Could not build that code'; }
+        if (badge) {
+          badge.className = 'qr-verify-badge bad';
+          badge.innerHTML = noEngine
+            ? '<i class="fa-solid fa-circle-xmark"></i> Could not load the QR engine — check your connection'
+            : '<i class="fa-solid fa-circle-xmark"></i> Could not build it — shorten the text and try again';
+        }
+        showNotify(noEngine
+          ? 'Could not download the QR engine. Check your connection and try again.'
+          : 'Could not build that code. Make the text shorter, or switch to Text and try again.',
+          'fa-solid fa-triangle-exclamation');
+      }
+    }
+
+    /* Copy the encoded payload from the inspector. */
+    function copyQRPayloadText() {
+      const payload = currentQRPayload;
+      if (!payload) {
+        showNotify('No payload to copy yet', 'fa-solid fa-qrcode');
+        return false;
+      }
+      globalCopyText(payload, true);
+      jxFlashCopyBtn('.qr-payload-copy');
+      haptic([45]);
+      showNotify('Encoded payload copied', 'fa-solid fa-copy');
+      return true;
+    }
+
+    /* A copy button that says it did it, for a moment. It takes an id
+       or a selector, so one copy can light up both of its buttons. */
+    function jxFlashCopyBtn(target) {
+      let nodes = [];
+      if (typeof target === 'string') {
+        nodes = (target.charAt(0) === '.' || target.charAt(0) === '#')
+          ? Array.from(document.querySelectorAll(target))
+          : Array.from(document.querySelectorAll('[id="' + target + '"]'));
+      } else if (target) {
+        nodes = [target];
+      }
+      nodes.forEach(btn => {
+        const icon = btn.querySelector('i');
+        btn.classList.add('done');
+        if (icon) icon.className = 'fa-solid fa-circle-check';
+        clearTimeout(btn._jxCopyTimer);
+        btn._jxCopyTimer = setTimeout(() => {
+          btn.classList.remove('done');
+          const i2 = btn.querySelector('i');
+          if (i2) i2.className = 'fa-solid fa-copy';
+        }, 1600);
+      });
+    }
+
+    /* Put the encoded payload on the clipboard — the plainest thing a
+       code is for. The button says so for a moment afterwards. */
+    function addQRPayloadToClipboard() {
+      const payload = currentQRPayload;
+      if (!payload) {
+        showNotify('No payload to copy yet', 'fa-solid fa-qrcode');
+        return false;
+      }
+      globalCopyText(payload, true);
+      const btn = document.getElementById('qrPayloadAddBtn');
+      if (btn) {
+        btn.classList.add('done');
+        const label = btn.querySelector('span');
+        const icon = btn.querySelector('i');
+        if (label) label.textContent = 'Added';
+        if (icon) icon.className = 'fa-solid fa-circle-check';
+        clearTimeout(qrPayloadAddTimer);
+        qrPayloadAddTimer = setTimeout(() => {
+          btn.classList.remove('done');
+          const l2 = btn.querySelector('span');
+          const i2 = btn.querySelector('i');
+          if (l2) l2.textContent = 'Add to clipboard';
+          if (i2) i2.className = 'fa-solid fa-clipboard';
+        }, 1800);
+      }
+      haptic([50]);
+      playSynthesizedSound('success-chord');
+      showNotify('Payload added to the clipboard', 'fa-solid fa-clipboard');
+      return true;
+    }
+
+    /* Set the verification badge. A good result does not just appear —
+       it ticks in, so the eye catches that it passed. */
+    function qrSetBadge(state, icon, text) {
+      const badge = document.getElementById('qrVerifyBadge');
+      if (!badge) return;
+      badge.className = 'qr-verify-badge' + (state ? ' ' + state : '');
+      badge.innerHTML = '<i class="fa-solid ' + icon + (state === 'ok' ? ' qr-tick' : '') + '" aria-hidden="true"></i> ' + text;
+      if (state === 'ok') {
+        badge.classList.remove('tick');
+        // let the browser see the class change so the animation restarts
+        void badge.offsetWidth;
+        badge.classList.add('tick');
       }
     }
 
@@ -24783,8 +26560,7 @@ async function ensureQRCodeLib() {
     }
 
     async function verifyQRCode(dataUrl, payload) {
-      const badge = document.getElementById('qrVerifyBadge');
-      if (badge) { badge.className = 'qr-verify-badge'; badge.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> Checking\u2026'; }
+      qrSetBadge('', 'fa-circle-notch fa-spin', 'Checking\u2026');
       try {
         await ensureJsQR();
         if (!window.jsQR) throw new Error('no decoder');
@@ -24801,31 +26577,25 @@ async function ensureQRCodeLib() {
         const res = jsQR(data.data, data.width, data.height, { inversionAttempts: 'attemptBoth' });
         if (!res || !res.data) {
           // the first reader is strict about styled modules \u2014 the second one is not
-          if (badge) { badge.className = 'qr-verify-badge'; badge.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> Checking again\u2026'; }
+          qrSetBadge('', 'fa-circle-notch fa-spin', 'Checking again\u2026');
           const second = await decodeWithZXing(canvas);
           if (second && second.text) {
             const okSecond = String(second.text) === String(payload);
-            if (badge) {
-              badge.className = 'qr-verify-badge ' + (okSecond ? 'ok' : 'warn');
-              badge.innerHTML = okSecond
-                ? '<i class="fa-solid fa-circle-check"></i> Verified \u2014 it reads back'
-                : '<i class="fa-solid fa-triangle-exclamation"></i> Reads back differently';
-            }
+            qrSetBadge(okSecond ? 'ok' : 'warn',
+              okSecond ? 'fa-circle-check' : 'fa-triangle-exclamation',
+              okSecond ? 'Verified \u2014 it reads back' : 'Reads back differently');
             return okSecond;
           }
-          if (badge) { badge.className = 'qr-verify-badge bad'; badge.innerHTML = '<i class="fa-solid fa-circle-xmark"></i> Did not read back'; }
+          qrSetBadge('bad', 'fa-circle-xmark', 'Did not read back');
           return false;
         }
         const same = String(res.data) === String(payload);
-        if (badge) {
-          badge.className = 'qr-verify-badge ' + (same ? 'ok' : 'warn');
-          badge.innerHTML = same
-            ? '<i class="fa-solid fa-circle-check"></i> Verified \u2014 it reads back'
-            : '<i class="fa-solid fa-triangle-exclamation"></i> Reads back differently';
-        }
+        qrSetBadge(same ? 'ok' : 'warn',
+          same ? 'fa-circle-check' : 'fa-triangle-exclamation',
+          same ? 'Verified \u2014 it reads back' : 'Reads back differently');
         return same;
       } catch (e) {
-        if (badge) { badge.className = 'qr-verify-badge'; badge.innerHTML = '<i class="fa-solid fa-circle-info"></i> Not checked'; }
+        qrSetBadge('', 'fa-circle-info', 'Not checked');
         return false;
       }
     }
@@ -24854,6 +26624,11 @@ async function ensureQRCodeLib() {
     /* A vector version, for printing and for anything that has to stay sharp. */
     async function renderLocalQRSvg(text, fgColor, opts) {
       await ensureQRCodeLib();
+      if (!window.qrcode) {
+        const e = new Error('The QR engine did not load');
+        e.qrEngineMissing = true;
+        throw e;
+      }
       const o = Object.assign({}, opts || {});
       if (fgColor) o.fg = fgColor;
       if (o.style == null) o.style = qrModuleStyle;
@@ -24923,6 +26698,34 @@ async function ensureQRCodeLib() {
       }
       parts.push('</svg>');
       return parts.join('');
+    }
+
+    /* The raster twin of renderLocalQRSvg. It lives here, in the same block
+       as the studio that calls it, so the boot-time render can never race
+       a definition that has not been evaluated yet. */
+    async function renderLocalQR(text, fgColor, opts) {
+      await ensureQRCodeLib();
+      if (!window.qrcode) {
+        const e = new Error('The QR engine did not load');
+        e.qrEngineMissing = true;
+        throw e;
+      }
+      const o = Object.assign({}, opts || {});
+      if (fgColor) o.fg = fgColor;
+      if (o.style == null) o.style = qrModuleStyle;
+      if (o.quiet == null) o.quiet = qrQuietZone;
+      if (o.size == null) o.size = qrExportSize;
+      if (o.bg == null) o.bg = currentQRBackground;
+      if (o.logo == null) o.logo = activeQRLogo;
+      const matrix = qrBuildMatrix(text);
+      const geo = qrGeometry(matrix, o);
+      const canvas = document.createElement('canvas');
+      canvas.width = geo.size;
+      canvas.height = geo.size;
+      const ctx = canvas.getContext('2d');
+      qrPaintModules(ctx, matrix, geo, o);
+      await qrDrawLogo(ctx, geo, o);
+      return canvas.toDataURL('image/png');
     }
 
     /* Print the code on a card — one page, one code, one line of type. */
@@ -25056,7 +26859,10 @@ async function ensureQRCodeLib() {
     syncQRDesignControls();
     renderQRStudioFields();
     renderQRHistory();
-    generateQRStudio();
+    // The warm-up runs quietly: nothing is recorded and nothing is said,
+    // because the studio is still closed and the visitor has not asked
+    // for a code yet.
+    generateQRStudio({ quiet: true });
     setQRDesignTab(currentQRDesignTab());
 
     // the colour picker must not be left floating when the sheet closes
@@ -25136,15 +26942,28 @@ async function ensureQRCodeLib() {
       if (!hist.length) return showNotify('Nothing to export yet', 'fa-solid fa-clock-rotate-left');
       const stamp = new Date().toISOString().slice(0, 10);
       if (format === 'json') {
-        downloadTextFile('scan-history-' + stamp + '.json', JSON.stringify(hist, null, 2), 'application/json');
+        openExportPreview({
+          filename: 'scan-history-' + stamp + '.json',
+          mime: 'application/json;charset=utf-8',
+          content: JSON.stringify(hist, null, 2),
+          icon: 'fa-qrcode',
+          label: 'Download history',
+          counts: [{ label: 'Scans', count: (hist || []).length }]
+        });
       } else {
         const rows = [['time', 'type', 'label', 'text']].concat(hist.map(h => [
           h.time || '', h.type || '', h.label || '', String(h.text || '').replace(/\r?\n/g, ' ')
         ]));
         const csv = rows.map(r => r.map(c => '"' + String(c).replace(/"/g, '""') + '"').join(',')).join('\n');
-        downloadTextFile('scan-history-' + stamp + '.csv', csv, 'text/csv;charset=utf-8');
+        openExportPreview({
+          filename: 'scan-history-' + stamp + '.csv',
+          mime: 'text/csv;charset=utf-8',
+          content: csv,
+          icon: 'fa-qrcode',
+          label: 'Download history',
+          counts: [{ label: 'Scans', count: (hist || []).length }]
+        });
       }
-      showNotify('Scan history exported', 'fa-solid fa-file-export');
       haptic([40]); playSynthesizedSound('tap');
     }
 
@@ -25440,93 +27259,235 @@ async function ensureQRCodeLib() {
        URL → open / copy / shorten · mailto: → compose · tel: → dial
        geo: → maps · VEVENT → mission + .ics · upi:// → pay
     ═══════════════════════════════════════════════════════════ */
+    /* ── v7.29 · THE TYPE CHIP ─────────────────────────────────────
+       The short name and the colour of each kind of code, so the
+       preview can say what it is at a glance.                       */
+    const QR_TYPE_CHIPS = {
+      url:    { word: 'URL',     icon: 'fa-link' },
+      text:   { word: 'Text',    icon: 'fa-font' },
+      wifi:   { word: 'WiFi',    icon: 'fa-wifi' },
+      vcard:  { word: 'Contact', icon: 'fa-address-card' },
+      upi:    { word: 'UPI',     icon: 'fa-indian-rupee-sign' },
+      email:  { word: 'Email',   icon: 'fa-envelope' },
+      sms:    { word: 'SMS',     icon: 'fa-comment-sms' },
+      event:  { word: 'Event',   icon: 'fa-calendar-days' },
+      social: { word: 'Social',  icon: 'fa-at' }
+    };
+
+    // Fill the chip in the preview with the kind of code being made.
+    function setQRTypeChip(typeKey) {
+      const chip = document.getElementById('qrTypeChip');
+      const word = document.getElementById('qrTypeChipText');
+      const icon = document.getElementById('qrBadgeIcon');
+      const key = QR_TYPE_CHIPS[typeKey] ? typeKey : 'text';
+      const meta = QR_TYPE_CHIPS[key];
+      if (chip) {
+        chip.className = 'qr-kind-tag ' + key;
+        chip.title = (QR_STUDIO_META[key] && QR_STUDIO_META[key].label) || meta.word;
+      }
+      if (word) word.textContent = meta.word;
+      if (icon) icon.className = 'fa-solid ' + meta.icon;
+    }
+
+    /* ── v7.27 · THE SCANNER ACTS ─────────────────────────────────
+       One row of verbs, and the verbs change with the payload. A
+       link can be opened, copied or read first. A card can be saved,
+       called or copied. A network can be joined, saved or copied.
+       Everything happens on this device.                          */
+    function scannerVerbBtn(label, icon, call, primary) {
+      return '<button class="mission-act-btn ripple-btn' + (primary ? ' primary' : '') + '" type="button" onclick="' + call + '"><i class="fa-solid ' + icon + '" aria-hidden="true"></i> ' + label + '</button>';
+    }
+    function scannerVerbLink(label, icon, href, primary) {
+      return '<a href="' + escapeHtml(href) + '"' + (primary ? ' target="_blank" rel="noopener noreferrer"' : '') + ' class="mission-act-btn ripple-btn' + (primary ? ' primary' : '') + '" style="text-decoration:none;"><i class="fa-solid ' + icon + '" aria-hidden="true"></i> ' + label + '</a>';
+    }
+
+    // Pull the pieces out of a contact card.
+    function scannerVCardFields(raw) {
+      const out = { name: '', phone: '', email: '', org: '' };
+      String(raw || '').split(/\r?\n/).forEach(line => {
+        const m = /^([A-Za-z-]+)(?:;[^:]*)?:(.*)$/.exec(line.trim());
+        if (!m) return;
+        const key = m[1].toUpperCase();
+        const val = m[2].trim();
+        if (key === 'FN' && !out.name) out.name = val;
+        if (key === 'N' && !out.name) out.name = val.split(';').filter(Boolean).reverse().join(' ');
+        if (key === 'TEL' && !out.phone) out.phone = val;
+        if (key === 'EMAIL' && !out.email) out.email = val;
+        if (key === 'ORG' && !out.org) out.org = val;
+      });
+      return out;
+    }
+
     function scannerTypeActions(text) {
       const raw = String(text || '').trim();
       if (!raw) return '';
       const enc = jxEncText(raw);
       const out = [];
-      const copyBtn = '<button class="mission-act-btn ripple-btn" type="button" onclick="globalCopyText(decodeURIComponent(\'' + enc + '\'), true)"><i class="fa-solid fa-copy"></i> Copy</button>';
+      const copyCall = 'copyScanResult(decodeURIComponent(\'' + enc + '\'), this)';
+      const copyBtn = scannerVerbBtn('Copy', 'fa-copy', copyCall, false);
 
       if (/^https?:\/\//i.test(raw)) {
-        out.push('<a href="' + escapeHtml(raw) + '" target="_blank" rel="noopener noreferrer" class="mission-act-btn primary ripple-btn" style="text-decoration:none;"><i class="fa-solid fa-arrow-up-right-from-square"></i> Open URL</a>');
-        out.push('<button class="mission-act-btn ripple-btn" type="button" onclick="globalCopyText(decodeURIComponent(\'' + enc + '\'), true)"><i class="fa-solid fa-copy"></i> Copy URL</button>');
-        out.push('<button class="mission-act-btn ripple-btn" type="button" onclick="shortenScannedUrl(decodeURIComponent(\'' + enc + '\'))"><i class="fa-solid fa-link"></i> Shorten</button>');
+        out.push(scannerVerbLink('Open', 'fa-arrow-up-right-from-square', raw, true));
+        out.push(copyBtn);
+        out.push(scannerVerbBtn('Safe preview', 'fa-shield-halved', 'openSafePreview(decodeURIComponent(\'' + enc + '\'))', false));
       } else if (/^mailto:/i.test(raw)) {
-        out.push('<a href="' + escapeHtml(raw) + '" class="mission-act-btn primary ripple-btn" style="text-decoration:none;"><i class="fa-solid fa-envelope"></i> Compose</a>');
+        out.push(scannerVerbLink('Email', 'fa-envelope', raw, true));
         out.push(copyBtn);
       } else if (/^tel:/i.test(raw)) {
-        out.push('<a href="' + escapeHtml(raw) + '" class="mission-act-btn primary ripple-btn" style="text-decoration:none;"><i class="fa-solid fa-phone"></i> Dial</a>');
+        out.push(scannerVerbLink('Call', 'fa-phone', raw, true));
         out.push(copyBtn);
       } else if (/^geo:/i.test(raw)) {
         const q = raw.replace(/^geo:/i, '');
-        out.push('<a href="' + escapeHtml(raw) + '" class="mission-act-btn primary ripple-btn" style="text-decoration:none;"><i class="fa-solid fa-location-dot"></i> Open in Maps</a>');
-        out.push('<a href="https://www.google.com/maps/search/?api=1&amp;query=' + encodeURIComponent(q) + '" target="_blank" rel="noopener noreferrer" class="mission-act-btn ripple-btn" style="text-decoration:none;"><i class="fa-solid fa-map"></i> Google Maps</a>');
+        out.push(scannerVerbLink('Maps', 'fa-location-dot', raw, true));
+        out.push(scannerVerbLink('Google Maps', 'fa-map', 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(q), false));
         out.push(copyBtn);
       } else if (/BEGIN:VEVENT/i.test(raw)) {
-        out.push('<button class="mission-act-btn primary ripple-btn" type="button" onclick="addScannedEventToMission(decodeURIComponent(\'' + enc + '\'))"><i class="fa-solid fa-list-check"></i> Add to Mission</button>');
-        out.push('<button class="mission-act-btn ripple-btn" type="button" onclick="downloadScannedEvent(decodeURIComponent(\'' + enc + '\'))"><i class="fa-solid fa-calendar-plus"></i> Save .ics</button>');
+        out.push(scannerVerbBtn('Add to Mission', 'fa-list-check', 'addScannedEventToMission(decodeURIComponent(\'' + enc + '\'))', true));
+        out.push(scannerVerbBtn('Save .ics', 'fa-calendar-plus', 'downloadScannedEvent(decodeURIComponent(\'' + enc + '\'))', false));
         out.push(copyBtn);
       } else if (/^upi:\/\//i.test(raw)) {
-        out.push('<a href="' + escapeHtml(raw) + '" class="mission-act-btn primary ripple-btn" style="text-decoration:none;"><i class="fa-solid fa-indian-rupee-sign"></i> Pay Now</a>');
+        out.push(scannerVerbLink('Pay', 'fa-indian-rupee-sign', raw, true));
         out.push(copyBtn);
       } else if (/^WIFI:/i.test(raw)) {
-        out.push('<button class="mission-act-btn primary ripple-btn" type="button" onclick="globalCopyText(decodeURIComponent(\'' + enc + '\'), true)"><i class="fa-solid fa-copy"></i> Copy WiFi Key</button>');
-        out.push('<button class="mission-act-btn ripple-btn" type="button" onclick="openWifiJoinSheetFromText(decodeURIComponent(\'' + enc + '\'))"><i class="fa-solid fa-print"></i> Join Sheet</button>');
+        out.push(scannerVerbBtn('Join', 'fa-wifi', 'joinScannedWifi(decodeURIComponent(\'' + enc + '\'))', true));
+        out.push(scannerVerbBtn('Save network', 'fa-shield-halved', 'saveScannedWifiToVault(decodeURIComponent(\'' + enc + '\'))', false));
+        out.push(copyBtn);
       } else if (/BEGIN:VCARD/i.test(raw)) {
-        out.push('<button class="mission-act-btn primary ripple-btn" type="button" onclick="downloadScannedContact(decodeURIComponent(\'' + enc + '\'))"><i class="fa-solid fa-address-book"></i> Save contact</button>');
-        out.push('<button class="mission-act-btn ripple-btn" type="button" onclick="globalCopyText(decodeURIComponent(\'' + enc + '\'), true)"><i class="fa-solid fa-copy"></i> Copy card</button>');
+        const card = scannerVCardFields(raw);
+        out.push(scannerVerbBtn('Save contact', 'fa-address-book', 'downloadScannedContact(decodeURIComponent(\'' + enc + '\'))', true));
+        if (card.phone) out.push(scannerVerbLink('Call', 'fa-phone', 'tel:' + String(card.phone).replace(/[^\d+]/g, ''), false));
+        out.push(copyBtn);
       } else if (/^sms:/i.test(raw)) {
-        out.push('<a href="' + escapeHtml(raw) + '" class="mission-act-btn primary ripple-btn" style="text-decoration:none;"><i class="fa-solid fa-comment-sms"></i> Open SMS</a>');
+        const rest = raw.slice(4);
+        const q = rest.indexOf('?');
+        const number = q >= 0 ? rest.slice(0, q) : rest;
+        out.push(scannerVerbLink('Send', 'fa-comment-sms', raw, true));
+        out.push(scannerVerbLink('Edit', 'fa-pen', 'sms:' + number, false));
         out.push(copyBtn);
       } else {
-        out.push('<button class="mission-act-btn primary ripple-btn" type="button" onclick="globalCopyText(decodeURIComponent(\'' + enc + '\'), true)"><i class="fa-solid fa-copy"></i> Copy</button>');
+        out.push(scannerVerbBtn('Copy', 'fa-copy', copyCall, true));
       }
       return out.join('');
     }
 
-    // Shorten a scanned link. This is the only action in the toolkit that
-    // talks to the network, so it fails quietly when offline.
-    async function shortenScannedUrl(url) {
-      const target = String(url || '').trim();
-      if (!/^https?:\/\//i.test(target)) return showNotify('Only web links can be shortened', 'fa-solid fa-triangle-exclamation');
-      showNotify('Shortening link…', 'fa-solid fa-link');
-      const attempts = [
-        // clck.ru answers with CORS headers, so it works from a static page.
-        async () => {
-          const res = await fetch('https://clck.ru/--?url=' + encodeURIComponent(target));
-          if (!res.ok) throw new Error('clck failed');
-          return String(await res.text() || '').trim();
-        },
-        async () => {
-          const res = await fetch('https://is.gd/create.php?format=simple&url=' + encodeURIComponent(target));
-          if (!res.ok) throw new Error('is.gd failed');
-          return String(await res.text() || '').trim();
-        },
-        async () => {
-          const res = await fetch('https://cleanuri.com/api/v1/shorten', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ url: target })
-          });
-          if (!res.ok) throw new Error('cleanuri failed');
-          const json = await res.json();
-          return String(json.short_url || '').trim();
-        }
-      ];
-      for (const attempt of attempts) {
-        try {
-          const short = await attempt();
-          if (/^https?:\/\//i.test(short)) {
-            globalCopyText(short, true);
-            showNotify('Short link copied: ' + short, 'fa-solid fa-link');
-            return true;
-          }
-        } catch (e) { /* try the next service */ }
+    /* Copy a scanned result. The button says it did it, so you know
+       the copy landed without having to look at the clipboard. */
+    function copyScanResult(text, btn) {
+      const value = String(text == null ? '' : text);
+      if (!value.trim()) {
+        showNotify('Nothing to copy yet', 'fa-solid fa-qrcode');
+        return false;
       }
-      showNotify('Could not shorten right now — the full link was kept', 'fa-solid fa-triangle-exclamation');
-      return false;
+      globalCopyText(value, true);
+      if (btn) {
+        const icon = btn.querySelector('i');
+        btn.classList.add('done');
+        if (icon) icon.className = 'fa-solid fa-circle-check';
+        clearTimeout(btn._jxCopyTimer);
+        btn._jxCopyTimer = setTimeout(() => {
+          btn.classList.remove('done');
+          const i2 = btn.querySelector('i');
+          if (i2) i2.className = 'fa-solid fa-copy';
+        }, 1600);
+      }
+      haptic([45]);
+      showNotify('Result copied', 'fa-solid fa-copy');
+      return true;
     }
 
+    /* Join a network: put the password on the clipboard and say which
+       network it belongs to, so it can be pasted into the phone. */
+    function joinScannedWifi(text) {
+      const parsed = parseWifiQRCode(text);
+      if (!parsed || !parsed.ssid) return showNotify('That is not a Wi-Fi network', 'fa-solid fa-triangle-exclamation');
+      if (parsed.pass) {
+        globalCopyText(parsed.pass, true);
+        showNotify(parsed.ssid + ' — password copied, paste it in', 'fa-solid fa-wifi');
+      } else {
+        showNotify(parsed.ssid + ' — open network, no password needed', 'fa-solid fa-wifi');
+      }
+      haptic([40]);
+    }
+
+    /* Keep the network itself, not just its password. */
+    function saveScannedWifiToVault(text) {
+      const parsed = parseWifiQRCode(text);
+      if (!parsed || !parsed.ssid) return showNotify('That is not a Wi-Fi network', 'fa-solid fa-triangle-exclamation');
+      try {
+        savedPasswords.unshift({
+          id: Date.now(),
+          pass: parsed.pass || '',
+          visible: false,
+          kind: 'wifi',
+          label: parsed.ssid,
+          time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+        });
+        safeStoreSet('jsPasswords', savedPasswords.slice(0, 25));
+        if (typeof renderPasswords === 'function') renderPasswords();
+        showNotify(parsed.ssid + ' saved to the vault', 'fa-solid fa-shield-halved');
+        haptic([50]);
+      } catch (e) {
+        showNotify('Could not save the network', 'fa-solid fa-triangle-exclamation');
+      }
+    }
+
+    /* ── the link preview ──────────────────────────────────────────
+       Nothing is fetched. The link is only read, so you can see where
+       it goes before it goes anywhere.                              */
+    function openSafePreview(rawUrl) {
+      const raw = String(rawUrl || '').trim();
+      if (!raw) return;
+      let u = null;
+      try { u = new URL(raw); } catch (e) { u = null; }
+      const body = $('#safePreviewBody');
+      if (!body) return;
+
+      if (!u) {
+        body.innerHTML = '<div class="preview-note warn"><i class="fa-solid fa-triangle-exclamation"></i><span>This is not a link the browser can read. It was copied as plain text.</span></div>';
+        openSheet('safePreviewSheet');
+        return;
+      }
+
+      const host = u.hostname || '';
+      const warnings = [];
+      if (u.protocol === 'http:') warnings.push('This link is not encrypted. Anything you type into it can be read on the way.');
+      if (/^\d{1,3}(\.\d{1,3}){3}$/.test(host)) warnings.push('The link points straight at a number, not a name. That can be a short link or a trap.');
+      if (/^xn--/i.test(host) || /\..*xn--/i.test(host)) warnings.push('The name uses punycode, which is how addresses that imitate other addresses are written.');
+      if (host.split('.').length > 4) warnings.push('The address has a lot of parts before the real name. Look at the last two.');
+      if (u.username || u.password) warnings.push('The link carries a username and password inside it. Do not open that by accident.');
+
+      const rows = [
+        ['Address', host + (u.port ? ':' + u.port : '')],
+        ['Path', u.pathname && u.pathname !== '/' ? u.pathname : '—'],
+        ['Query', u.search ? u.search.replace(/^\?/, '') : '—'],
+        ['Port', u.port ? u.port : (u.protocol === 'https:' ? '443 (default)' : '80 (default)')],
+        ['Scheme', u.protocol.replace(':', '')]
+      ];
+
+      body.innerHTML =
+        '<div class="preview-card">' +
+          '<div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">' +
+            '<span class="preview-badge ' + (warnings.length ? 'warn' : 'ok') + '"><i class="fa-solid ' + (warnings.length ? 'fa-triangle-exclamation' : 'fa-circle-check') + '"></i> ' + (warnings.length ? warnings.length + ' thing(s) to check' : 'Looks ordinary') + '</span>' +
+            '<span class="preview-badge">' + escapeHtml(u.protocol.replace(':', '')) + '</span>' +
+          '</div>' +
+          rows.map(r => '<div class="preview-row"><span class="preview-key">' + r[0] + '</span><span class="preview-val">' + escapeHtml(r[1]) + '</span></div>').join('') +
+        '</div>' +
+        (warnings.length
+          ? '<div class="preview-note warn" style="margin-top:10px;"><i class="fa-solid fa-triangle-exclamation"></i><span>' + warnings.map(escapeHtml).join('<br>') + '</span></div>'
+          : '<div class="preview-note good" style="margin-top:10px;"><i class="fa-solid fa-circle-check"></i><span>Nothing odd about the name of this link. It is still the page itself that decides what you see.</span></div>') +
+        '<div class="preview-note" style="margin-top:8px;"><i class="fa-solid fa-lock"></i><span>This preview only read the text of the link. The page was not opened and nothing was sent anywhere.</span></div>' +
+        '<div class="jx-card-actions" style="margin-top:14px;">' +
+          '<a href="' + escapeHtml(raw) + '" target="_blank" rel="noopener noreferrer" class="primary-btn ripple-btn" style="text-decoration:none;"><i class="fa-solid fa-arrow-up-right-from-square"></i> Open anyway</a>' +
+          '<button class="btn-secondary ripple-btn" type="button" onclick="globalCopyText(decodeURIComponent(\'' + jxEncText(raw) + '\'), true)"><i class="fa-solid fa-copy"></i> Copy</button>' +
+        '</div>';
+
+      const sub = $('#safePreviewSub');
+      if (sub) sub.textContent = 'Read on your device — nothing was sent';
+      openSheet('safePreviewSheet');
+    }
+
+    // Shorten a scanned link. This is the only action in the toolkit that
+    // talks to the network, so it fails quietly when offline.
     /* ── Calendar events (VCALENDAR / VEVENT) ───────────────── */
     function parseScannedEvent(text) {
       const raw = String(text || '');
@@ -25609,23 +27570,79 @@ async function ensureQRCodeLib() {
       return String(v == null ? '' : v).replace(/\\([\\;,:"])/g, '$1');
     }
 
-    async function openWifiJoinSheet(wifiData) {
-      const data = wifiData || scannedWifiData;
-      if (!data || !data.ssid) return showNotify('No Wi-Fi details to print', 'fa-solid fa-wifi');
+    /* ── v7.28 — the join sheet stands on its own ──────────────────
+       Before, it only worked if a Wi-Fi code had just been scanned,
+       and otherwise it said "No Wi-Fi details to print" and stopped.
+       Now the sheet holds the network, so you can type it in, or scan
+       one and have it filled for you. Either way it prints.        */
+    function wifiJoinFields() {
+      const ssid = document.getElementById('wifiJoinInputSsid');
+      const pass = document.getElementById('wifiJoinInputPass');
+      const type = document.getElementById('wifiJoinInputType');
+      return {
+        ssid: ssid ? ssid.value.trim() : '',
+        pass: pass ? pass.value : '',
+        type: type ? type.value.trim() : ''
+      };
+    }
+
+    function markWifiJoinDirty() {
+      const qrImg = document.getElementById('wifiJoinQr');
+      if (qrImg) qrImg.classList.add('stale');
+      const note = document.getElementById('wifiJoinNote');
+      if (note) note.textContent = 'The code below is out of date — press Update the code.';
+    }
+
+    function fillWifiJoinFields(data) {
+      const ssid = document.getElementById('wifiJoinInputSsid');
+      const pass = document.getElementById('wifiJoinInputPass');
+      const type = document.getElementById('wifiJoinInputType');
+      if (ssid) ssid.value = data && data.ssid ? unescapeWifiValue(data.ssid) : '';
+      if (pass) pass.value = data && data.pass ? unescapeWifiValue(data.pass) : '';
+      if (type) type.value = data && data.type ? String(data.type) : 'WPA';
+      const note = document.getElementById('wifiJoinNote');
+      if (note) note.textContent = '';
+      const qrImg = document.getElementById('wifiJoinQr');
+      if (qrImg) qrImg.classList.remove('stale');
+    }
+
+    // Build the code from what is in the sheet, not from what was scanned.
+    async function updateWifiJoinCode() {
+      const data = wifiJoinFields();
+      if (!data.ssid) {
+        showNotify('Type the network name first', 'fa-solid fa-wifi');
+        const ssid = document.getElementById('wifiJoinInputSsid');
+        if (ssid) ssid.focus();
+        return false;
+      }
       const qrImg = document.getElementById('wifiJoinQr');
       try {
         const url = await renderLocalQR(buildWifiPayload(data), '#000000', { style: 'square', quiet: 4, size: 720, bg: '#ffffff', logo: 'none' });
-        if (qrImg) qrImg.src = url;
-      } catch (e) { if (qrImg) qrImg.removeAttribute('src'); }
+        if (qrImg) { qrImg.src = url; qrImg.classList.remove('stale'); }
+      } catch (e) {
+        if (qrImg) qrImg.removeAttribute('src');
+        showNotify('Could not build that code — try a shorter network name', 'fa-solid fa-triangle-exclamation');
+        return false;
+      }
       const ssidEl = document.getElementById('wifiJoinSsid');
       const passEl = document.getElementById('wifiJoinPass');
       const typeEl = document.getElementById('wifiJoinType');
-      if (ssidEl) ssidEl.textContent = unescapeWifiValue(data.ssid);
-      if (passEl) passEl.textContent = unescapeWifiValue(data.pass) || 'None (open network)';
-      if (typeEl) typeEl.textContent = String(data.type || 'WPA/WPA2');
-      if (typeof openSheet === 'function') openSheet('wifiJoinSheet');
+      if (ssidEl) ssidEl.textContent = data.ssid;
+      if (passEl) passEl.textContent = data.pass || 'None (open network)';
+      if (typeEl) typeEl.textContent = data.type || 'WPA/WPA2';
+      const note = document.getElementById('wifiJoinNote');
+      if (note) note.textContent = '';
       haptic([40]);
       return true;
+    }
+
+    async function openWifiJoinSheet(wifiData) {
+      const data = wifiData || scannedWifiData;
+      fillWifiJoinFields(data || null);
+      const ok = await updateWifiJoinCode();
+      if (typeof openSheet === 'function') openSheet('wifiJoinSheet');
+      if (ok) haptic([40]);
+      return ok;
     }
 
     function openWifiJoinSheetFromText(text) {
@@ -25727,10 +27744,16 @@ async function ensureQRCodeLib() {
     }
 
     function copyWifiJoinPayload() {
-      const data = scannedWifiData;
-      if (!data) return showNotify('No Wi-Fi details loaded', 'fa-solid fa-wifi');
+      const data = wifiJoinFields();
+      if (!data.ssid) {
+        showNotify('Type the network name before copying', 'fa-solid fa-wifi');
+        const ssid = document.getElementById('wifiJoinInputSsid');
+        if (ssid) ssid.focus();
+        return false;
+      }
       globalCopyText(buildWifiPayload(data), true);
       showNotify('Wi-Fi payload copied', 'fa-solid fa-copy');
+      return true;
     }
 
     function downloadWifiJoinQr() {
@@ -25746,8 +27769,13 @@ async function ensureQRCodeLib() {
 
     // Print the join sheet through a hidden iframe — no popup blockers.
     function printWifiJoinSheet() {
-      const data = scannedWifiData;
-      if (!data) return showNotify('No Wi-Fi details loaded', 'fa-solid fa-wifi');
+      const data = wifiJoinFields();
+      if (!data.ssid) {
+        showNotify('Type the network name before printing', 'fa-solid fa-wifi');
+        const ssid = document.getElementById('wifiJoinInputSsid');
+        if (ssid) ssid.focus();
+        return false;
+      }
       const qrImg = document.getElementById('wifiJoinQr');
       const qrSrc = (qrImg && qrImg.src) ? qrImg.src : '';
       const doc = '<!doctype html><html><head><meta charset="utf-8"><title>Wi-Fi Join Sheet' + jxCloseTag('title') + '<style>' +
@@ -25765,8 +27793,8 @@ async function ensureQRCodeLib() {
         '<div class="sub">Scan the code with your camera, or type the details in by hand.</div>' +
         '<div class="card">' +
           (qrSrc ? '<img src="' + qrSrc + '" alt="Wi-Fi QR code" decoding="async">' : '') +
-          '<div class="row"><b>Network (SSID)</b><span>' + escapeHtml(unescapeWifiValue(data.ssid)) + '</span></div>' +
-          '<div class="row"><b>Password</b><span>' + escapeHtml(unescapeWifiValue(data.pass) || 'None (open network)') + '</span></div>' +
+          '<div class="row"><b>Network (SSID)</b><span>' + escapeHtml(data.ssid) + '</span></div>' +
+          '<div class="row"><b>Password</b><span>' + escapeHtml(data.pass || 'None (open network)') + '</span></div>' +
           '<div class="row"><b>Security</b><span>' + escapeHtml(data.type || 'WPA/WPA2') + '</span></div>' +
         '</div>' +
         '<div class="foot">Printed from the Digital Toolkit · nothing was sent anywhere.</div>' +
@@ -25788,11 +27816,59 @@ async function ensureQRCodeLib() {
     /* ═══════════════════════════════════════════════════════════
        BATCH SCANNING — many images and every page of a PDF
     ═══════════════════════════════════════════════════════════ */
+    /* ── v7.28 — the skeleton engine ───────────────────────────────
+       Anything that has to be fetched before it can work shows the
+       shape of what is coming, instead of an empty screen. The same
+       small helper is used by the PDF reader, the decoder and the OCR
+       engine, so the waiting looks the same everywhere.            */
+    function jxSkeleton(kind, count) {
+      const n = Math.max(1, Number(count) || 3);
+      if (kind === 'pages') {
+        let out = '<div class="jx-skel-pages">';
+        for (let i = 0; i < Math.min(n, 6); i++) out += '<div class="jx-skel jx-skel-page"></div>';
+        return out + '</div>';
+      }
+      if (kind === 'block') return '<div class="jx-skel jx-skel-block"></div>';
+      if (kind === 'title') return '<div class="jx-skel jx-skel-title"></div>';
+      let out = '';
+      for (let i = 0; i < n; i++) {
+        const w = i % 3 === 0 ? 'short' : (i % 3 === 1 ? 'medium' : '');
+        out += '<div class="jx-skel jx-skel-line ' + w + '"></div>';
+      }
+      return out;
+    }
+
+    // The scanner's loading panel: a title, a step and a shape.
+    function showScannerLoading(title, step, kind, count) {
+      const panel = document.getElementById('scannerLoadingPanel');
+      if (!panel) return;
+      const t = document.getElementById('scannerLoadingTitle');
+      const s2 = document.getElementById('scannerLoadingStep');
+      const sk = document.getElementById('scannerLoadingSkeleton');
+      if (t) t.textContent = title || 'Getting things ready';
+      if (s2) s2.textContent = step || '';
+      if (sk) sk.innerHTML = jxSkeleton(kind || 'lines', count || 3);
+      panel.style.display = 'flex';
+    }
+
+    function updateScannerLoading(step) {
+      const s2 = document.getElementById('scannerLoadingStep');
+      if (s2) s2.textContent = step || '';
+    }
+
+    function hideScannerLoading() {
+      const panel = document.getElementById('scannerLoadingPanel');
+      if (panel) panel.style.display = 'none';
+      const sk = document.getElementById('scannerLoadingSkeleton');
+      if (sk) sk.innerHTML = '';
+    }
+
     /* v7.24 — the current PDF renderer first, the older build second. */
     const PDFJS_ESM = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@6.5.438/build/pdf.min.mjs';
     const PDFJS_ESM_WORKER = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@6.5.438/build/pdf.worker.min.mjs';
     const PDFJS_BASE = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/';
     let scannerBatchResults = [];
+    let scannerPdfThumbs = [];
 
     async function ensurePdfRenderer() {
       if (!window.pdfjsLib) {
@@ -25844,21 +27920,53 @@ async function ensureQRCodeLib() {
 
     function loadImageFromFile(file) {
       return new Promise((resolve, reject) => {
+        if (file && file.size && file.size > SCAN_MAX_IMAGE_BYTES) {
+          return reject(new Error('That picture is ' + formatExportBytes(file.size) + ', which is over 5 MB. Try a smaller photo, or crop the code first.'));
+        }
         const url = URL.createObjectURL(file);
         const img = new Image();
         img.onload = () => { URL.revokeObjectURL(url); resolve(img); };
-        img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('Could not read image')); };
+        img.onerror = () => {
+          URL.revokeObjectURL(url);
+          reject(new Error('That file is not a picture the browser can read. Save it as PNG or JPG and try again.'));
+        };
         img.src = url;
       });
     }
 
+    /* v7.27 — the scan keeps a small picture of every page it read, so
+       the document can be shown next to the codes that were found in it. */
+    function pdfPageThumbnail(sourceCanvas, width) {
+      try {
+        const w = Math.max(1, width || 160);
+        const h = Math.max(1, Math.round(w * (sourceCanvas.height / sourceCanvas.width)));
+        const c = document.createElement('canvas');
+        c.width = w;
+        c.height = h;
+        const ctx = c.getContext('2d');
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, w, h);
+        ctx.drawImage(sourceCanvas, 0, 0, w, h);
+        return c.toDataURL('image/jpeg', 0.68);
+      } catch (e) {
+        return '';
+      }
+    }
+
     async function scanPdfForCodes(file) {
+      showScannerLoading('Reading the PDF', 'Fetching the PDF reader…', 'pages', 4);
       const ready = await ensurePdfRenderer();
-      if (!ready) throw new Error('PDF renderer unavailable');
+      if (!ready) {
+        hideScannerLoading();
+        throw new Error('The PDF reader could not be fetched. Check your connection, or try a picture of the page instead.');
+      }
       const data = await file.arrayBuffer();
       const doc = await window.pdfjsLib.getDocument({ data: data }).promise;
       const found = [];
+      const thumbs = [];
+      showScannerLoading('Reading the PDF', 'Looking through ' + doc.numPages + ' page' + (doc.numPages === 1 ? '' : 's') + '…', 'pages', doc.numPages);
       for (let p = 1; p <= doc.numPages; p++) {
+        updateScannerLoading('Reading page ' + p + ' of ' + doc.numPages + '…');
         const page = await doc.getPage(p);
         const viewport = page.getViewport({ scale: 2 });
         const canvas = document.createElement('canvas');
@@ -25870,8 +27978,70 @@ async function ensureQRCodeLib() {
         await page.render({ canvasContext: ctx, viewport: viewport }).promise;
         const hit = await detectCodeInSource(canvas);
         if (hit && hit.text) found.push({ page: p, text: hit.text, format: hit.format || '' });
+        // Keep a picture of the page. Cheap enough, and it is the whole
+        // point of looking at a scanned document instead of a list.
+        if (thumbs.length < 60) {
+          thumbs.push({ page: p, thumb: pdfPageThumbnail(canvas, 180), hit: !!(hit && hit.text) });
+        }
       }
-      return { found: found, pages: doc.numPages };
+      hideScannerLoading();
+      return { found: found, pages: doc.numPages, thumbs: thumbs };
+    }
+
+    /* The strip of pages under the scanner. */
+    function renderScannerPdfThumbs(thumbs, fileName) {
+      const panel = document.getElementById('scannerPdfPanel');
+      const host = document.getElementById('scannerPdfThumbs');
+      if (!panel || !host) return;
+      scannerPdfThumbs = thumbs || [];
+      if (!scannerPdfThumbs.length) { panel.style.display = 'none'; host.innerHTML = ''; return; }
+      panel.style.display = 'block';
+      host.innerHTML = scannerPdfThumbs.map(t =>
+        '<button class="pdf-thumb' + (t.hit ? ' hit' : '') + '" type="button" onclick="pdfThumbPick(' + t.page + ')" title="Page ' + t.page + (t.hit ? ' — has a code' : '') + '">' +
+          (t.thumb ? '<img src="' + t.thumb + '" alt="Page ' + t.page + ' of ' + escapeHtml(fileName || 'the file') + '" loading="lazy" decoding="async">' : '') +
+          '<span class="pdf-thumb-no">' + t.page + '</span>' +
+          (t.hit ? '<span class="pdf-thumb-dot"></span>' : '') +
+        '</button>'
+      ).join('');
+    }
+
+    /* Tapping a page with a code brings that code to the front. */
+    function pdfThumbPick(pageNo) {
+      const hit = scannerBatchResults.find(r => r.pdfPage === pageNo);
+      if (hit) {
+        renderScannerSmartCard(hit.text, detectContentType(hit.text));
+        showNotify('Page ' + pageNo + ' loaded', 'fa-solid fa-file-pdf');
+      } else {
+        showNotify('Page ' + pageNo + ' has no code', 'fa-solid fa-file-pdf');
+      }
+      haptic([30]);
+    }
+
+    /* The full grid of pages, in its own sheet. */
+    function openPdfPreviewSheet() {
+      const body = document.getElementById('pdfPreviewBody');
+      const sub = document.getElementById('pdfPreviewSub');
+      if (!body) return;
+      const pages = scannerPdfThumbs || [];
+      if (!pages.length) {
+        body.innerHTML = '<div class="preview-note"><i class="fa-solid fa-circle-info"></i><span>No PDF has been scanned yet.</span></div>';
+        openSheet('pdfPreviewSheet');
+        return;
+      }
+      const hitCount = pages.filter(p => p.hit).length;
+      if (sub) sub.textContent = pages.length + ' page(s) · ' + hitCount + ' with a code';
+      body.innerHTML =
+        '<div class="pdf-thumb-grid">' +
+          pages.map(t =>
+            '<button class="pdf-thumb' + (t.hit ? ' hit' : '') + '" type="button" onclick="pdfThumbPick(' + t.page + '); closeAllSheets();" title="Page ' + t.page + '">' +
+              (t.thumb ? '<img src="' + t.thumb + '" alt="Page ' + t.page + '" loading="lazy" decoding="async">' : '') +
+              '<span class="pdf-thumb-no">' + t.page + '</span>' +
+              (t.hit ? '<span class="pdf-thumb-dot"></span>' : '') +
+            '</button>'
+          ).join('') +
+        '</div>' +
+        '<div class="preview-note" style="margin-top:12px;"><i class="fa-solid fa-circle-info"></i><span>A dot marks a page that carried a code. Tap one to bring that code up in the result card.</span></div>';
+      openSheet('pdfPreviewSheet');
     }
 
     function renderScannerBatchResults() {
@@ -25941,26 +28111,21 @@ async function ensureQRCodeLib() {
 
       box.style.display = 'block';
       textEl.textContent = text;
+      const copyBtn = document.getElementById('scannerResultCopyBtn');
+      if (copyBtn) {
+        copyBtn.classList.remove('done');
+        const ci = copyBtn.querySelector('i');
+        if (ci) ci.className = 'fa-solid fa-copy';
+      }
       if (typeTag) typeTag.innerHTML = '<i class="fa-solid ' + (detected.icon || 'fa-qrcode') + '"></i> ' + detected.label;
 
-      // Type-specific actions (open / compose / dial / maps / mission / pay…)
-      let actionsHtml = scannerTypeActions(text);
-      actionsHtml += '<button class="mission-act-btn ripple-btn" type="button" onclick="addNewNoteWithContent(decodeURIComponent(\'' + jxEncText(text) + '\'))"><i class="fa-solid fa-note-sticky"></i> Save to Note</button>';
-
+      // One row of verbs, and the verbs change with the payload.
+      // Open a link, save a card, join a network, pay, send a message.
+      // Nothing else — the row does the work the result is for.
       if (actionsEl) {
-        actionsEl.innerHTML = actionsHtml;
-        // Hand the scanned payload straight to any other tool.
-        let sendHost = document.getElementById('scannerSendRow');
-        if (!sendHost) {
-          sendHost = document.createElement('div');
-          sendHost.id = 'scannerSendRow';
-          sendHost.className = 'jx-send-host';
-          actionsEl.parentNode.appendChild(sendHost);
-        }
-        sendHost.innerHTML = jxSendRow(
-          { text: text, label: 'Scan · ' + (detected.label || 'Result'), source: 'scan' },
-          ['clipboard', 'mission', 'counter', 'qr', 'notes']
-        );
+        actionsEl.innerHTML = scannerTypeActions(text);
+        const sendHost = document.getElementById('scannerSendRow');
+        if (sendHost) sendHost.innerHTML = '';
       }
       box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     }
@@ -25991,6 +28156,31 @@ async function ensureQRCodeLib() {
 
     // The batch pipeline, split out of the file-input handler so a file that
     // arrives from the OS share sheet can run through the exact same path.
+    /* ── v7.28 — the next step, in one place ──────────────────────
+       "Could not read that file" is a dead end. These say what to do
+       instead, so nobody is left staring at a failure.             */
+    const SCAN_MAX_IMAGE_BYTES = 5 * 1024 * 1024;
+
+    function scanAdvice(file, reason) {
+      const name = String(file && file.name ? file.name : 'that file');
+      const lower = String(reason || '').toLowerCase();
+      const size = file && typeof file.size === 'number' ? file.size : 0;
+
+      if (size && size > SCAN_MAX_IMAGE_BYTES) {
+        return name + ' is ' + formatExportBytes(size) + ' — bigger than 5 MB. Try a smaller photo, or crop the code first and scan that.';
+      }
+      if (/password|encrypt/.test(lower)) {
+        return name + ' is locked. Unlock it, save it without a password, or scan a picture of the page instead.';
+      }
+      if (/reader|network|fetch|renderer|connection|load/.test(lower)) {
+        return name + ' could not be opened because the reader did not download. Check your connection and try again — the picture on screen is enough in the meantime.';
+      }
+      if (/image|format|decode|decode|read/.test(lower)) {
+        return name + ' could not be read as a picture. Try a PNG or JPG under 5 MB — a screenshot works best.';
+      }
+      return name + ' could not be read. Try a PNG or JPG under 5 MB, one file at a time, or take a photo of the code with the camera.';
+    }
+
     async function scanFileList(files) {
       if (!files || !files.length) return;
       const status = $('#scannerStatus');
@@ -25998,23 +28188,24 @@ async function ensureQRCodeLib() {
       const failures = [];
 
       try {
-        await ensureJsQR().catch(() => {});
+        await ensureJsQRWithSkeleton();
         for (const file of files) {
           const isPdf = /\.pdf$/i.test(file.name) || (file.type || '').toLowerCase() === 'application/pdf';
           if (status) status.textContent = 'Scanning ' + file.name + '…';
           try {
             if (isPdf) {
               const res = await scanPdfForCodes(file);
-              res.found.forEach(r => results.push({ text: r.text, source: file.name + ' · p' + r.page, format: r.format || '' }));
-              if (!res.found.length) failures.push(file.name + ' — no code in ' + res.pages + ' page(s)');
+              res.found.forEach(r => results.push({ text: r.text, source: file.name + ' · p' + r.page, format: r.format || '', pdfPage: r.page }));
+              if (!res.found.length) failures.push(file.name + ' — no code in ' + res.pages + ' page(s). Try a PDF with the code on its own page, or scan a picture of that page instead.');
+              renderScannerPdfThumbs(res.thumbs || [], file.name);
             } else {
               const img = await loadImageFromFile(file);
               const found = await detectCodeInSource(img);
               if (found && found.text) results.push({ text: found.text, source: file.name, format: found.format || '' });
-              else failures.push(file.name + ' — no code found');
+              else failures.push(file.name + ' — no code found. Move closer so the code fills the frame, hold steady, and try again — or paste the text under the camera.');
             }
           } catch (err) {
-            failures.push(file.name + ' — ' + (err && err.message ? err.message : 'could not be read'));
+            failures.push(scanAdvice(file, err && err.message ? err.message : 'could not be read'));
           }
         }
 
@@ -26043,8 +28234,8 @@ async function ensureQRCodeLib() {
 
         if (status) {
           status.textContent = results.length
-            ? (results.length + ' code(s) found across ' + files.length + ' file(s).' + (failures.length ? ' ' + failures.length + ' file(s) had nothing readable.' : ''))
-            : 'No QR or barcode found. Try a sharper, closer photo.';
+            ? (results.length + ' code(s) found across ' + files.length + ' file(s).' + (failures.length ? ' ' + failures.length + ' file(s) had nothing readable — the reason is listed above.' : ''))
+            : (failures.length ? failures[0] : 'No QR or barcode found. Try a sharper, closer photo, or paste the text under the camera.');
         }
         if (results.length) {
           haptic([60, 40, 60]);
@@ -26054,8 +28245,10 @@ async function ensureQRCodeLib() {
           showNotify('Nothing detected', 'fa-solid fa-magnifying-glass');
         }
       } catch (err) {
-        if (status) status.textContent = 'Could not read those files. Try different images.';
+        if (status) status.textContent = 'Could not read those files. Try a PNG or JPG under 5 MB, one at a time — or take a photo of the code instead.';
         showNotify('Batch scan failed', 'fa-solid fa-xmark');
+      } finally {
+        hideScannerLoading();
       }
     }
 
@@ -26073,10 +28266,14 @@ async function ensureQRCodeLib() {
       ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
       if (!window.Tesseract) {
         status.textContent = 'Loading OCR engine (first use)...';
+        showScannerLoading('Loading the OCR engine', 'This happens once — the engine is fetched and kept for next time…', 'lines', 4);
         try { await ensureTesseract(); } catch(e) {
-          status.textContent = 'Failed to load OCR engine. Check your connection and try again.';
+          hideScannerLoading();
+          status.textContent = 'Could not load the OCR engine. Check your connection and press OCR again — or take a photo of the text instead.';
+          showNotify('The OCR engine did not load. Try again once you are back online.', 'fa-solid fa-triangle-exclamation');
           return;
         }
+        hideScannerLoading();
       }
       try {
         status.textContent = 'Running OCR on current frame...';
@@ -27906,13 +30103,115 @@ async function ensureQRCodeLib() {
       };
     }
 
+    /* ── v7.27 · THE EXPORT PREVIEW ──────────────────────────────
+       A download used to just happen. Now the file is shown first:
+       its name, its size, what is inside it, and the first lines.
+       Nothing is written until you press the button that says so.  */
+    var exportPreviewState = null;
+
+    function formatExportBytes(n) {
+      n = Number(n) || 0;
+      if (n < 1024) return n + ' B';
+      if (n < 1024 * 1024) return (n / 1024).toFixed(1) + ' KB';
+      return (n / (1024 * 1024)).toFixed(2) + ' MB';
+    }
+
+    // Build the file, show it, and only write it when asked.
+    function openExportPreview(opts) {
+      const body = document.getElementById('exportPreviewBody');
+      const sub = document.getElementById('exportPreviewSub');
+      if (!body) return;
+
+      const content = opts.content != null ? String(opts.content) : '';
+      const bytes = new Blob([content]).size;
+      const preview = content.length > 2600 ? content.slice(0, 2600) + '\n\n… ' + (content.length - 2600) + ' more characters' : content;
+
+      exportPreviewState = {
+        filename: opts.filename || 'export.txt',
+        mime: opts.mime || 'text/plain;charset=utf-8',
+        content: content,
+        icon: opts.icon || 'fa-file-export',
+        label: opts.label || 'Export'
+      };
+
+      const counts = (opts.counts || []).filter(c => c && c.count != null);
+
+      if (sub) sub.textContent = opts.sub || 'Check the file before it is written';
+
+      body.innerHTML =
+        '<div class="export-preview-sheet-card">' +
+          '<div class="export-preview-head">' +
+            '<div class="export-preview-icon"><i class="fa-solid ' + escapeHtml(opts.icon || 'fa-file-export') + '"></i></div>' +
+            '<div style="min-width:0; flex:1;">' +
+              '<div class="export-preview-name">' + escapeHtml(opts.filename || 'export.txt') + '</div>' +
+              '<div class="export-preview-meta">' + escapeHtml(opts.mime || 'text/plain') + ' · ' + formatExportBytes(bytes) + '</div>' +
+            '</div>' +
+          '</div>' +
+          (counts.length
+            ? '<div class="export-preview-counts">' + counts.map(c =>
+                '<span class="export-count-chip">' + escapeHtml(c.label) + ' <b>' + escapeHtml(String(c.count)) + '</b></span>'
+              ).join('') + '</div>'
+            : '') +
+          '<div class="export-preview-body">' + escapeHtml(preview) + '</div>' +
+        '</div>' +
+        (opts.note ? '<div class="preview-note" style="margin-top:10px;"><i class="fa-solid fa-circle-info"></i><span>' + escapeHtml(opts.note) + '</span></div>' : '') +
+        '<div class="jx-card-actions" style="margin-top:14px;">' +
+          '<button class="primary-btn ripple-btn" type="button" onclick="confirmExportPreview()"><i class="fa-solid fa-download"></i> ' + escapeHtml(opts.label || 'Download') + '</button>' +
+          '<button class="btn-secondary ripple-btn" type="button" onclick="copyExportPreview()"><i class="fa-solid fa-copy"></i> Copy</button>' +
+          '<button class="btn-secondary ripple-btn" type="button" onclick="closeAllSheets()"><i class="fa-solid fa-xmark"></i> Cancel</button>' +
+        '</div>';
+
+      openSheet('exportPreviewSheet');
+    }
+
+    function confirmExportPreview() {
+      const st = exportPreviewState;
+      if (!st) return;
+      downloadTextFile(st.filename, st.content, st.mime);
+      haptic([60, 40]);
+      playSynthesizedSound('success-chord');
+      showNotify(st.filename + ' downloaded', 'fa-solid fa-circle-check');
+      closeAllSheets();
+    }
+
+    function copyExportPreview() {
+      const st = exportPreviewState;
+      if (!st) return;
+      globalCopyText(st.content, true);
+      haptic([50]);
+      showNotify('Copied to clipboard', 'fa-solid fa-copy');
+    }
+
+    /* Count what is in a payload so the preview can say it plainly. */
+    function vaultCounts(payload) {
+      const data = (payload && payload.data) || {};
+      const names = {
+        notes: 'Notes', folders: 'Folders', tasks: 'Tasks', habits: 'Habits',
+        counters: 'Counters', clipboard: 'Clipboard', passwords: 'Passwords',
+        focusSessions: 'Focus', stopwatchSessions: 'Stopwatch', scanHistory: 'Scans'
+      };
+      const out = [];
+      Object.keys(names).forEach(k => {
+        const v = data[k];
+        if (Array.isArray(v)) out.push({ label: names[k], count: v.length });
+      });
+      return out;
+    }
+
     function exportMasterVaultJSON() {
       const payload = buildMasterVaultPayload();
       const stamp = new Date().toISOString().slice(0, 10);
-      downloadTextFile('jino-master-vault-' + stamp + '.json', JSON.stringify(payload, null, 2), 'application/json;charset=utf-8');
-      haptic([60, 40]);
-      playSynthesizedSound('success-chord');
-      showNotify('Master Vault exported successfully!', 'fa-solid fa-vault');
+      const text = JSON.stringify(payload, null, 2);
+      openExportPreview({
+        filename: 'jino-master-vault-' + stamp + '.json',
+        mime: 'application/json;charset=utf-8',
+        content: text,
+        icon: 'fa-vault',
+        label: 'Download vault',
+        sub: 'Everything this toolkit holds, in one file',
+        counts: vaultCounts(payload),
+        note: 'The vault holds your passwords and keys in plain text inside this file. Keep it somewhere private.'
+      });
     }
 
     function copyMasterVaultJSON() {
@@ -29834,26 +32133,6 @@ async function ensureQRCodeLib() {
       reader.onerror = () => showNotify('Could not read that image', 'fa-solid fa-triangle-exclamation');
       reader.readAsDataURL(file);
       input.value = '';
-    }
-
-    async function renderLocalQR(text, fgColor, opts) {
-      await ensureQRCodeLib();
-      const o = Object.assign({}, opts || {});
-      if (fgColor) o.fg = fgColor;
-      if (o.style == null) o.style = qrModuleStyle;
-      if (o.quiet == null) o.quiet = qrQuietZone;
-      if (o.size == null) o.size = qrExportSize;
-      if (o.bg == null) o.bg = currentQRBackground;
-      if (o.logo == null) o.logo = activeQRLogo;
-      const matrix = qrBuildMatrix(text);
-      const geo = qrGeometry(matrix, o);
-      const canvas = document.createElement('canvas');
-      canvas.width = geo.size;
-      canvas.height = geo.size;
-      const ctx = canvas.getContext('2d');
-      qrPaintModules(ctx, matrix, geo, o);
-      await qrDrawLogo(ctx, geo, o);
-      return canvas.toDataURL('image/png');
     }
 
     function openScannerDirectly() {
