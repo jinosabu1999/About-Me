@@ -14894,8 +14894,23 @@
   // Changelog bootstrap: renders latest updates immediately, even before the main app script finishes loading.
   // ▼ EDIT HERE: bump SITE_VERSION + add an entry at the TOP when you ship an update.
   //   Visitors see the new version automatically (live sync also pulls it from GitHub).
-  window.SITE_VERSION = 'v7.36';
+  window.SITE_VERSION = 'v7.38';
   window.SITE_CHANGELOG_FALLBACK = [
+    { version: 'v7.38', date: '10th Dec 2026', summary: 'ParkPath joins the works — and the Productivity tab comes back on its own.',
+      points: [
+        'ParkPath is on show. One slide when you park, and a compass arrow that walks you back to your car when you are ready to leave.',
+        'The Productivity tab came back by itself. No work claimed it since the works were sorted out one category each, so it was dropped. ParkPath is filed under Productivity, so the tab is back — the tab list still follows the works and nobody had to edit it.',
+        'The card has its own still drawn for it: the compass dial with its needle on the car, and the spot pinned on the map beside it.',
+        'The case study is written and the source is linked, so ParkPath opens the same way every other work does.',
+        'Nothing was taken away. Lumière, Sonora and the carroms game are exactly where they were.',
+      ] },
+    { version: 'v7.37', date: '10th Dec 2026', summary: 'A work lives under one tab, and the tabs are exactly the works.',
+      points: [
+        'Lumière was sitting under two tabs at once — UI Systems and Browser Tools — and the audio editor and the game were doing the same. The same work could be found in two places, and no single tab meant much. Every work now claims one category.',
+        'The chip on the card, the tab it lives under and the list of tabs are all read from that one place now, so they can never disagree with each other.',
+        'The tabs are exactly the categories in use. Productivity is gone because no work claimed it; the moment one is filed under it, the tab comes back on its own.',
+        'Nothing was taken away. Every work, every case study, every live demo link and every source link is exactly where it was.',
+      ] },
     { version: 'v7.36', date: '10th Dec 2026', summary: 'The minute nudges stop overflowing the dial, and the work tabs follow the work.',
       points: [
         'The −1m, +1m and +5m buttons step out of the ring. They were circles sitting inside the dial, and their outer corners crossed the ring\u2019s own stroke \u2014 on a phone they spilled over the ring and over the clock face. They sit under the dial now, where they cannot overflow at any screen size, in either theme, with high contrast or larger text on.',
@@ -25398,19 +25413,25 @@
 
 
     const projects = [
-      { title: 'Lumière', desc: 'A couture-grade image studio that resizes, crops, retouches and exports photos with pixel precision — entirely on your device.', tags:['Frontend', 'Tools'], outcomes:['UI Systems', 'Browser Tools'], icon: 'fa-solid fa-wand-magic-sparkles', kind: 'Image editor', art: 'lumiere', badge: 'New', url: 'https://jinosabu1999.github.io/Lumiere/', repo: 'https://github.com/jinosabu1999/Lumiere',
+      { title: 'Lumière', desc: 'A couture-grade image studio that resizes, crops, retouches and exports photos with pixel precision — entirely on your device.', tags:['Frontend', 'Tools'], outcomes:['UI Systems'], icon: 'fa-solid fa-wand-magic-sparkles', kind: 'Image editor', art: 'lumiere', badge: 'New', url: 'https://jinosabu1999.github.io/Lumiere/', repo: 'https://github.com/jinosabu1999/Lumiere',
         problem:'Quick photo edits usually mean uploading private images to a cloud editor, then fighting a bloated interface for what should be a simple resize, crop or compress.',
         solution:'Lumière is an in-browser image atelier: drop a photo in, then refine tone, crop with rule-of-thirds guides, and export with social-media presets — every pixel computed locally, nothing uploaded.',
         features:['100% on-device editing — images never leave your phone','Crop, resize, retouch and colour grading with pinch / double-tap zoom','Compress to an exact target file size with a minimum-pixel floor','Social-media export presets + JPG / PNG / WEBP with metadata stripping','Session auto-save, undo/redo and full keyboard shortcuts'],
         tech:['JavaScript','Canvas API','File APIs','Web Storage','PWA'],
         learned:'Privacy is a design constraint that actually makes an app feel faster — when nothing is uploaded, every interaction can respond instantly instead of waiting on a spinner.' },
-      { title: 'Sonora', desc: 'A complete audio cutter and music editor that trims, cleans and exports sound privately in your browser.', tags:['Tools', 'Frontend'], outcomes:['Browser Tools', 'Productivity'], icon: 'fa-solid fa-sliders', kind: 'Audio editor', art: 'sonora', url: 'https://jinosabu1999.github.io/Sonora/', repo: 'https://github.com/jinosabu1999/Sonora',
+      { title: 'Sonora', desc: 'A complete audio cutter and music editor that trims, cleans and exports sound privately in your browser.', tags:['Tools', 'Frontend'], outcomes:['Browser Tools'], icon: 'fa-solid fa-sliders', kind: 'Audio editor', art: 'sonora', url: 'https://jinosabu1999.github.io/Sonora/', repo: 'https://github.com/jinosabu1999/Sonora',
         problem:'Trimming a voice note or polishing a podcast normally means installing heavyweight desktop software, or handing your raw audio to a web service.',
         solution:'Sonora is a full editing room in a tab: waveform scrubbing with pinch-to-zoom, precise in/out points, silence detection, normalization, reverse, markers and WAV/MP3 export — all offline.',
         features:['Waveform editor with precise selection, snap-to-silence and pinch zoom','Trim, split, reverse, normalize and remove silence in one pass','Find-silence scanner with adjustable threshold and minimum length','Lossless undo history (up to 14 edits) plus an audio backup export','WAV 16/24/32-bit & MP3 export — no upload, no account, works offline'],
         tech:['Web Audio API','AudioBuffer','Canvas','File APIs','PWA'],
         learned:'Destructive editing is a trust problem, not a UI problem. Building a lossless undo stack from day one made it safe to put every powerful tool one tap away.' },
-      { title: 'Carroms Pool Game', desc: 'A browser-based carroms pool game — classic carroms meets pool physics in a fun, interactive web game.', tags:['Frontend', 'Game'], outcomes:['Experiments', 'Browser Tools'], icon: 'fa-solid fa-circle-dot', art: 'carroms', url: 'https://jinosabu1999.github.io/Carroms-Pool/', repo: 'https://github.com/jinosabu1999/Carroms-Pool', problem:'Classic board games deserve a modern, accessible browser version with smooth physics and intuitive controls.', solution:'A carroms pool game that blends traditional carroms mechanics with pool-style physics, playable directly in the browser.', features:['Browser-based gameplay','Physics simulation','Interactive controls','Responsive design'], tech:['JavaScript','Canvas','Physics Engine','Frontend'], learned:'Physics-based games require careful tuning of collision and friction to feel natural in the browser.' }
+      { title: 'ParkPath', desc: 'Never lose your car again — one slide when you park, and a compass arrow that walks you back to it.', tags:['Frontend', 'Tools'], outcomes:['Productivity'], icon: 'fa-solid fa-location-dot', kind: 'Parking assistant', art: 'parkpath', badge: 'New', url: 'https://jinosabu1999.github.io/ParkPath/', repo: 'https://github.com/jinosabu1999/ParkPath',
+        problem:'Multi-storey garages, quiet streets and the far corners of a car park all look the same on the way out — and the walk back is where you lose your bearings. There is no street sign underground, and the signal drops the moment you go below.',
+        solution:'ParkPath makes parking one deliberate action: you slide the PARK control once, it locks your GPS fix, names the bay and starts a parking-meter timer. When you walk back, a heading-up radar shows the distance to your car in big digits with a needle pointing at it, and it turns green and beeps when you are facing the car. No compass sensor? It falls back to distance mode and tells you whether you are closing in or going the wrong way.',
+        features:['One deliberate slide to park, so a pocket tap cannot lock the wrong spot','A parking-meter timer you set yourself — 30 minutes to 4 hours — with a notification, a vibration and a one-tap +15m snooze when it runs out','A compass walk-back: the distance in huge digits, a needle on your car, and a heading tape like an aircraft HUD','Distance mode for when the phone has no compass — it says whether you are getting closer or walking the wrong way','A photo of the bay number, the level sign or your car, compressed on the device','Every spot in a history with the distance from you right now, plus walk-to-it and share','Share to a group park with a prefilled message and a map link — no account, no app to install','Export and import as a JSON file, so a new phone is one file away','Works in a concrete garage with no signal at all — GPS does not need the network','An honest GPS chip: it says what the fix is doing and gives you the remedy'],
+        tech:['Geolocation API','Device Orientation','Service Worker','IndexedDB','Web Share API','PWA','Vanilla JS'],
+        learned:'One deliberate gesture is worth a thousand permission prompts. Earning the location fix through a single slide, instead of asking for it up front, is what turned a permissions dialog into something a person would actually use.' },
+      { title: 'Carroms Pool Game', desc: 'A browser-based carroms pool game — classic carroms meets pool physics in a fun, interactive web game.', tags:['Frontend', 'Game'], outcomes:['Experiments'], icon: 'fa-solid fa-circle-dot', art: 'carroms', url: 'https://jinosabu1999.github.io/Carroms-Pool/', repo: 'https://github.com/jinosabu1999/Carroms-Pool', problem:'Classic board games deserve a modern, accessible browser version with smooth physics and intuitive controls.', solution:'A carroms pool game that blends traditional carroms mechanics with pool-style physics, playable directly in the browser.', features:['Browser-based gameplay','Physics simulation','Interactive controls','Responsive design'], tech:['JavaScript','Canvas','Physics Engine','Frontend'], learned:'Physics-based games require careful tuning of collision and friction to feel natural in the browser.' }
     ];
 
     function initializeScrollDots(scrollerId, dotsId) {
@@ -25495,6 +25516,28 @@
           '<path d="M152 76v-8M157 76v-15M162 76v-22M167 76v-12M172 76v-26M177 76v-18M182 76v-10M187 76v-20M192 76v-28M197 76v-16M202 76v-24M207 76v-12M212 76v-19M217 76v-30M222 76v-14M227 76v-22M232 76v-9M237 76v-17M242 76v-25M247 76v-13M252 76v-21M257 76v-11M262 76v-15M267 76v-24M272 76v-16M277 76v-27M282 76v-12M287 76v-18"/>' +
         '</g>' +
         '<path d="M212 40v52" stroke="var(--accent)" stroke-width="1.6" stroke-linecap="round"/>',
+      // ParkPath - the walk-back: a compass dial with its needle on
+      // the car, and the spot itself pinned on the map beside it.
+      parkpath:
+        '<g fill="none" stroke="currentColor" stroke-width="1.3" opacity=".38">' +
+          '<circle cx="176" cy="64" r="24"/>' +
+          '<circle cx="176" cy="64" r="15" opacity=".5"/>' +
+        '</g>' +
+        '<g stroke="currentColor" stroke-width="1.6" stroke-linecap="round" opacity=".8">' +
+          '<path d="M176 64 190 47"/>' +
+        '</g>' +
+        '<circle cx="176" cy="64" r="3.4" fill="var(--accent)"/>' +
+        '<g fill="none" stroke="var(--accent)" stroke-width="1.5" stroke-linejoin="round">' +
+          '<path d="M244 44a10 10 0 0 0-10 10c0 7.5 10 18 10 18s10-10.5 10-18a10 10 0 0 0-10-10Z"/>' +
+        '</g>' +
+        '<circle cx="244" cy="54" r="3.6" fill="var(--accent)"/>' +
+        '<g stroke="currentColor" stroke-width="1.2" stroke-dasharray="3 4" stroke-linecap="round" opacity=".3">' +
+          '<path d="M202 64c7-6 13-10 22-10"/>' +
+        '</g>' +
+        '<g fill="currentColor" opacity=".2">' +
+          '<rect x="266" y="48" width="30" height="5" rx="2.5"/>' +
+          '<rect x="266" y="60" width="19" height="5" rx="2.5"/>' +
+        '</g>',
       // Carroms Pool - the board with its pockets, three balls and the
       // striker waiting to be placed.
       carroms:
@@ -25542,7 +25585,7 @@
           '<div class="pc-body">' +
             '<h3 class="p-title">' + esc(p.title) + '</h3>' +
             '<p class="p-desc">' + esc(p.desc) + '</p>' +
-            '<div class="p-tags">' + (p.outcomes || p.tags).map(t => '<span class="p-tag">' + esc(t) + '</span>').join('') + '</div>' +
+            '<div class="p-tags">' + (projectCategory(p) ? '<span class="p-tag">' + esc(projectCategory(p)) + '</span>' : '') + '</div>' +
             '<div class="pc-actions">' +
               '<button class="pc-btn pc-btn-primary ripple-btn" onclick="event.stopPropagation(); openProjectCase(' + idx + ')"><i class="fa-solid fa-book-open" aria-hidden="true"></i> Case study</button>' +
               '<a class="pc-btn pc-btn-ghost ripple-btn" href="' + esc(p.url) + '" target="_blank" rel="noopener" onclick="event.stopPropagation();" aria-label="Open ' + esc(p.title) + ' live in a new tab"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> Live demo</a>' +
@@ -25551,27 +25594,39 @@
         '</article>';
     }
 
-    /* ── Selected Works: the filter tabs follow the works ──────────
-       The tabs used to be a hand-written list in the markup, so a
-       work that was added, re-categorised or removed left a tab
-       behind that showed nothing — or hid a category that had
-       arrived. They are now built from the works themselves: the
-       order you already know comes first, anything new follows it,
-       and a category nobody uses any more is dropped. */
+    /* ── Selected Works: one category per work ────────────────────
+       A work belongs to exactly one tab. It used to carry two
+       outcomes, so it sat under two tabs at once — the same work
+       could be found in two places, and no tab meant anything in
+       particular. It also used to be possible for a work to belong
+       to no tab at all.
+
+       Now the category is the one thing that says where a work
+       lives. The chip on its card, the tab it sits under and the
+       list of tabs are all read from it, so they cannot disagree.
+       Add a work and its tab arrives; take the work away and the
+       tab goes with it; file the work somewhere else and it moves.
+       The order you already know comes first, anything new follows
+       it, and a category nobody uses any more is dropped. */
     const PROJECT_FILTER_ORDER = ['Productivity', 'UI Systems', 'Browser Tools', 'Experiments'];
+
+    function projectCategory(project) {
+      const list = (project && (project.outcomes || project.tags)) || [];
+      return String(list[0] || '').trim();
+    }
+    window.projectCategory = projectCategory;
 
     function projectFilterTabs() {
       const used = [];
       projects.forEach(p => {
-        (p.outcomes || p.tags || []).forEach(t => {
-          const name = String(t || '').trim();
-          if (name && used.indexOf(name) < 0) used.push(name);
-        });
+        const name = projectCategory(p);
+        if (name && used.indexOf(name) < 0) used.push(name);
       });
       const known = PROJECT_FILTER_ORDER.filter(t => used.indexOf(t) >= 0);
       const fresh = used.filter(t => known.indexOf(t) < 0);
       return ['All'].concat(known, fresh);
     }
+    window.projectFilterTabs = projectFilterTabs;
 
     function renderProjectFilters(active) {
       const bar = $('#projectFilter');
@@ -25596,7 +25651,7 @@
         try { btn.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' }); } catch (e) {}
       }
       const container = $('#projectContainer'); container.innerHTML = '';
-      const filtered = tag === 'All' ? projects : projects.filter(p => (p.outcomes || []).some(t => t.toLowerCase() === tag.toLowerCase()));
+      const filtered = tag === 'All' ? projects : projects.filter(p => projectCategory(p).toLowerCase() === tag.toLowerCase());
 
       if(filtered.length === 0) {
         container.innerHTML = getEmptyState('No projects in this outcome yet. Switch filters to explore the workbench.', 'fa-folder-open'); return;
