@@ -1784,6 +1784,12 @@
     .toggle-switch input:checked + span::before { transform: translateX(20px); background: var(--accent-text); }
     [data-reduce-motion="true"] *, [data-reduce-motion="true"] *::before, [data-reduce-motion="true"] *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; scroll-behavior: auto !important; }
     [data-high-contrast="true"] { --border: rgba(255,255,255,0.28); --border-strong: rgba(255,255,255,0.48); --text-secondary: #e7e7ee; --text-muted: #b8b8c3; }
+    /* High contrast used to be one rule for both themes, so in the light theme
+       it painted near-white text and white borders on a near-white page - the
+       page went blank. The light theme gets its own set: darker text, darker
+       borders. This rule is more specific, so it wins over the light theme's
+       own --text-muted further down the sheet. */
+    [data-theme="light"][data-high-contrast="true"] { --border: rgba(12,12,18,0.38); --border-strong: rgba(12,12,18,0.62); --text-secondary: #1a1a22; --text-muted: #3a3a45; }
     [data-large-text="true"] body { font-size: 17px; }
 
     .changelog-list { display: grid; gap: 10px; }
@@ -2449,7 +2455,11 @@
       color: var(--accent-text);
       font-weight: 800;
       font-size: 0.78rem;
-      transition: transform 0.25s cubic-bezier(0.25,1.5,0.5,1), box-shadow 0.25s, background 0.25s;
+      /* `background` used to be in this list while `color` was not, so a theme
+         switch snapped the label to the new colour while the pill was still
+         sliding - near-black text on a near-black pill for a quarter of a
+         second. The background now changes with the theme. */
+      transition: transform 0.25s cubic-bezier(0.25,1.5,0.5,1), box-shadow 0.25s;
       user-select: none;
       overflow: hidden;
     }
@@ -5974,7 +5984,13 @@
     #themeSheet .apx-accent-dot { width: 19px; height: 19px; }
     #themeSheet .apx-accent-name { font-size: 0.7rem; }
     #themeSheet .primary-btn { min-height: 58px; padding: 18px 22px !important; font-size: 1rem; }
-    .segment-btn.active { background: linear-gradient(135deg, var(--accent), rgba(var(--surface-rgb),0.85)); color: var(--accent-text); border-color: var(--accent); box-shadow: 0 10px 30px -12px var(--accent), inset 0 1px 1px rgba(255,255,255,0.22); transform: translateY(-1px); }
+    /* The active pill used to fade from the accent into the PAGE colour while
+       the label was painted in --accent-text - the opposite pole. In the light
+       theme that is white text on a gradient that ends in near-white, so the
+       label faded away exactly where the pill got lightest. Two stops cannot
+       be safe for both poles at once, so the pill is a solid accent now and
+       the label keeps its contrast on every one of them. */
+    .segment-btn.active { background: var(--accent); color: var(--accent-text); border-color: var(--accent); box-shadow: 0 10px 30px -12px var(--accent), inset 0 1px 1px rgba(255,255,255,0.22); transform: translateY(-1px); }
     #toolkitTabs .segment-btn.active { position: relative; }
     #toolkitTabs .segment-btn.active::after { content:''; position:absolute; left: 18%; right:18%; bottom:-5px; height:3px; border-radius:999px; background: var(--accent); box-shadow: 0 0 12px var(--accent); }
     .password-tool-card { background: linear-gradient(145deg, rgba(var(--surface-rgb),0.72), rgba(var(--surface-rgb),0.22)); border-color: var(--border-strong); box-shadow: var(--shadow-md), inset 0 1px 1px var(--border-glow); }
@@ -14477,8 +14493,16 @@
   // Changelog bootstrap: renders latest updates immediately, even before the main app script finishes loading.
   // ▼ EDIT HERE: bump SITE_VERSION + add an entry at the TOP when you ship an update.
   //   Visitors see the new version automatically (live sync also pulls it from GitHub).
-  window.SITE_VERSION = 'v7.31';
+  window.SITE_VERSION = 'v7.32';
   window.SITE_CHANGELOG_FALLBACK = [
+    { version: 'v7.32', date: '7th Dec 2026', summary: 'High contrast now works in the light theme as well, instead of blanking the page.',
+      points: [
+        'The page is not blank any more. Turning on High contrast while the light theme was running painted every quiet line \u2014 the role under your name, the paragraph about what you build, your location, the clock and the section chips \u2014 in near-white on a near-white page. They measured 1.13:1 against the background. You could not read them at all.',
+        'High contrast now raises contrast in both themes. The light theme gets its own set: darker text and darker borders, the same way the dark theme has always had. The option does the same job whichever theme you are in.',
+        'The choice sticks. High contrast, Reduce motion, Larger text and Disable sounds are still remembered, and the switch still says so when you flip it.',
+        'The selected filter is readable now too. The active pill on the Projects filters faded from the accent into the page colour while the word on it was painted in the opposite colour, so in the light theme the label faded out exactly where the pill got lightest. The pill is a solid accent now, and the word stays readable in every theme and every accent.',
+        'Nothing was taken away. The same four options, the same four accents, the same three themes, and the same filters.',
+      ] },
     { version: 'v7.31', date: '7th Dec 2026', summary: 'The command palette stops putting its focus ring through the keyboard hints.',
       points: [
         'The keyboard hints are whole again. The field draws a white ring around itself when you tap it, and that ring was hanging over the row of keycaps below \u2014 clipping \u201Cmove\u201D, \u201Crun\u201D and \u201Cclose\u201D in half on a phone. The ring is now drawn inside the field, so it has nothing to fall on.',
