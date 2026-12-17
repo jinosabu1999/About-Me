@@ -9513,6 +9513,317 @@
       gap: 6px;
     }
 
+    /* ═══════════════════════════════════════════════════════════
+       FOCUS STUDIO 3.0 · "THE DIAL" (v7.35)
+       ───────────────────────────────────────────────────────────
+       The Focus tab used to open with the mode grid, then the
+       intention card, then the ring. On a phone the ring fell
+       below the fold, so the clock could not be seen without
+       scrolling past two cards to get to it.
+
+       The dial puts the clock first: the round strip, the mode
+       as one row of chips, the ring, the actions. Everything
+       else — intention, tags, custom intervals — folds into
+       "Session setup", one tap away and closed by default on a
+       phone.
+       ═══════════════════════════════════════════════════════════ */
+
+    .focus-studio-container {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      width: 100%;
+    }
+
+    .focus-dial-card {
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      background: rgba(var(--surface-rgb), 0.55);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: inset 0 1px 1px var(--border-glow), var(--shadow-sm);
+      padding: 12px 13px 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .focus-dial-status {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* the round strip and auto-advance sit at the two ends of the row */
+    .focus-dial-status > .focus-intention-header {
+      flex: 1 1 auto;
+      min-width: 0;
+      width: 100%;
+    }
+
+    /* The five modes are one scrolling row now, not a two-row grid */
+    .focus-mode-selector {
+      display: flex;
+      align-items: stretch;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+      padding: 3px;
+      margin: 0 -3px;
+      border-radius: var(--radius-md);
+      background: rgba(0, 0, 0, 0.16);
+      border: 1px solid var(--border);
+    }
+    .focus-mode-selector::-webkit-scrollbar { display: none; }
+
+    .focus-mode-btn {
+      flex: 0 0 auto;
+      flex-direction: row;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 11px;
+      border-radius: 10px;
+      white-space: nowrap;
+      line-height: 1.2;
+    }
+
+    /* When there are more modes off the edge, the edge says so */
+    .focus-mode-selector.is-scrollable:not(.is-at-end) {
+      -webkit-mask-image: linear-gradient(90deg, #000 0, #000 calc(100% - 30px), transparent 100%);
+      mask-image: linear-gradient(90deg, #000 0, #000 calc(100% - 30px), transparent 100%);
+    }
+
+    .focus-mode-btn > span:not(.focus-mode-badge) {
+      font-size: 0.76rem;
+      font-weight: 800;
+    }
+
+    .focus-mode-btn .focus-mode-badge {
+      font-size: 0.6rem;
+      font-family: var(--font-mono);
+      font-weight: 750;
+      color: var(--text-muted);
+      opacity: 0.85;
+      padding-left: 7px;
+      margin-left: 1px;
+      border-left: 1px solid var(--border);
+    }
+
+    /* The ring — the reason this tab exists */
+    .focus-dial-ring {
+      padding: 0;
+    }
+    .focus-dial-ring .focus-gauge-container {
+      width: 206px;
+      height: 206px;
+    }
+    .focus-dial-ring .focus-digital-timer {
+      font-size: 3rem;
+    }
+    .focus-dial-ring .focus-phase-pill {
+      font-size: 0.62rem;
+      padding: 2px 9px;
+    }
+
+    /* The nudges sit under the dial — never inside the ring, where they
+       crossed its stroke and overflowed the dial. */
+    .focus-dial-ring .focus-time-adjusters {
+      margin-top: 10px;
+      gap: 8px;
+    }
+    #vibeSheet .focus-time-adjusters .focus-adj-btn {
+      min-height: 40px;
+      padding: 0 16px;
+      font-size: 0.82rem;
+    }
+
+    .focus-dial-card .focus-actions-bar { margin-top: 0; }
+
+    /* Session setup — the drawer that holds everything but the clock */
+    .focus-setup-card {
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      background: rgba(var(--surface-rgb), 0.5);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: inset 0 1px 1px var(--border-glow), var(--shadow-sm);
+      overflow: hidden;
+    }
+
+    #vibeSheet .focus-setup-toggle {
+      border-radius: 0;
+      min-height: 46px;
+    }
+
+    .focus-setup-toggle {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 12px 13px;
+      background: transparent;
+      border: none;
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      font-size: 0.82rem;
+      font-weight: 850;
+      text-align: left;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+    .focus-setup-toggle:hover { background: rgba(255, 255, 255, 0.04); }
+    .focus-setup-toggle:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: -2px;
+    }
+    .focus-setup-toggle > i:first-child {
+      color: var(--accent);
+      font-size: 0.8rem;
+      flex: 0 0 auto;
+    }
+    .focus-setup-title { white-space: nowrap; flex: 0 0 auto; }
+    .focus-setup-summary {
+      margin-left: auto;
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-align: right;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      max-width: 64%;
+    }
+    .focus-setup-caret {
+      color: var(--text-muted);
+      font-size: 0.68rem;
+      flex: 0 0 auto;
+      transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .focus-setup-card[data-open="1"] .focus-setup-caret {
+      transform: rotate(180deg);
+    }
+
+    .focus-setup-body {
+      padding: 0 13px 13px;
+      border-top: 1px solid var(--border);
+    }
+    .focus-setup-card[data-open="0"] .focus-setup-body { display: none; }
+
+    .focus-setup-card .focus-intention-card {
+      border: none;
+      background: transparent;
+      box-shadow: none;
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      padding: 12px 0 0;
+      gap: 10px;
+    }
+    .focus-setup-card .focus-custom-drawer { margin-top: 12px; }
+
+    /* A narrow or short screen: a smaller dial, and buttons that fit */
+    @media (max-width: 360px), (max-height: 720px) {
+      .focus-dial-card { gap: 8px; }
+      .focus-dial-ring .focus-gauge-container {
+        width: 178px;
+        height: 178px;
+      }
+      .focus-dial-ring .focus-digital-timer { font-size: 2.55rem; }
+      .focus-dial-ring .focus-time-adjusters { margin-top: 5px; }
+    }
+
+    @media (max-width: 360px) {
+      #vibeSheet .focus-dial-card .focus-start-btn,
+      #vibeSheet .focus-dial-card .focus-actions-bar .btn-secondary {
+        min-width: 0;
+        padding: 0 10px;
+        font-size: 0.78rem;
+      }
+      #vibeSheet .focus-time-adjusters .focus-adj-btn {
+        padding: 0 12px;
+        font-size: 0.76rem;
+      }
+    }
+
+    /* Wide screen: the ring sits beside the controls */
+    @media (min-width: 860px) {
+      .focus-dial-card {
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr);
+        grid-template-areas:
+          "status status"
+          "modes  modes"
+          "ring   actions";
+        align-items: center;
+        column-gap: 26px;
+        row-gap: 12px;
+        padding: 16px 18px 18px;
+      }
+      .focus-dial-status { grid-area: status; }
+      .focus-mode-selector { grid-area: modes; }
+      .focus-dial-ring { grid-area: ring; }
+      .focus-dial-card .focus-actions-bar {
+        grid-area: actions;
+        align-self: center;
+        flex-wrap: wrap;
+        max-width: 380px;
+      }
+      .focus-dial-ring .focus-gauge-container {
+        width: 232px;
+        height: 232px;
+      }
+      .focus-dial-ring .focus-digital-timer { font-size: 3.4rem; }
+      .focus-dial-card .focus-start-btn { flex: 1 1 100%; }
+      .focus-dial-card .focus-actions-bar .btn-secondary {
+        flex: 1 1 0;
+        min-height: 44px;
+      }
+    }
+
+    /* A very wide screen: the dial on the left, the work on the right */
+    @media (min-width: 1100px) {
+      .focus-studio-container {
+        display: grid;
+        grid-template-columns: minmax(360px, 440px) minmax(0, 1fr);
+        grid-template-areas:
+          "modes  modes"
+          "dial   setup"
+          "dial   analytics";
+        align-items: start;
+        column-gap: 18px;
+        row-gap: 14px;
+      }
+      .focus-mode-selector { grid-area: modes; }
+      .focus-dial-card {
+        grid-area: dial;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas:
+          "status"
+          "ring"
+          "actions";
+        justify-items: center;
+        row-gap: 14px;
+      }
+      .focus-dial-status {
+        grid-area: status;
+        justify-self: stretch;
+      }
+      .focus-dial-ring { grid-area: ring; }
+      .focus-dial-card .focus-actions-bar {
+        grid-area: actions;
+        align-self: center;
+        justify-self: center;
+        flex-wrap: wrap;
+        max-width: 380px;
+      }
+      .focus-setup-card { grid-area: setup; }
+      #focusAnalytics { grid-area: analytics; }
+    }
+
     /* Soundscape Card */
     .focus-soundscape-card {
       border: 1.5px solid var(--border);
@@ -14363,13 +14674,7 @@
 
     <!-- Projects -->
     <h2 class="section-title reveal" id="projectsSection">Selected Works</h2>
-    <div class="segment-ctrl reveal" id="projectFilter" style="margin: 0 8px 16px; padding-bottom: 4px;">
-      <button class="segment-btn active ripple-btn" onclick="filterProjects('All', this)">All</button>
-      <button class="segment-btn ripple-btn" onclick="filterProjects('Productivity', this)">Productivity</button>
-      <button class="segment-btn ripple-btn" onclick="filterProjects('UI Systems', this)">UI Systems</button>
-      <button class="segment-btn ripple-btn" onclick="filterProjects('Browser Tools', this)">Browser Tools</button>
-      <button class="segment-btn ripple-btn" onclick="filterProjects('Experiments', this)">Experiments</button>
-    </div>
+    <div class="segment-ctrl reveal" id="projectFilter" style="margin: 0 8px 16px; padding-bottom: 4px;"></div>
     
     <div>
       <div class="scroll-row reveal" id="projectContainer" style="padding-bottom: 16px;"></div>
@@ -14589,8 +14894,25 @@
   // Changelog bootstrap: renders latest updates immediately, even before the main app script finishes loading.
   // ▼ EDIT HERE: bump SITE_VERSION + add an entry at the TOP when you ship an update.
   //   Visitors see the new version automatically (live sync also pulls it from GitHub).
-  window.SITE_VERSION = 'v7.34';
+  window.SITE_VERSION = 'v7.36';
   window.SITE_CHANGELOG_FALLBACK = [
+    { version: 'v7.36', date: '10th Dec 2026', summary: 'The minute nudges stop overflowing the dial, and the work tabs follow the work.',
+      points: [
+        'The −1m, +1m and +5m buttons step out of the ring. They were circles sitting inside the dial, and their outer corners crossed the ring\u2019s own stroke \u2014 on a phone they spilled over the ring and over the clock face. They sit under the dial now, where they cannot overflow at any screen size, in either theme, with high contrast or larger text on.',
+        'The clock can be bigger now that the buttons are out of the way. The numbers are larger and clearer, and the dial reads as a clock face rather than a control panel.',
+        'HTML is the second filter in the Open Source shelf, straight after All, because most of what is there is a page.',
+        'The Selected Works tabs follow the works. They used to be a hand-written list in the markup, so a work that was added, re-categorised or removed left a tab behind that showed nothing \u2014 or hid a category that had just arrived. They are built from the works now: the order you already know comes first, anything new follows it, and a category nobody uses any more is dropped.',
+        'Nothing was taken away. Every work, every case study, every outcome chip, the live demo links, the source links and every stored key are exactly where they were.',
+      ] },
+    { version: 'v7.35', date: '10th Dec 2026', summary: 'The Focus tab opens on the clock itself, and a key stops at 24 characters.',
+      points: [
+        'The timer is the first thing you see. The Focus tab used to open with the mode grid, then the intention card, then the ring \u2014 so on a phone the clock sat below the fold and you had to scroll past two cards to reach it. The order is now the round strip, the mode, the ring, the buttons.',
+        'The five modes are one scrolling row of chips instead of a grid of tiles, so the mode costs you a single line of screen instead of two.',
+        'Everything else folded away. Your intention, the tag chips and the custom intervals now live under "Session setup", one tap below the dial, and it tells you what is set even while it is closed. It starts closed on a phone and open on a wide screen, and it remembers what you left it.',
+        'On a wide screen the ring sits on the left and the controls on the right, so the clock and the buttons share one row.',
+        'A key stops at 24 characters. The generator used to go to 32; the longest it offers now is 24, and the slider ends there too.',
+        'Nothing was taken away. Every mode, every preset, the round counter, auto-advance, the mission link, the tags, the custom intervals, the telemetry, the session log and every stored key are exactly where they were.',
+      ] },
     { version: 'v7.34', date: '9th Dec 2026', summary: 'The Toolkit is a console now. The nine instruments sit in a rack, always on screen, each one showing its own live reading.',
       points: [
         'There is no home screen any more. The Toolkit used to be a menu you went through: a page of cards, then a tool, then a back button to get out of it. It is a console now \u2014 the nine instruments sit in a rack at the top, always on screen, and the tool you pick works in the stage below. You are never somewhere that is only a list.',
@@ -15299,8 +15621,8 @@
     <!-- Focus Tab -->
     <div id="tabFocus" class="tab-content active">
       <div class="focus-studio-container">
-        <!-- Focus Mode Selector Tabs -->
-        <div class="focus-mode-selector">
+        <!-- ══════════ THE MODES — one row, every mode ══════════ -->
+        <div class="focus-mode-selector" role="group" aria-label="Session mode">
           <button class="focus-mode-btn active" type="button" onclick="setFocusMode('pomodoro', this)" data-mode="pomodoro">
             <i class="fa-solid fa-fire"></i>
             <span>Pomodoro</span>
@@ -15328,133 +15650,148 @@
           </button>
         </div>
 
-        <!-- Active Intention & Round Strip -->
-        <div class="focus-intention-card">
-          <div class="focus-intention-header">
-            <div class="focus-round-indicator">
-              <span class="focus-round-label" id="focusRoundText">ROUND 1 OF 4</span>
-              <div class="focus-round-dots" id="focusRoundDots">
-                <span class="focus-dot active"></span>
-                <span class="focus-dot"></span>
-                <span class="focus-dot"></span>
-                <span class="focus-dot"></span>
+        <!-- ══════════ THE DIAL — the clock comes first ══════════ -->
+        <section class="focus-dial-card" aria-label="Focus timer">
+          <div class="focus-dial-status">
+            <div class="focus-intention-header">
+              <div class="focus-round-indicator">
+                <span class="focus-round-label" id="focusRoundText">ROUND 1 OF 4</span>
+                <div class="focus-round-dots" id="focusRoundDots">
+                  <span class="focus-dot active"></span>
+                  <span class="focus-dot"></span>
+                  <span class="focus-dot"></span>
+                  <span class="focus-dot"></span>
+                </div>
+              </div>
+              <div class="focus-auto-toggle-wrap">
+                <label class="focus-auto-label" title="Automatically start breaks and next focus intervals">
+                  <input type="checkbox" id="focusAutoAdvance" onchange="toggleAutoAdvance()">
+                  <span>Auto-Advance</span>
+                </label>
               </div>
             </div>
-            <div class="focus-auto-toggle-wrap">
-              <label class="focus-auto-label" title="Automatically start breaks and next focus intervals">
-                <input type="checkbox" id="focusAutoAdvance" onchange="toggleAutoAdvance()">
-                <span>Auto-Advance</span>
-              </label>
-            </div>
           </div>
 
-          <div class="focus-input-wrap">
-            <i class="fa-solid fa-crosshairs focus-target-icon"></i>
-            <input type="text" id="focusSessionName" class="focus-intention-input" placeholder="What are you focusing on right now?" oninput="updateFocusIntention()">
-            <button class="focus-link-mission-btn" type="button" onclick="toggleFocusMissionPicker()" title="Link an active mission from Kanban"><i class="fa-solid fa-link"></i><span>Link Mission</span></button>
-          </div>
+          <div class="focus-hero-chronograph focus-dial-ring">
+            <div class="focus-gauge-container">
+              <svg class="focus-gauge-svg" viewBox="0 0 240 240">
+                <defs>
+                  <linearGradient id="focusGradFocus" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#10b981" />
+                    <stop offset="100%" stop-color="#06b6d4" />
+                  </linearGradient>
+                  <linearGradient id="focusGradBreak" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#8b5cf6" />
+                    <stop offset="100%" stop-color="#ec4899" />
+                  </linearGradient>
+                </defs>
+                <circle class="focus-ring-track" cx="120" cy="120" r="102" />
+                <circle class="focus-ring-fill" id="focusRingFill" cx="120" cy="120" r="102" />
+              </svg>
 
-          <!-- Linked Mission Badge -->
-          <div class="focus-linked-mission-badge" id="focusLinkedBadge" style="display:none;">
-            <div class="focus-linked-meta">
-              <i class="fa-solid fa-link" style="color:var(--accent);"></i>
-              <span class="focus-linked-text" id="focusLinkedText">Linked Mission</span>
-            </div>
-            <button class="focus-linked-unlink-btn" type="button" onclick="unlinkFocusMission()" title="Unlink mission"><i class="fa-solid fa-xmark"></i></button>
-          </div>
-
-          <!-- Mission Picker Dropdown Menu -->
-          <div class="focus-mission-picker-menu" id="focusMissionPicker" style="display:none;">
-            <div class="focus-picker-head">
-              <span><i class="fa-solid fa-list-check"></i> Select Active Mission to Link</span>
-              <button type="button" class="focus-picker-close" onclick="toggleFocusMissionPicker(false)"><i class="fa-solid fa-xmark"></i></button>
-            </div>
-            <div class="focus-picker-list" id="focusPickerList"></div>
-          </div>
-
-          <!-- Quick Tag Chips -->
-          <div class="focus-tag-chips">
-            <button type="button" class="focus-tag-chip" onclick="setFocusTag('#Code')">💻 #Code</button>
-            <button type="button" class="focus-tag-chip" onclick="setFocusTag('#Design')">🎨 #Design</button>
-            <button type="button" class="focus-tag-chip" onclick="setFocusTag('#Writing')">✍️ #Writing</button>
-            <button type="button" class="focus-tag-chip" onclick="setFocusTag('#Study')">📚 #Study</button>
-            <button type="button" class="focus-tag-chip" onclick="setFocusTag('#Admin')">⚡ #Admin</button>
-            <button type="button" class="focus-tag-chip" onclick="setFocusTag('#Research')">🔬 #Research</button>
-          </div>
-        </div>
-
-        <!-- Hero Chronograph & Radial Ring -->
-        <div class="focus-hero-chronograph">
-          <div class="focus-gauge-container">
-            <svg class="focus-gauge-svg" viewBox="0 0 240 240">
-              <defs>
-                <linearGradient id="focusGradFocus" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stop-color="#10b981" />
-                  <stop offset="100%" stop-color="#06b6d4" />
-                </linearGradient>
-                <linearGradient id="focusGradBreak" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stop-color="#8b5cf6" />
-                  <stop offset="100%" stop-color="#ec4899" />
-                </linearGradient>
-              </defs>
-              <circle class="focus-ring-track" cx="120" cy="120" r="102" />
-              <circle class="focus-ring-fill" id="focusRingFill" cx="120" cy="120" r="102" />
-            </svg>
-
-            <div class="focus-time-display-box">
-              <div class="focus-phase-pill" id="focusPhasePill">
-                <span class="focus-phase-indicator"></span>
-                <span id="focusPhaseLabel">FOCUS TIME</span>
-              </div>
+              <div class="focus-time-display-box">
+                <div class="focus-phase-pill" id="focusPhasePill">
+                  <span class="focus-phase-indicator"></span>
+                  <span id="focusPhaseLabel">FOCUS TIME</span>
+                </div>
               
-              <div class="focus-digital-timer" id="timerRunningWrap" onclick="toggleTimerDirectEdit()">25:00</div>
-              
-              <div class="focus-time-adjusters">
-                <button class="focus-adj-btn" type="button" onclick="adjustFocusTime(-60)" title="Minus 1 minute">-1m</button>
-                <button class="focus-adj-btn" type="button" onclick="adjustFocusTime(60)" title="Plus 1 minute">+1m</button>
-                <button class="focus-adj-btn" type="button" onclick="adjustFocusTime(300)" title="Plus 5 minutes">+5m</button>
+                <div class="focus-digital-timer" id="timerRunningWrap" onclick="toggleTimerDirectEdit()">25:00</div>
               </div>
+            </div>
+
+            <!-- The minute nudges live under the dial, not inside the ring:
+                 inside it they crossed the ring's stroke and overflowed. -->
+            <div class="focus-time-adjusters">
+              <button class="focus-adj-btn" type="button" onclick="adjustFocusTime(-60)" title="Minus 1 minute">-1m</button>
+              <button class="focus-adj-btn" type="button" onclick="adjustFocusTime(60)" title="Plus 1 minute">+1m</button>
+              <button class="focus-adj-btn" type="button" onclick="adjustFocusTime(300)" title="Plus 5 minutes">+5m</button>
             </div>
           </div>
 
-          <!-- Custom Time Inputs Drawer (1 Single Row on All Devices) -->
-          <div class="focus-custom-drawer" id="focusCustomDrawer" style="display:none;">
-            <div class="focus-custom-drawer-head">
-              <span class="focus-custom-drawer-title"><i class="fa-solid fa-clock"></i> Custom Intervals (Mins)</span>
-              <button class="focus-adj-btn" type="button" onclick="toggleTimerDirectEdit()"><i class="fa-solid fa-check"></i> Done</button>
-            </div>
-            <div class="focus-custom-inputs-single-row">
-              <div class="focus-custom-group">
-                <label>Focus (m)</label>
-                <input type="number" id="customTimeInput" class="focus-num-input" value="25" min="1" max="180" onchange="onCustomTimeChange()" oninput="onCustomTimeChange()">
-              </div>
-              <div class="focus-custom-group">
-                <label>Short Break</label>
-                <input type="number" id="customBreakInput" class="focus-num-input" value="5" min="1" max="60" onchange="onCustomTimeChange()" oninput="onCustomTimeChange()">
-              </div>
-              <div class="focus-custom-group">
-                <label>Long Break</label>
-                <input type="number" id="customLongBreakInput" class="focus-num-input" value="15" min="1" max="60" onchange="onCustomTimeChange()" oninput="onCustomTimeChange()">
-              </div>
-            </div>
+          <div class="focus-actions-bar">
+            <button class="primary-btn ripple-btn focus-start-btn" id="timerStart" type="button" onclick="toggleTimer()">
+              <i class="fa-solid fa-play" id="timerStartIcon"></i>
+              <span id="timerStartText">Start Focus</span>
+            </button>
+            <button class="btn-secondary ripple-btn" type="button" onclick="skipToNextPhase()" id="focusSkipBtn" title="Skip to next phase">
+              <i class="fa-solid fa-forward-step"></i>
+              <span>Skip</span>
+            </button>
+            <button class="btn-secondary ripple-btn" type="button" onclick="resetTimer()" title="Reset session">
+              <i class="fa-solid fa-rotate-left"></i>
+              <span>Reset</span>
+            </button>
           </div>
-        </div>
+        </section>
 
-        <!-- Primary Action Controls -->
-        <div class="focus-actions-bar">
-          <button class="primary-btn ripple-btn focus-start-btn" id="timerStart" type="button" onclick="toggleTimer()">
-            <i class="fa-solid fa-play" id="timerStartIcon"></i>
-            <span id="timerStartText">Start Focus</span>
+        <!-- ══════════ SESSION SETUP — everything but the clock ══════════ -->
+        <section class="focus-setup-card" id="focusSetupCard" data-open="0">
+          <button class="focus-setup-toggle" id="focusSetupToggle" type="button"
+                  onclick="toggleFocusSetup()" aria-expanded="false" aria-controls="focusSetupBody">
+            <i class="fa-solid fa-sliders" aria-hidden="true"></i>
+            <span class="focus-setup-title">Session setup</span>
+            <span class="focus-setup-summary" id="focusSetupSummary">Pomodoro</span>
+            <i class="fa-solid fa-chevron-down focus-setup-caret" aria-hidden="true"></i>
           </button>
-          <button class="btn-secondary ripple-btn" type="button" onclick="skipToNextPhase()" id="focusSkipBtn" title="Skip to next phase">
-            <i class="fa-solid fa-forward-step"></i>
-            <span>Skip</span>
-          </button>
-          <button class="btn-secondary ripple-btn" type="button" onclick="resetTimer()" title="Reset session">
-            <i class="fa-solid fa-rotate-left"></i>
-            <span>Reset</span>
-          </button>
-        </div>
+          <div class="focus-setup-body" id="focusSetupBody">
+            <div class="focus-intention-card">
+              <div class="focus-input-wrap">
+                <i class="fa-solid fa-crosshairs focus-target-icon"></i>
+                <input type="text" id="focusSessionName" class="focus-intention-input" placeholder="What are you focusing on right now?" oninput="updateFocusIntention()">
+                <button class="focus-link-mission-btn" type="button" onclick="toggleFocusMissionPicker()" title="Link an active mission from Kanban"><i class="fa-solid fa-link"></i><span>Link Mission</span></button>
+              </div>
+
+              <!-- Linked Mission Badge -->
+              <div class="focus-linked-mission-badge" id="focusLinkedBadge" style="display:none;">
+                <div class="focus-linked-meta">
+                  <i class="fa-solid fa-link" style="color:var(--accent);"></i>
+                  <span class="focus-linked-text" id="focusLinkedText">Linked Mission</span>
+                </div>
+                <button class="focus-linked-unlink-btn" type="button" onclick="unlinkFocusMission()" title="Unlink mission"><i class="fa-solid fa-xmark"></i></button>
+              </div>
+
+              <!-- Mission Picker Dropdown Menu -->
+              <div class="focus-mission-picker-menu" id="focusMissionPicker" style="display:none;">
+                <div class="focus-picker-head">
+                  <span><i class="fa-solid fa-list-check"></i> Select Active Mission to Link</span>
+                  <button type="button" class="focus-picker-close" onclick="toggleFocusMissionPicker(false)"><i class="fa-solid fa-xmark"></i></button>
+                </div>
+                <div class="focus-picker-list" id="focusPickerList"></div>
+              </div>
+
+              <!-- Quick Tag Chips -->
+              <div class="focus-tag-chips">
+                <button type="button" class="focus-tag-chip" onclick="setFocusTag('#Code')">💻 #Code</button>
+                <button type="button" class="focus-tag-chip" onclick="setFocusTag('#Design')">🎨 #Design</button>
+                <button type="button" class="focus-tag-chip" onclick="setFocusTag('#Writing')">✍️ #Writing</button>
+                <button type="button" class="focus-tag-chip" onclick="setFocusTag('#Study')">📚 #Study</button>
+                <button type="button" class="focus-tag-chip" onclick="setFocusTag('#Admin')">⚡ #Admin</button>
+                <button type="button" class="focus-tag-chip" onclick="setFocusTag('#Research')">🔬 #Research</button>
+              </div>
+            </div>
+
+              <div class="focus-custom-drawer" id="focusCustomDrawer" style="display:none;">
+                <div class="focus-custom-drawer-head">
+                  <span class="focus-custom-drawer-title"><i class="fa-solid fa-clock"></i> Custom Intervals (Mins)</span>
+                  <button class="focus-adj-btn" type="button" onclick="toggleTimerDirectEdit()"><i class="fa-solid fa-check"></i> Done</button>
+                </div>
+                <div class="focus-custom-inputs-single-row">
+                  <div class="focus-custom-group">
+                    <label>Focus (m)</label>
+                    <input type="number" id="customTimeInput" class="focus-num-input" value="25" min="1" max="180" onchange="onCustomTimeChange()" oninput="onCustomTimeChange()">
+                  </div>
+                  <div class="focus-custom-group">
+                    <label>Short Break</label>
+                    <input type="number" id="customBreakInput" class="focus-num-input" value="5" min="1" max="60" onchange="onCustomTimeChange()" oninput="onCustomTimeChange()">
+                  </div>
+                  <div class="focus-custom-group">
+                    <label>Long Break</label>
+                    <input type="number" id="customLongBreakInput" class="focus-num-input" value="15" min="1" max="60" onchange="onCustomTimeChange()" oninput="onCustomTimeChange()">
+                  </div>
+                </div>
+              </div>
+          </div>
+        </section>
 
         <!-- Telemetry & Analytics Dashboard -->
         <div id="focusAnalytics" class="focus-analytics-card">
@@ -15697,10 +16034,9 @@
               <button class="password-len-chip active" type="button" onclick="setPassLength(16)">16</button>
               <button class="password-len-chip" type="button" onclick="setPassLength(20)">20</button>
               <button class="password-len-chip" type="button" onclick="setPassLength(24)">24</button>
-              <button class="password-len-chip" type="button" onclick="setPassLength(32)">32</button>
             </div>
           </div>
-          <input type="range" id="passLen" class="pass-slider" min="6" max="32" value="16" aria-label="Password length in characters" oninput="updatePassControls(true)">
+          <input type="range" id="passLen" class="pass-slider" min="6" max="24" value="16" aria-label="Password length in characters" oninput="updatePassControls(true)">
         </div>
 
         <!-- Character Sets Matrix -->
@@ -17530,6 +17866,10 @@
       // Instant refresh of tool renderers & telemetry
       try {
         if (tabId === 'tabFocus' && typeof updateFocusUI === 'function') updateFocusUI();
+        if (tabId === 'tabFocus' && typeof jxFocusModeScrollHint === 'function') {
+          jxFocusModeScrollHint();
+          setTimeout(jxFocusModeScrollHint, 80);
+        }
         if (tabId === 'tabPlan') {
           if (typeof renderTodos === 'function') renderTodos();
           if (typeof renderHabits === 'function') renderHabits();
@@ -20465,6 +20805,7 @@
 
       const drawer = $('#focusCustomDrawer');
       if (drawer) drawer.style.display = (mode === 'custom') ? 'block' : 'none';
+      if (mode === 'custom') { try { setFocusSetup(true, false); } catch (e) {} }
 
       focusRound = 1;
       focusPhase = 'focus';
@@ -20498,6 +20839,7 @@
     function updateFocusIntention() {
       const input = $('#focusSessionName');
       window.currentIntention = input ? input.value.trim() : '';
+      try { jxFocusSetupSummary(); } catch (e) {}
       updateAvailabilityStatus(new Date());
     }
 
@@ -20517,6 +20859,7 @@
 
     function updateFocusUI() {
       jxSyncFocusCustomBadge();
+      try { jxFocusSetupSummary(); } catch (e) {}
       // While running, the displayed value is read from the wall clock so it
       // can never drift away from real elapsed time.
       if (focusEndsAt) {
@@ -20589,6 +20932,92 @@
         if (diBtn) diBtn.innerHTML = '<i class="fa-solid fa-play"></i>';
       }
     }
+
+    /* ═══════════════════════════════════════════════════════════
+       SESSION SETUP — the dial folds the rest away (v7.35)
+       ───────────────────────────────────────────────────────────
+       The dial shows the clock first. The intention, the tags and
+       the custom intervals live in a drawer under it, so the ring
+       never falls below the fold on a phone. The drawer remembers
+       whether you left it open, and on a wide screen it starts
+       open because there is room for it.
+       ═══════════════════════════════════════════════════════════ */
+    let jxFocusSetupTouched = false;
+
+    function focusSetupIsOpen() {
+      const card = document.getElementById('focusSetupCard');
+      return !!card && card.getAttribute('data-open') === '1';
+    }
+
+    function setFocusSetup(open, byUser) {
+      const card = document.getElementById('focusSetupCard');
+      if (!card) return;
+      card.setAttribute('data-open', open ? '1' : '0');
+      const btn = document.getElementById('focusSetupToggle');
+      if (btn) btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if (byUser) {
+        jxFocusSetupTouched = true;
+        try { localStorage.setItem('jsFocusSetupOpen', open ? '1' : '0'); } catch (e) {}
+      }
+      jxFocusSetupSummary();
+    }
+
+    function toggleFocusSetup() {
+      setFocusSetup(!focusSetupIsOpen(), true);
+    }
+
+    function jxFocusSetupSummary() {
+      const el = document.getElementById('focusSetupSummary');
+      if (!el) return;
+      const names = { pomodoro: 'Pomodoro', deep: 'Deep Work', flow: 'Flow', sprint: 'Sprint', custom: 'Custom' };
+      const preset = (typeof FOCUS_PRESETS !== 'undefined' && FOCUS_PRESETS[focusMode]) ? FOCUS_PRESETS[focusMode] : null;
+      const customMins = document.getElementById('customTimeInput');
+      const customBrk = document.getElementById('customBreakInput');
+      const mins = (focusMode === 'custom' && customMins)
+        ? (parseInt(customMins.value, 10) || 25)
+        : (preset ? preset.focus : 25);
+      const brk = (focusMode === 'custom' && customBrk)
+        ? (parseInt(customBrk.value, 10) || 5)
+        : (preset ? preset.shortBreak : 5);
+      const intentEl = document.getElementById('focusSessionName');
+      const intent = intentEl ? intentEl.value.trim() : '';
+      const label = (names[focusMode] || 'Pomodoro') + ' \u00b7 ' + mins + '/' + brk + 'm \u00b7 ' + (focusTotalRounds || 4) + ' rounds';
+      const text = intent ? (intent + ' \u2014 ' + label) : label;
+      if (el.textContent !== text) el.textContent = text;
+    }
+
+    function jxInitFocusSetup() {
+      let saved = null;
+      try { saved = localStorage.getItem('jsFocusSetupOpen'); } catch (e) {}
+      const open = (saved === '1' || saved === '0') ? (saved === '1') : (window.innerWidth > 860);
+      setFocusSetup(open, false);
+      window.addEventListener('resize', () => {
+        if (jxFocusSetupTouched) return;
+        const want = window.innerWidth > 860;
+        if (want !== focusSetupIsOpen()) setFocusSetup(want, false);
+      });
+    }
+
+    function jxFocusModeScrollHint() {
+      const row = document.querySelector('.focus-mode-selector');
+      if (!row) return;
+      const more = (row.scrollWidth - row.clientWidth) > 2;
+      row.classList.toggle('is-scrollable', more);
+      row.classList.toggle('is-at-end', !more || (row.scrollLeft + row.clientWidth) >= row.scrollWidth - 2);
+    }
+
+    try {
+      jxInitFocusSetup();
+      const _row = document.querySelector('.focus-mode-selector');
+      if (_row) {
+        jxFocusModeScrollHint();
+        _row.addEventListener('scroll', jxFocusModeScrollHint, { passive: true });
+        window.addEventListener('resize', jxFocusModeScrollHint);
+        if (typeof ResizeObserver !== 'undefined') {
+          try { new ResizeObserver(jxFocusModeScrollHint).observe(_row); } catch (e) {}
+        }
+      }
+    } catch (e) {}
 
     /* ═══════════════════════════════════════════════════════════
        TAB COUNTDOWN ENGINE — live title + favicon while a timer
@@ -21446,7 +21875,7 @@
       const slider = $('#passLen');
       if (!slider) return;
       const min = parseInt(slider.min || 6, 10);
-      const max = parseInt(slider.max || 32, 10);
+      const max = parseInt(slider.max || 24, 10);
       const len = Math.min(max, Math.max(min, parseInt(slider.value || 16, 10)));
       const pct = Math.max(0, Math.min(100, ((len - min) / (max - min)) * 100));
       
@@ -25122,6 +25551,42 @@
         '</article>';
     }
 
+    /* ── Selected Works: the filter tabs follow the works ──────────
+       The tabs used to be a hand-written list in the markup, so a
+       work that was added, re-categorised or removed left a tab
+       behind that showed nothing — or hid a category that had
+       arrived. They are now built from the works themselves: the
+       order you already know comes first, anything new follows it,
+       and a category nobody uses any more is dropped. */
+    const PROJECT_FILTER_ORDER = ['Productivity', 'UI Systems', 'Browser Tools', 'Experiments'];
+
+    function projectFilterTabs() {
+      const used = [];
+      projects.forEach(p => {
+        (p.outcomes || p.tags || []).forEach(t => {
+          const name = String(t || '').trim();
+          if (name && used.indexOf(name) < 0) used.push(name);
+        });
+      });
+      const known = PROJECT_FILTER_ORDER.filter(t => used.indexOf(t) >= 0);
+      const fresh = used.filter(t => known.indexOf(t) < 0);
+      return ['All'].concat(known, fresh);
+    }
+
+    function renderProjectFilters(active) {
+      const bar = $('#projectFilter');
+      if (!bar) return;
+      const current = active || 'All';
+      bar.innerHTML = projectFilterTabs().map(tag =>
+        '<button class="segment-btn ripple-btn' + (tag === current ? ' active' : '') +
+        '" type="button" data-project-filter="' + tag + '">' + tag + '</button>'
+      ).join('');
+      bar.querySelectorAll('[data-project-filter]').forEach(btn => {
+        btn.addEventListener('click', () => filterProjects(btn.dataset.projectFilter, btn));
+      });
+    }
+    window.renderProjectFilters = renderProjectFilters;
+
     function filterProjects(tag, btn) {
       if (btn) {
         haptic([50]); playSynthesizedSound('click');
@@ -25145,6 +25610,7 @@
     window.filterProjects = filterProjects;
     window.buildProjectCard = buildProjectCard;
 
+    renderProjectFilters('All');
     filterProjects('All');
     // Social row is a fixed 2-row grid now — no scroll dots needed.
 
@@ -30986,7 +31452,7 @@ async function ensureQRCodeLib() {
     function renderOpenSourceFilters() {
       const wrap = $('#openSourceFilters');
       if (!wrap) return;
-      const filters = ['All', 'JavaScript', 'HTML', 'CSS', 'React', 'Other'];
+      const filters = ['All', 'HTML', 'JavaScript', 'CSS', 'React', 'Other'];
       wrap.innerHTML = filters.map(filter => {
         const count = getFilterCount(filter);
         const disabled = filter !== 'All' && count === 0;
