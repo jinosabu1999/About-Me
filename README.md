@@ -290,7 +290,7 @@ Digital products, priced in ₹, sold through Gumroad and synced live on the sit
   <a href="https://www.instagram.com/jinosabu1999"><img src="https://img.shields.io/badge/Instagram-@jinosabu1999-e1306c?style=for-the-badge&logo=instagram&logoColor=white" alt="Instagram"></a>
   <a href="https://www.youtube.com/@JinoSabu1999"><img src="https://img.shields.io/badge/YouTube-@JinoSabu1999-ff0000?style=for-the-badge&logo=youtube&logoColor=white" alt="YouTube"></a>
   <a href="https://ko-fi.com/jinosabu1999"><img src="https://img.shields.io/badge/Ko--fi-support_me-29abe0?style=for-the-badge&logo=ko-fi&logoColor=white" alt="Ko-fi"></a>
-  <a href="https://paypal.me/jinosabu"><img src="https://img.shields.io/badge/PayPal-support-0079c1?style=for-the-badge&logo=paypal&logoColor=white" alt="PayPal"></a>
+  <a href="https://paypal.me/jinosabu1999"><img src="https://img.shields.io/badge/PayPal-support-0079c1?style=for-the-badge&logo=paypal&logoColor=white" alt="PayPal"></a>
 </p>
 
 Found something useful? A ⭐ on this repository helps more than you think.
