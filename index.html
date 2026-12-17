@@ -6425,10 +6425,12 @@
     /* v7.4 - the toolkit home hugs its content. A fixed 90vh panel left a
        ~320px dead zone under the 3x3 tool grid; opening an actual tool
        restores the full-height panel via the jx-tools-home class. */
+    /* v7.34 - the toolkit has no home view any more, so the sheet is
+       always the console: the rack, and the stage beside it. */
     #vibeSheet.jx-tools-home {
-      top: auto !important;
-      height: auto !important;
-      max-height: 86vh !important;
+      top: 10dvh !important;
+      height: 90dvh !important;
+      max-height: none !important;
     }
     .bottom-sheet .sheet-header {
       position: sticky;
@@ -8401,187 +8403,11 @@
       margin-bottom: 10px;
     }
 
-    /* ── Toolkit launcher (v7.22) ─────────────────────────────────
-       Nine tools in a flat grid had no shape: the launcher answered
-       "what is here" but never "what is in it". The tools are now
-       grouped by what they are for, and every tile carries one
-       honest line about what is actually inside it on this device. */
-    /* The toolkit button polish below makes every button in the sheet a
-       999px pill. The launcher is a grid of cards, so it opts back out. */
-    #vibeSheet .jx-tool-tile {
-      border-radius: 20px; min-height: 122px; white-space: normal; line-height: normal;
-    }
-    #vibeSheet .jx-tool-wide {
-      border-radius: 20px; min-height: 0; white-space: normal; line-height: normal;
-    }
-    #vibeSheet .jx-tool-continue {
-      border-radius: 18px; min-height: 0; white-space: normal; line-height: normal;
-    }
-    .jx-tools-launcher { max-width: 1120px; }
-    .jx-tools-groups { display: flex; flex-direction: column; gap: 22px; }
-    @media (min-width: 900px) {
-      .jx-tools-groups {
-        display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 26px 44px; align-items: start;
-      }
-    }
-    .jx-tool-group { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
-    .jx-tool-group-head {
-      margin: 0; display: flex; align-items: center; gap: 12px;
-      font-family: var(--font-mono); font-size: 0.54rem; font-weight: 800;
-      letter-spacing: 0.2em; text-transform: uppercase; color: var(--text-muted);
-    }
-    .jx-tool-group-head::after {
-      content: ''; flex: 1; height: 1px; min-width: 14px;
-      background: linear-gradient(90deg, var(--border), transparent);
-    }
-    .jx-tool-group-grid {
-      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px;
-    }
-    @media (min-width: 640px) {
-      .jx-tool-group-grid { grid-template-columns: repeat(auto-fill, minmax(152px, 1fr)); gap: 12px; }
-    }
-    @media (max-width: 380px) { .jx-tool-group-grid { gap: 8px; } }
-
-    /* Continue-where-you-left-off banner */
-    .jx-tool-continue {
-      display: flex; align-items: center; gap: 12px;
-      width: 100%; text-align: left;
-      padding: 11px 14px;
-      border-radius: 18px;
-      border: 1.5px solid var(--accent);
-      background: var(--accent-glow);
-      color: var(--text-main);
-      cursor: pointer;
-      box-shadow: 0 6px 22px -10px var(--accent-glow), inset 0 1px 1px var(--border-glow);
-      transition: transform 0.25s cubic-bezier(0.25, 1.5, 0.5, 1), box-shadow 0.2s;
-      -webkit-tap-highlight-color: transparent;
-      outline: none;
-    }
-    .jx-tool-continue:active { transform: scale(0.97); }
-    .jx-tool-continue:focus-visible { box-shadow: 0 0 0 3px var(--accent-glow), 0 6px 22px -10px var(--accent-glow); }
-    .jx-continue-icon {
-      width: 38px; height: 38px; flex: none;
-      border-radius: 12px;
-      display: flex; align-items: center; justify-content: center;
-      background: var(--accent); color: var(--accent-text);
-      font-size: 0.95rem;
-      box-shadow: 0 4px 12px -4px var(--accent-glow);
-    }
-    .jx-continue-copy { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
-    .jx-continue-copy small { font-size: 0.6rem; font-weight: 850; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); }
-    .jx-continue-copy strong { font-size: 0.92rem; font-weight: 850; letter-spacing: -0.01em; }
-    .jx-continue-status {
-      font-family: var(--font-mono); font-size: 0.62rem; font-weight: 700;
-      letter-spacing: 0.02em; color: var(--text-secondary); margin-top: 1px;
-    }
-
-    /* Tool tiles */
-    .jx-tool-tile {
-      position: relative;
-      display: flex; flex-direction: column;
-      align-items: center; justify-content: flex-start;
-      gap: 7px;
-      text-align: center;
-      padding: 14px 6px 12px;
-      min-height: 122px;
-      border-radius: 20px;
-      border: 1px solid var(--border);
-      background: linear-gradient(165deg, rgba(var(--surface-rgb), 0.8), rgba(var(--surface-rgb), 0.48));
-      box-shadow: var(--shadow-sm), inset 0 1px 1px var(--border-glow);
-      color: var(--text-main);
-      cursor: pointer;
-      transition: transform 0.25s cubic-bezier(0.25, 1.5, 0.5, 1), border-color 0.25s ease, box-shadow 0.25s ease;
-      -webkit-tap-highlight-color: transparent;
-      outline: none;
-      overflow: hidden;
-    }
-    .jx-tool-tile::after {
-      content: '';
-      position: absolute; inset: 0;
-      background: radial-gradient(circle at 50% 0%, rgba(var(--tile), 0.15), transparent 70%);
-      opacity: 0;
-      transition: opacity 0.25s ease;
-      pointer-events: none;
-    }
-    .jx-tool-tile:hover::after { opacity: 1; }
-    .jx-tool-tile:hover { transform: translateY(-3px); border-color: rgba(var(--tile), 0.45); box-shadow: var(--shadow-md), inset 0 1px 1px var(--border-glow); }
-    .jx-tool-tile:active { transform: scale(0.92); }
-    .jx-tool-tile:focus-visible { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-glow), var(--shadow-md); }
-    .jx-tile-icon {
-      width: 46px; height: 46px; flex: none;
-      border-radius: 16px;
-      display: flex; align-items: center; justify-content: center;
-      font-size: 1.15rem;
-      background: rgba(var(--tile), 0.16);
-      color: rgb(var(--tile));
-      box-shadow: inset 0 0 0 1px rgba(var(--tile), 0.3);
-    }
-    [data-theme="light"] .jx-tile-icon { filter: saturate(1.5) brightness(0.78); }
-    .jx-tile-name {
-      width: 100%; margin-top: auto; font-size: 0.72rem; font-weight: 800;
-      letter-spacing: -0.01em; line-height: 1.15;
-    }
-    .jx-tile-status {
-      width: 100%; font-family: var(--font-mono); font-size: 0.55rem; font-weight: 700;
-      letter-spacing: 0.01em; line-height: 1.25; color: var(--text-muted);
-      max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
-    }
-
-    /* Wide Scratchpad feature card */
-    .jx-tool-wide {
-      position: relative;
-      display: flex; align-items: center; gap: 13px;
-      width: 100%; text-align: left;
-      padding: 14px 16px;
-      border-radius: 20px;
-      border: 1px solid rgba(var(--tile), 0.35);
-      background: linear-gradient(150deg, rgba(var(--tile), 0.15), rgba(var(--surface-rgb), 0.5));
-      box-shadow: var(--shadow-sm), inset 0 1px 1px var(--border-glow);
-      color: var(--text-main);
-      cursor: pointer;
-      transition: transform 0.25s cubic-bezier(0.25, 1.5, 0.5, 1), box-shadow 0.2s;
-      -webkit-tap-highlight-color: transparent;
-      outline: none;
-      overflow: hidden;
-    }
-    .jx-tool-wide:hover { transform: translateY(-2px); box-shadow: var(--shadow-md), inset 0 1px 1px var(--border-glow); }
-    .jx-tool-wide:active { transform: scale(0.97); }
-    .jx-tool-wide:focus-visible { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-glow), var(--shadow-md); }
-    .jx-wide-copy { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
-    .jx-wide-copy strong { font-size: 0.92rem; font-weight: 850; letter-spacing: -0.01em; }
-    .jx-wide-copy small { font-size: 0.7rem; color: var(--text-muted); font-weight: 600; }
-    .jx-continue-arrow { color: var(--text-muted); font-size: 0.9rem; transition: transform 0.25s cubic-bezier(0.25, 1.5, 0.5, 1), color 0.2s; }
-    .jx-tool-wide:hover .jx-continue-arrow, .jx-tool-continue:hover .jx-continue-arrow { transform: translateX(4px); color: var(--accent); }
-
-    /* On-device privacy footer */
-    .jx-tools-foot {
-      display: flex; align-items: center; justify-content: center; gap: 7px;
-      padding: 6px 0 0;
-      font-size: 0.66rem; font-weight: 700;
-      color: var(--text-muted);
-      text-align: center;
-    }
-    .jx-tools-foot i { color: var(--accent); }
-
-    .bottom-sheet.open .jx-tool-group { animation: jxTileIn 0.45s cubic-bezier(0.16, 1, 0.3, 1) backwards; }
-    .bottom-sheet.open .jx-tool-group:nth-child(1) { animation-delay: 0.04s; }
-    .bottom-sheet.open .jx-tool-group:nth-child(2) { animation-delay: 0.1s; }
-    .bottom-sheet.open .jx-tool-group:nth-child(3) { animation-delay: 0.16s; }
-    .bottom-sheet.open .jx-tool-group:nth-child(4) { animation-delay: 0.22s; }
-    .bottom-sheet.open .jx-tool-continue { animation: jxTileIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) 0.05s backwards; }
-    .bottom-sheet.open .jx-tool-wide { animation: jxTileIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) 0.3s backwards; }
-    .bottom-sheet.open .jx-tools-foot { animation: fadeIn 0.5s ease-out 0.4s backwards; }
-    @keyframes jxTileIn { from { opacity: 0; transform: translateY(14px) scale(0.97); } to { opacity: 1; transform: none; } }
+    /* ── Toolkit launcher ────────────────────────────────────────
+       The launcher used to be a grid of nine cards. It is a rack
+       now - see the v7.34 block at the end of this stylesheet. */
     #toolkitTabWrap[hidden] { display: none !important; }
-    @media (max-width: 380px) {
-      .jx-tool-tile { padding: 12px 4px 10px; min-height: 112px; }
-      .jx-tile-icon { width: 42px; height: 42px; font-size: 1.05rem; }
-      .jx-tile-name { font-size: 0.66rem; }}
-    @media (prefers-reduced-motion: reduce) {
-      .jx-tool-tile, .jx-tool-wide, .jx-tool-continue, .jx-tool-group { transition: none !important; animation: none !important; }
-      .jx-tool-tile:hover { transform: none; }
-      .jx-tool-back { transition: none !important; }}
+
     /* Honest visitor counter: state dot on the footer pill */
     .footer-metric-pill[data-state="live"]::after,
     .footer-metric-pill[data-state="cache"]::after,
@@ -13903,7 +13729,277 @@
       .container { max-width: 880px; }
     }
     /* "1 stars" reads wrong. */
-    .repo-meta span { white-space: nowrap; }</style>
+    .repo-meta span { white-space: nowrap; }
+
+    /* ═══════════════════════════════════════════════════════════
+       v7.34 — THE RACK.
+       The toolkit used to be a screen you navigated through: a menu
+       of nine cards, then a tool. It is a console now. The nine
+       instruments sit in a rack, always on screen, each one showing
+       its own live reading; you pick one and the stage works it.
+       There is no home screen and no dashboard — the rack is the
+       index, the stage is the work.
+       ═══════════════════════════════════════════════════════════ */
+
+    /* ── The rack ──────────────────────────────────────────────────
+       One markup, two presentations: a horizontal strip of instrument
+       chips on a phone, a vertical column of instrument rows on a
+       wide screen. Both are the same nine tools in the same order. */
+    #vibeSheet > .jx-tools-launcher {
+      position: sticky;
+      top: var(--jx-head-h, 78px);
+      z-index: 5;
+      /* The sheet is a flex column: without this the rack would be
+         squeezed to fit beside the tool panel. */
+      flex: 0 0 auto;
+      display: flex;
+      flex-direction: row;
+      align-items: stretch;
+      gap: 7px;
+      width: auto;
+      max-width: none;
+      margin: 0 -24px 14px;
+      padding: 8px 24px 10px;
+      overflow-x: auto;
+      overflow-y: hidden;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+      scroll-behavior: smooth;
+      background: linear-gradient(180deg, rgba(var(--surface-rgb), 0.97) 0%, rgba(var(--surface-rgb), 0.9) 100%);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(20px) saturate(160%);
+      -webkit-backdrop-filter: blur(20px) saturate(160%);
+    }
+    #vibeSheet > .jx-tools-launcher::-webkit-scrollbar { display: none; }
+    /* The rack sits flush under the sticky header, so it never needs a
+       measured offset of its own — the header's height is published as
+       a variable and the rack sticks right below it. */
+    #vibeSheet > .jx-tools-header { margin-bottom: 0; }
+
+    /* An instrument. */
+    #vibeSheet .jx-rack-item {
+      position: relative;
+      flex: 0 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      width: 74px;
+      min-height: 74px;
+      padding: 8px 4px 7px;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      background: rgba(var(--surface-rgb), 0.5);
+      color: var(--text-secondary);
+      font: inherit;
+      line-height: 1.15;
+      text-align: center;
+      cursor: pointer;
+      overflow: hidden;
+      transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease, color 0.18s ease;
+      -webkit-tap-highlight-color: transparent;
+      outline: none;
+    }
+    #vibeSheet .jx-rack-item:hover { border-color: rgba(var(--tile), 0.5); color: var(--text-main); }
+    #vibeSheet .jx-rack-item:active { transform: scale(0.95); }
+    #vibeSheet .jx-rack-item:focus-visible { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-glow); }
+    #vibeSheet .jx-rack-item.active {
+      color: var(--text-main);
+      border-color: rgba(var(--tile), 0.62);
+      background-color: rgba(var(--surface-rgb), 0.62);
+      background-image: linear-gradient(168deg, rgba(var(--tile), 0.22), rgba(var(--surface-rgb), 0.6) 68%);
+      box-shadow: var(--shadow-sm), inset 0 1px 1px var(--border-glow);
+    }
+    /* The instrument that is running right now gets a lamp. */
+    #vibeSheet .jx-rack-item.is-live::after {
+      content: '';
+      position: absolute; top: 7px; right: 7px;
+      width: 7px; height: 7px; border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 24%, transparent);
+      animation: jxRackLamp 1.9s ease-in-out infinite;
+    }
+    @keyframes jxRackLamp { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+
+    #vibeSheet .jx-rack-icon {
+      width: 28px; height: 28px; flex: none;
+      border-radius: 9px;
+      display: grid; place-items: center;
+      font-size: 0.76rem;
+      background: rgba(var(--tile), 0.14);
+      color: rgb(var(--tile));
+      box-shadow: inset 0 0 0 1px rgba(var(--tile), 0.3);
+    }
+    /* On a light screen the bright hue would be amber on amber, so the
+       instrument's own text and icon use its deep variant instead. */
+    [data-theme="light"] #vibeSheet .jx-rack-icon {
+      background: rgba(var(--tile-deep), 0.14);
+      color: rgb(var(--tile-deep));
+      box-shadow: inset 0 0 0 1px rgba(var(--tile-deep), 0.26);
+    }
+    #vibeSheet .jx-rack-item.active .jx-rack-icon {
+      background: rgb(var(--tile));
+      color: #0b0b12;
+      box-shadow: 0 3px 10px -4px rgba(var(--tile), 0.9);
+    }
+    [data-theme="light"] #vibeSheet .jx-rack-item.active .jx-rack-icon {
+      background: rgb(var(--tile));
+      color: #0b0b12;
+      box-shadow: 0 3px 10px -4px rgba(var(--tile), 0.9);
+    }
+
+    #vibeSheet .jx-rack-copy {
+      display: flex; flex-direction: column; align-items: center; gap: 0;
+      min-width: 0; max-width: 100%;
+    }
+    #vibeSheet .jx-rack-name {
+      font-size: 0.62rem; font-weight: 800; letter-spacing: -0.01em; line-height: 1.2;
+      color: inherit;
+      max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    }
+    #vibeSheet .jx-rack-sub {
+      display: none;
+      font-size: 0.62rem; font-weight: 600; color: var(--text-muted); line-height: 1.3;
+      max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    }
+    #vibeSheet .jx-rack-read {
+      font-family: var(--font-mono);
+      font-size: 0.68rem; font-weight: 800; letter-spacing: -0.01em;
+      font-variant-numeric: tabular-nums;
+      color: var(--text-muted);
+      max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    }
+    #vibeSheet .jx-rack-item.active .jx-rack-read { color: rgb(var(--tile)); }
+    [data-theme="light"] #vibeSheet .jx-rack-item.active .jx-rack-read { color: rgb(var(--tile-deep)); }
+    #vibeSheet .jx-rack-item.is-live .jx-rack-read { color: var(--accent); }
+
+    /* The scratchpad sits at the end of the rack, separated by a rule. */
+    #vibeSheet .jx-rack-split {
+      flex: 0 0 auto;
+      width: 1px;
+      align-self: stretch;
+      margin: 4px 3px;
+      background: var(--border);
+    }
+    #vibeSheet .jx-rack-foot {
+      display: none;
+      margin-top: auto;
+      padding: 16px 6px 2px;
+      font-size: 0.64rem; font-weight: 700; color: var(--text-muted);
+      line-height: 1.45;
+    }
+    #vibeSheet .jx-rack-foot i { color: var(--accent); }
+
+    @media (max-width: 520px) {
+      #vibeSheet > .jx-tools-launcher {
+        margin-left: -16px; margin-right: -16px;
+        padding-left: 16px; padding-right: 16px;
+      }
+      #vibeSheet .jx-rack-item { width: 68px; min-height: 66px; padding: 7px 3px 6px; }
+      #vibeSheet .jx-rack-icon { width: 26px; height: 26px; font-size: 0.72rem; }
+    }
+    @media (max-width: 380px) {
+      #vibeSheet .jx-rack-item { width: 66px; min-height: 66px; padding: 7px 3px 6px; }
+      #vibeSheet .jx-rack-icon { width: 26px; height: 26px; font-size: 0.72rem; }
+      #vibeSheet .jx-rack-name { font-size: 0.58rem; }
+      #vibeSheet .jx-rack-read { font-size: 0.64rem; }
+    }
+
+    /* ── The wide screen ───────────────────────────────────────────
+       The rack becomes the left column of the console and the tool
+       works in the stage beside it, so every instrument stays one
+       click away while you are working in one. */
+    @media (min-width: 1080px) {
+      dialog#vibeSheet[open] {
+        display: grid;
+        grid-template-columns: 292px minmax(0, 1fr);
+        grid-template-rows: auto minmax(0, 1fr);
+        grid-template-areas: "head head" "rack stage";
+        top: 5vh; bottom: 0; height: auto; max-height: none !important;
+        overflow: hidden;
+        padding: 0;
+        border-radius: 36px 36px 0 0;
+      }
+      #vibeSheet > .jx-tools-header {
+        grid-area: head;
+        margin: 0;
+        padding: 26px 26px 14px;
+        border-bottom: 1px solid var(--border);
+      }
+      #vibeSheet > .jx-tools-launcher {
+        grid-area: rack;
+        position: static;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 6px;
+        margin: 0;
+        padding: 18px 14px 18px;
+        overflow-x: hidden;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        background: rgba(var(--surface-rgb), 0.32);
+        border-bottom: none;
+        border-right: 1px solid var(--border);
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+      }
+      #vibeSheet > .tab-content {
+        grid-area: stage;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+      }
+      #vibeSheet > .tab-content.active {
+        min-height: 0;
+        padding: 20px 26px calc(28px + var(--safe-bottom));
+      }
+      #vibeSheet .jx-rack-item {
+        flex-direction: row;
+        align-items: center;
+        gap: 11px;
+        width: 100%;
+        min-height: 58px;
+        padding: 9px 11px;
+        border-radius: 14px;
+        text-align: left;
+      }
+      #vibeSheet .jx-rack-icon { width: 32px; height: 32px; border-radius: 10px; font-size: 0.86rem; }
+      #vibeSheet .jx-rack-copy { flex: 1; min-width: 0; align-items: flex-start; gap: 1px; }
+      #vibeSheet .jx-rack-name { font-size: 0.76rem; }
+      #vibeSheet .jx-rack-sub { display: block; }
+      #vibeSheet .jx-rack-read { font-size: 0.86rem; text-align: right; }
+      #vibeSheet .jx-rack-split { width: auto; height: 1px; align-self: auto; margin: 9px 2px; }
+      #vibeSheet .jx-rack-foot { display: block; }
+    }
+
+    /* High contrast wants firmer edges on the rack. */
+    [data-high-contrast="true"] #vibeSheet .jx-rack-item {
+      border-color: var(--border-strong);
+      background: rgba(var(--surface-rgb), 0.75);
+    }
+    [data-high-contrast="true"] #vibeSheet .jx-rack-item.active {
+      border-color: var(--accent);
+      border-width: 2px;
+    }
+    [data-high-contrast="true"] #vibeSheet .jx-rack-sub,
+    [data-high-contrast="true"] #vibeSheet .jx-rack-read { color: var(--text-secondary); }
+    [data-high-contrast="true"] #vibeSheet > .jx-tools-launcher {
+      background: rgba(var(--surface-rgb), 0.98);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      #vibeSheet .jx-rack-item { transition: none !important; }
+      #vibeSheet .jx-rack-item:active { transform: none; }
+      #vibeSheet .jx-rack-item.is-live::after { animation: none !important; }
+      #vibeSheet > .jx-tools-launcher { scroll-behavior: auto; }
+    }
+    [data-reduce-motion="true"] #vibeSheet .jx-rack-item {
+      transition: none !important; animation: none !important;
+    }
+    [data-reduce-motion="true"] #vibeSheet .jx-rack-item:active { transform: none; }
+    [data-reduce-motion="true"] #vibeSheet .jx-rack-item.is-live::after { animation: none !important; }
+    [data-reduce-motion="true"] #vibeSheet > .jx-tools-launcher { scroll-behavior: auto; }
+
+</style>
 
 </head>
 <body>
@@ -14493,8 +14589,27 @@
   // Changelog bootstrap: renders latest updates immediately, even before the main app script finishes loading.
   // ▼ EDIT HERE: bump SITE_VERSION + add an entry at the TOP when you ship an update.
   //   Visitors see the new version automatically (live sync also pulls it from GitHub).
-  window.SITE_VERSION = 'v7.32';
+  window.SITE_VERSION = 'v7.34';
   window.SITE_CHANGELOG_FALLBACK = [
+    { version: 'v7.34', date: '9th Dec 2026', summary: 'The Toolkit is a console now. The nine instruments sit in a rack, always on screen, each one showing its own live reading.',
+      points: [
+        'There is no home screen any more. The Toolkit used to be a menu you went through: a page of cards, then a tool, then a back button to get out of it. It is a console now \u2014 the nine instruments sit in a rack at the top, always on screen, and the tool you pick works in the stage below. You are never somewhere that is only a list.',
+        'Every instrument shows its own reading, taken live from the data you already have. The timer shows the clock when a session is running and the minutes you have focused today when it is not. Missions show how many are open. Keys, snippets, counters, scans and codes each show how many you have. Nothing is estimated and nothing is made up \u2014 an instrument with nothing in it says what it is for instead of showing a fake zero.',
+        'The running instrument is lit. While a focus session or the stopwatch is going, its chip in the rack carries a small lamp and its reading is in the accent colour, so you can see what is running without leaving the tool you are in.',
+        'Switching is one tap from anywhere. The rack is always there \u2014 nine instruments, in the same order they have always been in \u2014 so the move from the timer to the scanner, or from a code to your missions, never needs a detour through a menu.',
+        'On a wide screen the rack becomes the left column of the console and the tool works beside it, so every instrument stays one click away while you are working in one. On a phone the same rack is a strip of chips under the header.',
+        'The back button now means something. It goes back to the instrument you were in before this one, rather than to a page that only listed tools.',
+        'Nothing was taken away. All nine tools are still there, with the Smart Scratchpad at the end of the rack, and every note, mission, snippet, scan, key, counter and code is still exactly where you left it.',
+      ] },
+    { version: 'v7.33', date: '8th Dec 2026', summary: 'The Toolkit opens on your day, not on a wall of empty boxes.',
+      points: [
+        'The Toolkit is a desk now. It used to open on nine equal cards that mostly said \u201CNothing open\u201D, \u201CNo laps yet\u201D and \u201CClipboard empty\u201D \u2014 nine ways of saying there was nothing there yet. It now opens on what is actually happening: a Today panel with the focus timer, today\u2019s focused minutes, your day streak and the missions still open.',
+        'If a focus session is running, its clock is the first thing you see, live and counting down, and it says whether it is running or paused. Tap it and you are in the timer.',
+        'You can pick up where you stopped. Under Today there is a row of the last thing you touched in each tool \u2014 the last snippet, the last note, the last scan, the last code \u2014 each one showing how long ago it was. Tap it and it takes you straight there.',
+        'Tools that hold your work are marked. A tile with something in it is lit and carries a small dot, and a tile with nothing in it now says what the tool is for instead of telling you there is nothing there.',
+        'Switching tools no longer needs a detour. While a tool is open there is now a rail across the top of the header with all nine tools on it. One tap takes you from the focus timer to the scanner, or from a code to your missions.',
+        'Nothing was taken away. All nine tools are still there, in the same four groups, and every note, mission, snippet, scan, key, counter and code is still exactly where you left it.',
+      ] },
     { version: 'v7.32', date: '7th Dec 2026', summary: 'High contrast now works in the light theme as well, instead of blanking the page.',
       points: [
         'The page is not blank any more. Turning on High contrast while the light theme was running painted every quiet line \u2014 the role under your name, the paragraph about what you build, your location, the clock and the section chips \u2014 in near-white on a near-white page. They measured 1.13:1 against the background. You could not read them at all.',
@@ -15155,20 +15270,15 @@
   <dialog class="bottom-sheet" id="vibeSheet" tabindex="-1" aria-label="Digital Toolkit">
     <div class="drag-handle"></div>
     <div class="sheet-header jx-tools-header" id="jxToolsHeader">
-      <button class="jx-tool-back ripple-btn" id="jxToolBack" type="button" aria-label="Back to all tools" onclick="jxShowToolsHome()"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i></button>
+      <button class="jx-tool-back ripple-btn" id="jxToolBack" type="button" aria-label="Back to the previous tool" onclick="jxToolBack()"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i></button>
       <div class="jx-tools-heading">
-        <div class="jx-tools-breadcrumb" id="jxToolsBreadcrumb" style="display:none;">
-          <button type="button" class="jx-breadcrumb-btn" onclick="jxShowToolsHome()"><i class="fa-solid fa-shapes"></i> Toolkit</button>
-          <span class="jx-breadcrumb-sep"><i class="fa-solid fa-chevron-right"></i></span>
-          <span class="jx-breadcrumb-current" id="jxBreadcrumbCurrent">Tool</span>
-        </div>
-        <h2 class="sheet-title" id="jxToolsTitle">Digital Toolkit</h2>
-        <p class="jx-tools-sub" id="jxToolsSub">Pick a tool — everything runs on your device</p>
+        <h2 class="sheet-title" id="jxToolsTitle">Toolbox</h2>
+        <p class="jx-tools-sub" id="jxToolsSub">Nine instruments, all on this device</p>
       </div>
       <button class="sheet-close-btn ripple-btn" onclick="closeAllSheets()" aria-label="Close and return home"><i class="fa-solid fa-xmark"></i><span class="sheet-close-label">Close</span></button>
     </div>
 
-    <div class="jx-tools-launcher" id="jxToolsLauncher" aria-label="All tools"></div>
+    <div class="jx-tools-launcher jx-rack" id="jxToolsLauncher" role="group" aria-label="Toolbox instruments"></div>
 
     <div class="scroll-fade-wrapper" id="toolkitTabWrap" hidden style="margin-bottom: 24px;">
       <div class="fade-left" id="tabFadeLeft"></div>
@@ -16816,6 +16926,9 @@
       if (key !== 'jsSmartNotes') {
         try { localStorage.setItem(key, JSON.stringify(val)); } catch(e){}
       }
+      /* v7.34 - the rack reads the same storage, so a write anywhere in
+         the app is a reason to redraw the readings. */
+      try { if (typeof jxQueueRackRefresh === 'function') jxQueueRackRefresh(); } catch (e) {}
     }
 
 
@@ -17014,178 +17127,404 @@
     });
 
     /* ═══════════════════════════════════════════════════════════
-       TOOLKIT LAUNCHER — grid home + drill-down navigation.
+       TOOLKIT — THE RACK (v7.34)
+       The toolkit used to be a screen you navigated through: a menu
+       of nine cards, then a tool. It is a console now. The nine
+       instruments sit in a rack, always on screen, each one showing
+       its own live reading; you pick one and the stage works it.
+       There is no home screen and no dashboard — the rack is the
+       index, the stage is the work.
        The legacy tab bar stays in the DOM (hidden) for compat.
        ═══════════════════════════════════════════════════════════ */
+    /* Each instrument has a hue of its own. On a dark screen the bright
+       hue is used for its text; on a light screen the deep variant is,
+       because the bright one would be amber on amber. */
     const JX_TOOLS = {
-      tabFocus:     { name: 'Focus Timer', icon: 'fa-bolt',           hue: '255,159,10',  desc: 'Deep-work countdown & flow states' },
-      tabPlan:      { name: 'Missions',    icon: 'fa-list-check',     hue: '48,209,88',   desc: 'Kanban board, streaks & habits' },
-      tabStopwatch: { name: 'Stopwatch',   icon: 'fa-stopwatch',      hue: '100,210,255', desc: 'Laps, splits & session history' },
-      tabPass:      { name: 'Passwords',   icon: 'fa-key',            hue: '191,90,242',  desc: 'Generate & rate strong keys' },
-      tabClip:      { name: 'Clipboard',   icon: 'fa-clipboard-list', hue: '10,132,255',  desc: 'Smart history & pinned snippets' },
-      tabCounters:  { name: 'Counters',    icon: 'fa-plus-minus',     hue: '255,214,10',  desc: 'Tally habits, reps & anything' },
-      tabScanner:   { name: 'Scanner',     icon: 'fa-camera',         hue: '255,69,58',   desc: 'QR, any barcode & text (OCR)' },
-      tabQR:        { name: 'QR Studio',   icon: 'fa-qrcode',         hue: '0,229,255',   desc: 'Design, verify, print & batch' },
-      tabData:      { name: 'Data Vault',  icon: 'fa-database',       hue: '142,142,153', desc: 'Backup, restore & privacy controls' }
+      tabFocus:     { name: 'Focus Timer', short: 'Focus',     icon: 'fa-bolt',           hue: '255,159,10',  deep: '161,92,0',   desc: 'Deep-work countdown & flow states' },
+      tabPlan:      { name: 'Missions',    short: 'Missions', icon: 'fa-list-check',     hue: '48,209,88',   deep: '16,121,58',  desc: 'Kanban board, streaks & habits' },
+      tabStopwatch: { name: 'Stopwatch',   short: 'Stopwatch',icon: 'fa-stopwatch',      hue: '100,210,255', deep: '10,107,150', desc: 'Laps, splits & session history' },
+      tabPass:      { name: 'Passwords',   short: 'Keys',     icon: 'fa-key',            hue: '191,90,242',  deep: '122,37,184', desc: 'Generate & rate strong keys' },
+      tabClip:      { name: 'Clipboard',   short: 'Clips',    icon: 'fa-clipboard-list', hue: '10,132,255',  deep: '10,83,184',  desc: 'Smart history & pinned snippets' },
+      tabCounters:  { name: 'Counters',    short: 'Counters', icon: 'fa-plus-minus',     hue: '255,214,10',  deep: '122,92,0',   desc: 'Tally habits, reps & anything' },
+      tabScanner:   { name: 'Scanner',     short: 'Scan',     icon: 'fa-camera',         hue: '255,69,58',   deep: '179,39,31',  desc: 'QR, any barcode & text (OCR)' },
+      tabQR:        { name: 'QR Studio',   short: 'QR',       icon: 'fa-qrcode',         hue: '0,229,255',   deep: '0,107,125',  desc: 'Design, verify, print & batch' },
+      tabData:      { name: 'Data Vault',  short: 'Vault',    icon: 'fa-database',       hue: '142,142,153', deep: '85,85,95',   desc: 'Backup, restore & privacy controls' }
     };
+    /* The order of the rack. It is the order the tools have always
+       been in, so nothing anyone learned is thrown away. */
+    const JX_TOOL_ORDER = ['tabFocus', 'tabPlan', 'tabStopwatch', 'tabPass', 'tabClip', 'tabCounters', 'tabScanner', 'tabQR', 'tabData'];
+
     function jxLastTool() { try { return localStorage.getItem('jxLastTool') || ''; } catch (e) { return ''; } }
 
-    /* ── Toolkit groups (v7.22) ───────────────────────────────────
-       Nine tools in a flat grid had no shape: the launcher answered
-       "what is here" but never "what is in it". The tools are grouped
-       by what they are for, and every tile carries one honest line
-       about what is actually inside it on this device. */
-    const JX_TOOL_GROUPS = [
-      { id: 'jxGroupFocus',   label: 'Time & focus',      tools: ['tabFocus', 'tabStopwatch'] },
-      { id: 'jxGroupTasks',   label: 'Tasks & habits',    tools: ['tabPlan', 'tabCounters'] },
-      { id: 'jxGroupPrivate', label: 'Private by design', tools: ['tabPass', 'tabClip', 'tabData'] },
-      { id: 'jxGroupCapture', label: 'Capture & create',  tools: ['tabScanner', 'tabQR'] }
-    ];
+    /* The instrument that is open right now, and the ones before it. */
+    var jxActiveTool = '';
+    var jxToolHistory = [];
+    var jxPendingTool = '';
+    function jxSetPendingTool(id) { jxPendingTool = id || ''; }
 
-    /* One honest line per tool, read from the same localStorage keys
-       the tools themselves write. A tool with nothing in it says so -
-       nothing here is invented and nothing is estimated. */
-    function jxToolStatus(tabId) {
-      const read = (key) => {
-        try { const v = safeStoreGet(key, []); return Array.isArray(v) ? v : []; } catch (e) { return []; }
-      };
-      const plural = (n, one, many) => n + ' ' + (n === 1 ? one : many);
-      const today = new Date().toISOString().slice(0, 10);
+    /* The live focus session, if there is one. It reads the same clock
+       the Focus tool reads, so the rack can never disagree with the
+       ring on the timer. */
+    function jxLiveFocus() {
       try {
-        if (tabId === 'tabFocus') {
-          const s = read('jsFocusSessions').filter(x => x && x.date === today);
-          const mins = s.reduce((a, x) => a + (Number(x.minutes) || 0), 0);
-          return mins ? mins + 'm today' : 'No session yet';
-        }
-        if (tabId === 'tabPlan') {
-          const t = read('jsTasks');
-          const open = t.filter(x => x && !x.done).length;
-          if (open) return open + ' open';
-          return t.length ? 'All clear' : 'Nothing open';
-        }
-        if (tabId === 'tabStopwatch') {
-          const s = read('jsStopwatchSessions');
-          return s.length ? plural(s.length, 'session', 'sessions') : 'No laps yet';
-        }
-        if (tabId === 'tabPass') {
-          const p = read('jsPasswords');
-          return p.length ? plural(p.length, 'key', 'keys') : 'No keys yet';
-        }
-        if (tabId === 'tabClip') {
-          const c = read('jsClipboard');
-          return c.length ? plural(c.length, 'clip', 'clips') : 'Clipboard empty';
-        }
-        if (tabId === 'tabCounters') {
-          const c = read('jsCounters');
-          return c.length ? plural(c.length, 'counter', 'counters') : 'No counters yet';
-        }
-        if (tabId === 'tabScanner') {
-          const h = read('jsScanHistory');
-          return h.length ? plural(h.length, 'scan', 'scans') : 'Nothing scanned';
-        }
-        if (tabId === 'tabQR') {
-          /* QR Studio keeps nothing, so there is no count to show - it
-             says what it makes instead. */
-          return 'Links \u00b7 Wi-Fi \u00b7 vCard';
-        }
-        if (tabId === 'tabData') {
-          const total = read('jsSmartNotes').length + read('jsTasks').length +
-                        read('jsCounters').length + read('jsClipboard').length +
-                        read('jsPasswords').length;
-          return total ? plural(total, 'item', 'items') + ' stored' : 'Nothing stored';
-        }
-      } catch (e) {}
-      return '';
+        const running = focusIsRunning();
+        const remaining = focusRemainingSec();
+        const span = totalPhaseDuration;
+        const left = timeLeft;
+        /* The app's own rule: a phase that has been cut short is paused. */
+        const paused = !running && span > 0 && left > 0 && left < span;
+        if (!running && !paused) return null;
+        const phaseName = focusPhase === 'focus' ? 'Focus'
+          : (focusPhase === 'shortBreak' ? 'Short break' : 'Long break');
+        const note = String(window.currentIntention || '').trim();
+        const preset = (typeof FOCUS_PRESETS !== 'undefined' && FOCUS_PRESETS[focusMode])
+          ? FOCUS_PRESETS[focusMode].focus : 25;
+        return {
+          running: !!running, paused: !!paused,
+          remaining: Math.max(0, Number(remaining) || 0),
+          phase: phaseName, round: focusRound, total: focusTotalRounds,
+          note: note, mode: preset
+        };
+      } catch (e) { return null; }
     }
 
+    /* A stored list, read the same way every tool reads it. */
+    function jxReadList(key) {
+      try { const v = safeStoreGet(key, []); return Array.isArray(v) ? v : []; } catch (e) { return []; }
+    }
+
+    /* Milliseconds as m:ss — the rack has room for five characters, not
+       for eight. */
+    function jxCompactMs(ms) {
+      const total = Math.floor(Math.max(0, Number(ms) || 0) / 1000);
+      const m = Math.floor(total / 60);
+      const s = total % 60;
+      return m + ':' + String(s).padStart(2, '0');
+    }
+
+    /* ── One reading per instrument ───────────────────────────────
+       Every number comes out of the same storage the tools themselves
+       write. Nothing here is invented and nothing is estimated: an
+       instrument with nothing in it says what it is for, and says
+       nothing about how much of it there is. */
+    function jxInstrumentReading(tabId) {
+      const out = { value: '—', label: '', note: '', live: false };
+      try {
+        const today = new Date().toISOString().slice(0, 10);
+        if (tabId === 'tabFocus') {
+          const live = jxLiveFocus();
+          const mins = jxReadList('jsFocusSessions')
+            .filter(x => x && x.date === today)
+            .reduce((a, x) => a + (Number(x.minutes) || 0), 0);
+          if (live) {
+            out.value = formatTime(live.remaining);
+            out.label = live.phase + ' · round ' + live.round + ' of ' + live.total;
+            out.note = live.phase + ' · round ' + live.round + ' of ' + live.total + ' · ' +
+                       out.value + ' left';
+            out.live = !!live.running;
+          } else if (mins > 0) {
+            out.value = mins + 'm';
+            out.label = 'focused today';
+            out.note = mins + (mins === 1 ? ' minute focused today' : ' minutes focused today');
+          } else {
+            out.label = 'no session yet today';
+            out.note = 'no session yet today';
+          }
+          return out;
+        }
+        if (tabId === 'tabPlan') {
+          const t = jxReadList('jsTasks');
+          if (!t.length) { out.label = 'board, streaks & habits'; return out; }
+          const open = t.filter(x => x && !x.done).length;
+          out.value = String(open);
+          out.label = 'open of ' + t.length;
+          out.note = open + ' of ' + t.length + (open === 1 ? ' mission open' : ' missions open');
+          return out;
+        }
+        if (tabId === 'tabStopwatch') {
+          if (typeof swInterval !== 'undefined' && swInterval && typeof getStopwatchElapsed === 'function') {
+            out.value = jxCompactMs(getStopwatchElapsed());
+            out.label = 'running now';
+            out.note = 'running now · ' + out.value;
+            out.live = true;
+            return out;
+          }
+          const s = jxReadList('jsStopwatchSessions');
+          if (s.length) {
+            const last = s[0] || {};
+            const ms = Number(last.ms);
+            out.value = (isFinite(ms) && ms > 0) ? jxCompactMs(ms) : String(last.duration || '—');
+            out.label = s.length === 1 ? '1 session saved' : (s.length + ' sessions saved');
+            out.note = out.label;
+            return out;
+          }
+          out.label = 'laps, splits & history';
+          return out;
+        }
+        if (tabId === 'tabPass') {
+          const p = jxReadList('jsPasswords');
+          out.value = p.length ? String(p.length) : '—';
+          out.label = p.length ? (p.length === 1 ? 'key saved' : 'keys saved') : 'generate & rate strong keys';
+          out.note = p.length ? (p.length + (p.length === 1 ? ' key saved' : ' keys saved')) : 'generate & rate strong keys';
+          return out;
+        }
+        if (tabId === 'tabClip') {
+          const c = jxReadList('jsClipboard');
+          out.value = c.length ? String(c.length) : '—';
+          out.label = c.length ? (c.length === 1 ? 'snippet saved' : 'snippets saved') : 'smart history & pins';
+          out.note = c.length ? (c.length + (c.length === 1 ? ' snippet saved' : ' snippets saved')) : 'smart history & pins';
+          return out;
+        }
+        if (tabId === 'tabCounters') {
+          const c = jxReadList('jsCounters');
+          const goal = c.filter(x => x && Number(x.goal) > 0)[0];
+          if (goal) {
+            out.value = Number(goal.value || 0) + '/' + Number(goal.goal);
+            out.label = String(goal.name || 'counter');
+            out.note = String(goal.name || 'counter') + ' · ' + out.value;
+            return out;
+          }
+          out.value = c.length ? String(c.length) : '—';
+          out.label = c.length ? (c.length === 1 ? 'counter tracked' : 'counters tracked') : 'tally anything';
+          out.note = c.length ? (c.length + (c.length === 1 ? ' counter tracked' : ' counters tracked')) : 'tally anything';
+          return out;
+        }
+        if (tabId === 'tabScanner') {
+          const h = jxReadList('jsScanHistory');
+          out.value = h.length ? String(h.length) : '—';
+          out.label = h.length ? (h.length === 1 ? 'scan kept' : 'scans kept') : 'codes, barcodes & text';
+          out.note = h.length ? (h.length + (h.length === 1 ? ' scan kept' : ' scans kept')) : 'codes, barcodes & text';
+          return out;
+        }
+        if (tabId === 'tabQR') {
+          const q = jxReadList('jsQRHistory');
+          out.value = q.length ? String(q.length) : '—';
+          out.label = q.length ? (q.length === 1 ? 'code made' : 'codes made') : 'design, verify & print';
+          out.note = q.length ? (q.length + (q.length === 1 ? ' code made' : ' codes made')) : 'design, verify & print';
+          return out;
+        }
+        if (tabId === 'tabData') {
+          let bytes = 0;
+          try {
+            if (typeof calculateVaultStorage === 'function') {
+              const v = calculateVaultStorage();
+              bytes = (v && v.totalBytes) || 0;
+            }
+          } catch (e) { bytes = 0; }
+          if (bytes > 0) {
+            out.value = (typeof formatBytes === 'function') ? formatBytes(bytes) : String(bytes);
+            out.label = 'stored on this device';
+            out.note = out.value + ' stored on this device';
+            return out;
+          }
+          const total = jxReadList('jsSmartNotes').length + jxReadList('jsTasks').length +
+                        jxReadList('jsCounters').length + jxReadList('jsClipboard').length +
+                        jxReadList('jsPasswords').length;
+          out.value = total ? String(total) : '—';
+          out.label = total ? 'items stored locally' : 'backup, restore & privacy';
+          out.note = total ? (total + ' items stored locally') : 'backup, restore & privacy';
+          return out;
+        }
+      } catch (e) {}
+      return out;
+    }
+
+    /* ── The rack ─────────────────────────────────────────────────
+       Mark the instrument that is open, and keep it in sight. */
+    function jxSyncRackActive(tabId) {
+      const wrap = document.getElementById('jxToolsLauncher');
+      if (!wrap) return;
+      const items = wrap.querySelectorAll('.jx-rack-item[data-jx-tool]');
+      for (let i = 0; i < items.length; i++) {
+        const on = items[i].getAttribute('data-jx-tool') === tabId;
+        items[i].classList.toggle('active', on);
+        items[i].setAttribute('aria-current', on ? 'true' : 'false');
+      }
+      try {
+        const active = wrap.querySelector('.jx-rack-item.active');
+        if (!active) return;
+        /* On the phone the rack is a row that scrolls sideways; on a
+           wide screen it is a column that does not need to move. */
+        if (window.getComputedStyle(wrap).flexDirection !== 'row') return;
+        const wr = wrap.getBoundingClientRect();
+        const ar = active.getBoundingClientRect();
+        if (ar.left < wr.left + 6 || ar.right > wr.right - 6) {
+          wrap.scrollLeft += (ar.left - wr.left) - (wr.width - ar.width) / 2;
+        }
+      } catch (e) {}
+    }
+
+    /* Redraw the readings. Cheap: it writes text into the rack, it
+       never rebuilds it. */
+    function jxRefreshRack() {
+      const sheet = document.getElementById('vibeSheet');
+      const wrap = document.getElementById('jxToolsLauncher');
+      if (!sheet || !wrap) return;
+      if (!sheet.classList.contains('open')) return;
+      JX_TOOL_ORDER.forEach(function (tabId) {
+        const item = wrap.querySelector('.jx-rack-item[data-jx-tool="' + tabId + '"]');
+        if (!item) return;
+        const r = jxInstrumentReading(tabId);
+        const read = item.querySelector('.jx-rack-read');
+        if (read && read.textContent !== r.value) read.textContent = r.value;
+        const sub = item.querySelector('.jx-rack-sub');
+        if (sub) {
+          const def = JX_TOOLS[tabId];
+          const label = r.label || (def ? def.desc : '');
+          if (sub.textContent !== label) sub.textContent = label;
+        }
+        item.classList.toggle('is-live', !!r.live);
+      });
+      /* the scratchpad counts itself the same way */
+      const notes = wrap.querySelector('.jx-rack-item.jx-rack-notes');
+      if (notes) {
+        const list = jxReadList('jsSmartNotes');
+        const read = notes.querySelector('.jx-rack-read');
+        if (read) {
+          const v = list.length ? String(list.length) : '—';
+          if (read.textContent !== v) read.textContent = v;
+        }
+        const sub = notes.querySelector('.jx-rack-sub');
+        if (sub) {
+          const label = list.length ? (list.length + (list.length === 1 ? ' note' : ' notes')) : 'Markdown & backlinks';
+          if (sub.textContent !== label) sub.textContent = label;
+        }
+      }
+      /* the line under the title says what is live right now */
+      const sub = document.getElementById('jxToolsSub');
+      if (sub && jxActiveTool) {
+        const r = jxInstrumentReading(jxActiveTool);
+        const def = JX_TOOLS[jxActiveTool];
+        const label = r.note || (def ? def.desc : '');
+        if (sub.textContent !== label) sub.textContent = label;
+      }
+    }
+
+    /* Many things write to storage. One queue keeps the rack honest
+       without redrawing it after every single write. */
+    var jxRackRefreshTimer = null;
+    function jxQueueRackRefresh() {
+      if (jxRackRefreshTimer) return;
+      jxRackRefreshTimer = setTimeout(function () {
+        jxRackRefreshTimer = null;
+        try { jxRefreshRack(); } catch (e) {}
+      }, 140);
+    }
+
+    /* The rack sticks right under the sticky header, so the header's
+       height has to be published as a variable. */
+    function jxSyncHeadHeight() {
+      const sheet = document.getElementById('vibeSheet');
+      const head = document.getElementById('jxToolsHeader');
+      if (!sheet || !head) return;
+      try {
+        const h = Math.round(head.getBoundingClientRect().height);
+        if (h > 0) sheet.style.setProperty('--jx-head-h', h + 'px');
+      } catch (e) {}
+    }
+
+    /* Build the rack: nine instruments, each with its own reading. */
     function renderToolsLauncher() {
       const wrap = document.getElementById('jxToolsLauncher');
       if (!wrap) return;
-      const last = jxLastTool();
       const parts = [];
-
-      /* Continue where you left off */
-      if (last && JX_TOOLS[last]) {
-        const d = JX_TOOLS[last];
-        const st = jxToolStatus(last);
+      JX_TOOL_ORDER.forEach(function (tabId) {
+        const d = JX_TOOLS[tabId];
+        if (!d) return;
+        const r = jxInstrumentReading(tabId);
+        const active = jxActiveTool === tabId;
         parts.push(
-          '<button class="jx-tool-continue ripple-btn" type="button" onclick="jxOpenTool(\'' + last + '\')">' +
-            '<span class="jx-continue-icon"><i class="fa-solid ' + d.icon + '" aria-hidden="true"></i></span>' +
-            '<span class="jx-continue-copy"><small>Continue where you left off</small><strong>' + escapeHtml(d.name) + '</strong>' +
-              (st ? '<span class="jx-continue-status">' + escapeHtml(st) + '</span>' : '') +
+          '<button class="jx-rack-item ripple-btn' + (active ? ' active' : '') + (r.live ? ' is-live' : '') + '"' +
+          ' type="button" data-jx-tool="' + tabId + '"' +
+          ' aria-current="' + (active ? 'true' : 'false') + '"' +
+          ' style="--tile:' + d.hue + ';--tile-deep:' + d.deep + '"' +
+          ' title="' + escapeHtml(d.name + ' — ' + d.desc) + '">' +
+            '<span class="jx-rack-icon"><i class="fa-solid ' + d.icon + '" aria-hidden="true"></i></span>' +
+            '<span class="jx-rack-copy">' +
+              '<span class="jx-rack-name">' + escapeHtml(d.short) + '</span>' +
+              '<span class="jx-rack-sub">' + escapeHtml(r.label || d.desc) + '</span>' +
             '</span>' +
-            '<i class="fa-solid fa-arrow-right jx-continue-arrow" aria-hidden="true"></i>' +
+            '<span class="jx-rack-read">' + escapeHtml(r.value) + '</span>' +
           '</button>'
         );
-      }
-
-      /* The nine tools, grouped by what they are for */
-      parts.push('<div class="jx-tools-groups">');
-      JX_TOOL_GROUPS.forEach(g => {
-        parts.push('<section class="jx-tool-group" aria-labelledby="' + g.id + '">');
-        parts.push('<h3 class="jx-tool-group-head" id="' + g.id + '">' + escapeHtml(g.label) + '</h3>');
-        parts.push('<div class="jx-tool-group-grid">');
-        g.tools.forEach(tabId => {
-          const def = JX_TOOLS[tabId];
-          if (!def) return;
-          const st = jxToolStatus(tabId);
-          parts.push(
-            '<button class="jx-tool-tile ripple-btn" type="button" data-tool="' + tabId + '"' +
-            ' style="--tile:' + def.hue + '" title="' + escapeHtml(def.desc) + '"' +
-            ' onclick="jxOpenTool(\'' + tabId + '\')">' +
-              '<span class="jx-tile-icon"><i class="fa-solid ' + def.icon + '" aria-hidden="true"></i></span>' +
-              '<span class="jx-tile-name">' + escapeHtml(def.name) + '</span>' +
-              '<span class="jx-tile-status">' + escapeHtml(st) + '</span>' +
-            '</button>'
-          );
-        });
-        parts.push('</div></section>');
       });
-      parts.push('</div>');
-
-      /* The scratchpad is a notebook, not a tool - it gets its own card */
-      let noteCount = 0;
-      try { const n = safeStoreGet('jsSmartNotes', []); noteCount = Array.isArray(n) ? n.length : 0; } catch (e) {}
+      /* The scratchpad is a notebook, not an instrument — it sits at
+         the end of the rack, past a rule. */
+      parts.push('<div class="jx-rack-split" aria-hidden="true"></div>');
+      const notes = jxReadList('jsSmartNotes');
       parts.push(
-        '<button class="jx-tool-wide ripple-btn" type="button" style="--tile:255,149,0" onclick="closeAllSheets(); setTimeout(() => openSheet(\'notesSheet\'), 240)">' +
-          '<span class="jx-tile-icon"><i class="fa-solid fa-pen-nib" aria-hidden="true"></i></span>' +
-          '<span class="jx-wide-copy"><strong>Smart Scratchpad</strong><small>' +
-            (noteCount ? noteCount + (noteCount === 1 ? ' note' : ' notes') + ' \u00b7 ' : '') +
-            'Markdown, backlinks, images &amp; export</small></span>' +
-          '<i class="fa-solid fa-arrow-right jx-continue-arrow" aria-hidden="true"></i>' +
+        '<button class="jx-rack-item jx-rack-notes ripple-btn" type="button" data-jx-note="1"' +
+        ' style="--tile:255,149,0;--tile-deep:150,88,0" title="Smart Scratchpad — markdown notes, backlinks and export">' +
+          '<span class="jx-rack-icon"><i class="fa-solid fa-pen-nib" aria-hidden="true"></i></span>' +
+          '<span class="jx-rack-copy">' +
+            '<span class="jx-rack-name">Notes</span>' +
+            '<span class="jx-rack-sub">' + escapeHtml(notes.length ? (notes.length + (notes.length === 1 ? ' note' : ' notes')) : 'Markdown & backlinks') + '</span>' +
+          '</span>' +
+          '<span class="jx-rack-read">' + escapeHtml(notes.length ? String(notes.length) : '—') + '</span>' +
         '</button>'
       );
-
-      /* Privacy footer */
-      parts.push('<div class="jx-tools-foot"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> Everything runs 100% on your device \u00b7 works offline</div>');
-
+      parts.push('<div class="jx-rack-foot"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> Everything here runs on this device. It works offline and nothing is sent anywhere.</div>');
       wrap.innerHTML = parts.join('');
     }
 
+    /* Open an instrument. The one before it is remembered, so the back
+       button has somewhere to go. */
     function jxOpenTool(tabId) {
       if (!JX_TOOLS[tabId]) return;
+      if (jxActiveTool && jxActiveTool !== tabId) {
+        jxToolHistory.push(jxActiveTool);
+        if (jxToolHistory.length > 16) jxToolHistory.shift();
+      }
       switchTab(null, tabId);
     }
 
-    function jxShowToolView(tabId) {
-      const def = JX_TOOLS[tabId] || { name: 'Tool', icon: 'fa-bolt' };
-      const launcher = document.getElementById('jxToolsLauncher');
-      const back = document.getElementById('jxToolBack');
-      const title = document.getElementById('jxToolsTitle');
-      const sub = document.getElementById('jxToolsSub');
-      const breadcrumb = document.getElementById('jxToolsBreadcrumb');
-      const breadcrumbCurrent = document.getElementById('jxBreadcrumbCurrent');
+    /* Back: to the instrument you were in before this one. */
+    function jxToolBack() {
+      const prev = jxToolHistory.pop();
+      if (!prev || !JX_TOOLS[prev]) { closeAllSheets(); return; }
+      switchTab(null, prev);
+    }
 
-      if (launcher) launcher.style.display = 'none';
-      const vibeSheet = document.getElementById('vibeSheet');
-      if (vibeSheet) vibeSheet.classList.remove('jx-tools-home');
-      if (back) back.classList.add('visible');
-      if (breadcrumb) breadcrumb.style.display = 'inline-flex';
-      if (breadcrumbCurrent) breadcrumbCurrent.textContent = def.name;
+    /* Open the scratchpad the same way the rack's own chip does. */
+    function jxOpenScratchpad() {
+      try {
+        closeAllSheets();
+        setTimeout(function () { openSheet('notesSheet'); }, 240);
+      } catch (e) {}
+    }
+
+    /* Reopen a code you already made, with that design restored. */
+    function jxOpenQRRestore() {
+      try { jxOpenTool('tabQR'); } catch (e) {}
+    }
+
+    /* The instrument that is open: the header says what it is and
+       what is live about it, and the rack lights up. */
+    function jxShowToolView(tabId) {
+      const def = JX_TOOLS[tabId] || { name: 'Tool', icon: 'fa-bolt', desc: '' };
+      jxActiveTool = JX_TOOLS[tabId] ? tabId : '';
+      const sheet = document.getElementById('vibeSheet');
+      if (sheet) sheet.classList.remove('jx-tools-home');
+      const launcher = document.getElementById('jxToolsLauncher');
+      if (launcher) launcher.style.display = '';
+      const back = document.getElementById('jxToolBack');
+      if (back) {
+        /* The back arrow is always here. With a history behind it, it
+           goes back to the instrument before this one; without one it
+           closes the console. Either way it is never a dead control. */
+        back.classList.add('visible');
+        back.setAttribute('aria-label', jxToolHistory.length ? 'Back to the previous tool' : 'Close the toolbox');
+      }
+      const title = document.getElementById('jxToolsTitle');
       if (title) title.textContent = def.name;
-      if (sub) sub.textContent = 'Tool runs locally · tap the arrow for all tools';
+      const sub = document.getElementById('jxToolsSub');
+      if (sub) {
+        const r = jxInstrumentReading(tabId);
+        sub.textContent = r.note || def.desc || '';
+      }
       const wrap = document.getElementById('toolkitTabWrap');
       if (wrap) wrap.hidden = true;
+      jxSyncRackActive(tabId);
       try { localStorage.setItem('jxLastTool', tabId); } catch (e) {}
 
       // Instant refresh of tool renderers & telemetry
@@ -17215,30 +17554,76 @@
       }
     }
 
+    /* There is no home screen any more. The rack is the index and it
+       is always on screen, so "showing the tools" only means: make
+       sure the rack is there and that an instrument is open. */
     function jxShowToolsHome(silent) {
       if (!silent) haptic([25]);
       try { if (scannerStream) stopScanner(); } catch (e) {}
-      document.querySelectorAll('#vibeSheet .tab-content').forEach(c => c.classList.remove('active'));
-      const launcher = document.getElementById('jxToolsLauncher');
-      if (launcher) { launcher.style.display = ''; renderToolsLauncher(); }
-      const homeSheet = document.getElementById('vibeSheet');
-      if (homeSheet) homeSheet.classList.add('jx-tools-home');
-      const back = document.getElementById('jxToolBack');
-      if (back) back.classList.remove('visible');
-      const breadcrumb = document.getElementById('jxToolsBreadcrumb');
-      if (breadcrumb) breadcrumb.style.display = 'none';
-      const title = document.getElementById('jxToolsTitle');
-      if (title) title.textContent = 'Digital Toolkit';
-      const sub = document.getElementById('jxToolsSub');
-      if (sub) sub.textContent = 'Pick a tool \u2014 everything runs on your device';
-      const wrap = document.getElementById('toolkitTabWrap');
-      if (wrap) wrap.hidden = true;
       const sheet = document.getElementById('vibeSheet');
-      if (sheet) sheet.scrollTo({ top: 0, behavior: 'smooth' });
-      // Back on the launcher: the sheet is the state again, not a tool.
-      if (jxUrl && jxUrl.tool) jxSetUrlState({ tool: '' });
+      if (sheet) sheet.classList.remove('jx-tools-home');
+      const launcher = document.getElementById('jxToolsLauncher');
+      if (launcher) launcher.style.display = '';
+      renderToolsLauncher();
+      jxSyncHeadHeight();
+      if (!jxActiveTool) {
+        const want = (jxPendingTool && JX_TOOLS[jxPendingTool]) ? jxPendingTool : jxLastTool();
+        switchTab(null, (want && JX_TOOLS[want]) ? want : 'tabFocus');
+      } else {
+        jxSetUrlState({ tool: jxActiveTool, sheet: 'vibeSheet' });
+      }
     }
-    renderToolsLauncher();
+
+    /* The rack reads the focus clock and the focus clock's own state
+       is set up later in this script, so the first paint waits a tick. */
+    setTimeout(function () { try { renderToolsLauncher(); } catch (e) {} }, 0);
+
+    /* The rack's buttons are handled by one delegated listener, so
+       nothing read from storage is ever pasted into an inline handler. */
+    (function () {
+      const launcher = document.getElementById('jxToolsLauncher');
+      if (!launcher || launcher.getAttribute('data-jx-bound') === '1') return;
+      launcher.setAttribute('data-jx-bound', '1');
+      launcher.addEventListener('click', function (e) {
+        const hit = e.target && e.target.closest
+          ? e.target.closest('[data-jx-tool],[data-jx-note],[data-jx-qr]')
+          : null;
+        if (!hit) return;
+        if (hit.hasAttribute('data-jx-qr')) { jxOpenQRRestore(); return; }
+        if (hit.hasAttribute('data-jx-note')) { jxOpenScratchpad(); return; }
+        const toolId = hit.getAttribute('data-jx-tool');
+        if (toolId) jxOpenTool(toolId);
+      });
+      /* Arrow keys walk the rack the way they walk a list of buttons. */
+      launcher.addEventListener('keydown', function (e) {
+        if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft' &&
+            e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
+        const items = Array.prototype.slice.call(
+          launcher.querySelectorAll('.jx-rack-item[data-jx-tool]'));
+        if (!items.length) return;
+        const cur = items.indexOf(document.activeElement);
+        if (cur < 0) return;
+        let next = cur;
+        if (e.key === 'ArrowRight' || e.key === 'ArrowDown') next = (cur + 1) % items.length;
+        else next = (cur - 1 + items.length) % items.length;
+        e.preventDefault();
+        items[next].focus();
+      });
+    })();
+
+    /* The header's height changes with the theme, the text size and the
+       accessibility settings, so it is watched rather than guessed. */
+    (function () {
+      const head = document.getElementById('jxToolsHeader');
+      if (!head) return;
+      if (typeof ResizeObserver !== 'undefined') {
+        try {
+          const ro = new ResizeObserver(function () { jxSyncHeadHeight(); });
+          ro.observe(head);
+        } catch (e) {}
+      }
+      window.addEventListener('resize', function () { jxSyncHeadHeight(); });
+    })();
 
     /* ═══════════════════════════════════════════════════════════
        SEND-TO ACTION GRAPH — move a payload between toolkit tools.
@@ -20329,6 +20714,8 @@
       updateFocusUI();
       updateAvailabilityStatus(new Date());
       focusPersistState();
+      /* v7.33 - the desk shows the live session, so it redraws. */
+      try { jxRefreshRack(); } catch (e) {}
     }
 
     // One heartbeat of the countdown. Nothing is decremented here — the
@@ -20341,6 +20728,8 @@
         return;
       }
       updateFocusUI();
+      /* v7.33 - the Today panel shows the same clock, so it ticks too. */
+      try { jxRefreshRack(); } catch (e) {}
       const tag = window.currentIntention ? ' · ' + window.currentIntention : '';
       jxTabTick('focus', remaining, totalPhaseDuration > 0 ? (remaining / totalPhaseDuration) : null, focusPhase === 'focus' ? '🍅' : '☕', tag);
     }
@@ -20370,6 +20759,8 @@
 
       updateFocusUI();
       focusPersistState();
+      /* v7.33 - nudging the clock changes what the desk shows. */
+      try { jxRefreshRack(); } catch (e) {}
     }
 
     function toggleTimerDirectEdit() {
@@ -20453,6 +20844,8 @@
       }
 
       advancePhase(quiet ? false : focusAutoAdvance);
+      /* v7.33 - a finished phase changes today's minutes. */
+      try { jxRefreshRack(); } catch (e) {}
     }
 
     function advancePhase(autoStart) {
@@ -20512,6 +20905,8 @@
       updateFocusUI();
       updateAvailabilityStatus(new Date());
       focusPersistState();
+      /* v7.33 - the desk shows the live session, so it redraws. */
+      try { jxRefreshRack(); } catch (e) {}
     }
 
     /* ── FOCUS SESSION PERSISTENCE ─────────────────────────────
@@ -21279,6 +21674,9 @@
       if (sheet) {
         sheet.scrollTop = 0;
       }
+      /* On a wide screen the stage scrolls inside the sheet, so a new
+         instrument starts at the top of its own column. */
+      try { if (targetContent) targetContent.scrollTop = 0; } catch (e) {}
       handleTabScroll($('#toolkitTabs'));
       jxShowToolView(tabId);
       jxSetUrlState({ tool: tabId, sheet: 'vibeSheet' });
@@ -23808,8 +24206,14 @@
       }
       if (p.tool) {
         if (typeof JX_TOOLS === 'undefined' || !JX_TOOLS[p.tool]) return;
+        /* The tool in the link is the one that opens with the sheet, so
+           the instrument you asked for is the one that appears. */
+        try { if (typeof jxSetPendingTool === 'function') jxSetPendingTool(p.tool); } catch (e) {}
         openSheet('vibeSheet', null, true);
-        setTimeout(() => { if (typeof switchTab === 'function') switchTab(null, p.tool); }, 80);
+        setTimeout(() => {
+          try { if (typeof jxSetPendingTool === 'function') jxSetPendingTool(''); } catch (e) {}
+          if (typeof switchTab === 'function') switchTab(null, p.tool);
+        }, 80);
         return;
       }
       if (p.rec !== '') { jxFocusRecommendation(parseInt(p.rec, 10)); }
